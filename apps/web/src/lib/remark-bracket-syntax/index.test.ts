@@ -118,7 +118,7 @@ describe('youtube', () => {
   it('watch形式のURLをiframe埋め込みに変換する', async () => {
     const code = await render('[(youtube, https://www.youtube.com/watch?v=dQw4w9WgXcQ)]');
     expect(code).toContain('<div class="bracket-youtube">');
-    expect(code).toContain('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"');
+    expect(code).toContain('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0"');
     expect(code).toContain('title="YouTube動画"');
     expect(code).toContain('loading="lazy"');
     expect(code).toContain('allowfullscreen');
@@ -127,13 +127,13 @@ describe('youtube', () => {
 
   it('短縮URLとtitle引数を変換する', async () => {
     const code = await render('[(youtube, https://youtu.be/dQw4w9WgXcQ, title="動画のタイトル")]');
-    expect(code).toContain('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"');
+    expect(code).toContain('src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0"');
     expect(code).toContain('title="動画のタイトル"');
   });
 
   it('再生開始位置を引き継ぐ', async () => {
     expect(await render('[(youtube, https://youtu.be/dQw4w9WgXcQ?t=90)]')).toContain(
-      'src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?start=90"',
+      'src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&#x26;start=90"',
     );
   });
 

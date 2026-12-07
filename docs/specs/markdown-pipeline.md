@@ -66,7 +66,7 @@
 | メソッド | 出力 | 備考 |
 | --- | --- | --- |
 | `divider` | `<hr class="bracket-divider bracket-divider--{variant}">` | variantは`solid`（既定）・`double`・`dash` |
-| `youtube` | `<div class="bracket-youtube"><iframe …>` | プライバシー強化モード（youtube-nocookie.com）の埋め込み。URLはwatch・youtu.be・shorts・live・embed形式に対応。`t=`/`start=`の秒数指定（数値のみ）を引き継ぐ。`title=`でiframeのtitleを指定（既定「YouTube動画」）。`loading="lazy"` |
+| `youtube` | `<div class="bracket-youtube"><iframe …>` | プライバシー強化モード（youtube-nocookie.com）の埋め込み。URLはwatch・youtu.be・shorts・live・embed形式に対応。`t=`/`start=`の秒数指定（数値のみ）を引き継ぐ。`rel=0`で関連動画を同じチャンネルに限定。`title=`でiframeのtitleを指定（既定「YouTube動画」）。`loading="lazy"` |
 
 ### エラー処理
 

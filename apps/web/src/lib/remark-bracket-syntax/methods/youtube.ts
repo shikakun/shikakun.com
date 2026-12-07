@@ -69,6 +69,7 @@ export const youtube: MethodHandler = (expression, file) => {
   }
 
   const src = new URL(`https://www.youtube-nocookie.com/embed/${video.videoId}`);
+  src.searchParams.set('rel', '0');
   if (video.start !== null) {
     src.searchParams.set('start', String(video.start));
   }
