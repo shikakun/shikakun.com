@@ -48,6 +48,10 @@
 }
 
 /* YouTube */
+.bracket-youtube {
+  margin-block: var(--size-spacing-xl);
+}
+
 .bracket-youtube iframe {
   inline-size: 100%;
   block-size: auto;
