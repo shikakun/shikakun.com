@@ -8,7 +8,7 @@
 
 | ファイル | トークン | 内容 |
 | --- | --- | --- |
-| `src/color/palette.json` | `color.palette.*` | 原色パレット。white/black/transparentとgray/green/blue/redの各50〜950。oklch色空間で定義（hex併記） |
+| `src/color/palette.json` | `color.palette.*` | 原色パレット。white/black/transparentとgray/green/blue/redの各50〜950。oklch色空間で定義（hex併記）。生成スクリプトの出力で、手で編集しない（[カラーパレットの決め方](#カラーパレットの決め方)） |
 | `src/color/semantic.json` | `color.semantic.*` | 意味づけされた色。`primary`→green、`neutral`→gray、`informative`→blue、`negative`→redをパレット参照（`{color.palette.…}`）で定義 |
 | `src/elevation/shadow.json` | `elevation.shadow.0〜3` | 影 |
 | `src/motion/duration.json`・`easing.json` | `motion.duration.default`・`motion.easing.default` | モーション |
@@ -18,6 +18,19 @@
 | `src/size/scale.json` | `size.scale.*` | px対応のremスケール（minus1・0〜） |
 | `src/size/spacing.json` | `size.spacing.3xs〜` | 余白 |
 | `src/typography/*.json` | `typography.*` | fontFamily（sansSerif/monospace/default）・fontSize（2xs〜6xl）・fontWeight（normal/bold/default）・letterSpacing・lineHeight（fontSizeごとにdense/normal/comfort） |
+
+## カラーパレットの決め方
+
+`src/color/palette.json`は、`scripts/palette.ts`に実装した次のルールから`pnpm --filter @shikakun/design-tokens generate:palette`で生成する。値を変えるときはルール（定数）を変えて再生成する。
+
+1. **明度は全色で共通**：50〜950の明度（oklchのL）は全色で同じ値を使う。値はTailwind CSS v4のgreenの明度を土台に、900だけを800と950の中間に置く。これにより、色に関係なく白に対して600は3:1以上、700は4.5:1以上、800は7:1以上のコントラスト（WCAG 2.2）を持つ。
+2. **色相は各色で一定**：green（primary）は155、blue（informative）は260、red（negative）は28、gray（neutral）は155。1型・2型・3型の色覚シミュレーション（Machado et al. 2009）で、意味の違う色どうしの600・700の色差が大きくなる組み合わせ。
+3. **greenの彩度は、sRGBで出せる最大値に対する割合で決める**：その段の明度と色相でsRGBが表せる最大の彩度に、段ごとの割合を掛ける。割合は50〜100が62%、200が66%、300が62%、400が72%、500が80%、600が75%、700が65%、800が52%、900が46%、950が40%。広い面に使う淡い段は控えめにし、300は緑が蛍光色に見える明度なので下げ、文字に使う暗い段は落ち着かせる。
+4. **blueとredの彩度は、見えの彩度をgreenに合わせた帯に収める**：まず3と同じ割合で彩度を求める。そのうえで、見えの彩度（HCTのchroma、すなわちCAM16のC）が同じ段のgreenの1倍から上限までに収まるよう調整する。上限はblueが1.2倍、redが1.35倍。下限まで強めるときは、sRGBで出せる範囲の90%を超えない。
+5. **grayは見えの彩度を全段6にそろえる**：greenと同じ色相で、全段を同じだけ色づける。6は、hexへ丸めても全段で色相が崩れない量。
+6. **彩度の山は1つ**：いちばん彩度の高い段から離れるほど、彩度が増えないようにする。
+
+`scripts/palette.test.ts`は、`palette.json`が生成結果と一致すること、全色で600/700/800が上記のコントラストを満たすことを検査する（`pnpm --filter @shikakun/design-tokens test`）。
 
 ## ビルドと出力
 
@@ -39,5 +52,8 @@
 | ファイル | 役割 |
 | --- | --- |
 | `packages/design-tokens/src/**/*.json` | トークン定義（DTCG形式） |
+| `packages/design-tokens/scripts/palette.ts` | カラーパレットのルールと生成処理 |
+| `packages/design-tokens/scripts/generate-palette.ts` | `src/color/palette.json`を書き出すCLI |
+| `packages/design-tokens/scripts/palette.test.ts` | 生成結果との一致とコントラストの検査 |
 | `packages/design-tokens/style-dictionary.config.ts` | ビルド設定とカスタムformat |
 | `packages/design-tokens/package.json` | exports（`.`と`./css`）・publishConfig |
