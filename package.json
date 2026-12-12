@@ -1,7 +1,7 @@
 {
   "name": "shikakun.com",
   "private": true,
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.27.0",
   "scripts": {
     "dev": "pnpm --filter @shikakun/web dev",
     "og:generate": "pnpm --filter @shikakun/og generate",
@@ -18,12 +18,12 @@
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@biomejs/biome": "2.6.2",
-    "@changesets/cli": "3.0.3",
-    "@markuplint/astro-parser": "5.3.0",
-    "@playwright/test": "1.64.1",
-    "markuplint": "5.3.0",
-    "wrangler": "4.152.0"
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@changesets/cli": "3.1.0",
+    "@markuplint/astro-parser": "5.8.0",
+    "@playwright/test": "1.65.2",
+    "markuplint": "5.8.0",
+    "wrangler": "4.171.0"
   }
 }
