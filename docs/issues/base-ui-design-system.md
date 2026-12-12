@@ -1,14 +1,12 @@
 # デザインシステムのUIコンポーネントをBase UIをベースに作り直す
 
-- 状態：未着手
-- 見積もり：L（ひとつのPull requestにまとめる方針のため分割はせず、コミット単位で区切る）
-- ブランチ：`v1`（ファイル名と異なるのは、メジャーバージョンの作業ブランチとして先に切ったため）
+- 状態：完了（現状の仕様は[react-components.md](../specs/react-components.md)・[website.md](../specs/website.md)を参照）
 
 ## ユーザーストーリー
 
 サイトの開発者として、`@shikakun/react`を、アクセシビリティと振る舞いをBase UIに任せ、見た目だけを自分で持つデザインシステムに作り直したい。それにより、自前で保守している開閉・フォーカス管理のコードをなくし、2026年時点のBase UIを土台にしたデザインシステムの作り方を実践したい。
 
-## 背景（現状の事実）
+## 背景（着手時の事実）
 
 - **利用者は`apps/web`だけ**：`@shikakun/react`を使っているのはAstroのサイト`apps/web`だけで、`apps/og`は使っていない。そのため破壊的な変更ができる
 - **独自実装のメニュー**：`Menu`（`packages/react/src/components/Menu/Menu.tsx`）は`@floating-ui/react`を直接組み立てた独自実装で、`role="menu"`を出力する。サイトでは`NavigationMenu`の「…」（入りきらない項目の折りたたみ先）としてだけ使っている。WAI-ARIAのmenuはアプリの操作メニュー向けの役割で、サイト内を移動するリンクの集まりには合わない
@@ -61,101 +59,87 @@
 - **今回の移動対象外**：`PageList`と`FormattedDate`のサイトへの移動。UI部品としての側面があるため、ライブラリに残す
 - **ルート要素の指定**：`isolation: isolate`と`body { position: relative; }`（Base UIの推奨設定）。サイトに`z-index`がなく、iOS向けの対策はDialogなどの背景幕のためのものなので、必要になってから入れる
 
-## 受け入れ条件
+## 受け入れ条件（すべて達成済み）
 
 公開APIとビルド
 
-- [ ] `@shikakun/react`が公開するコンポーネントは`Button`・`LinkButton`・`NavigationMenu`・`OverflowNavigation`・`Text`・`Heading`・`VisuallyHidden`・`PageList`・`FormattedDate`だけになっている（`src/index.ts`で確かめる）
-- [ ] `@shikakun/react`の依存に`@floating-ui/react`・`budoux`が含まれない。`@base-ui/react`はdependencyとして宣言されている
-- [ ] ライブラリのdistが部品ごとのファイルで出力され、`package.json`に`sideEffects`が指定されている
-- [ ] ナビのクライアント用JSが移行前（498KB、gzip後164KB）より小さく、`TextField`とBudouXの辞書を含まない（`apps/web/dist/_astro/`で確かめる）
+- [x] `@shikakun/react`が公開するコンポーネントは`Button`・`LinkButton`・`NavigationMenu`・`OverflowNavigation`・`Text`・`Heading`・`VisuallyHidden`・`PageList`・`FormattedDate`だけになっている（ビルド後の`dist/index.js`のexportで確認）
+- [x] `@shikakun/react`の依存に`@floating-ui/react`・`budoux`が含まれない。`@base-ui/react`はdependencyとして宣言されている
+- [x] ライブラリのdistが部品ごとのファイルで出力され、`package.json`に`sideEffects`が指定されている
+- [x] ナビのクライアント用JSが移行前（498KB、gzip後164KB）より小さく、`TextField`とBudouXの辞書を含まない（完了時112KB、gzip後38KB）
 
 ナビゲーション
 
-- [ ] サイトのHTMLに`role="menu"`と`role="menuitem"`が出力されない
-- [ ] ページ上部と下部のサイトナビゲーションで`<nav>`が二重にならない
-- [ ] 「…」の中のリンクが、そのナビの`<nav>`ランドマークの中にある
-- [ ] 現在のページの項目には、「…」に折りたたまれた場合も含めて`aria-current="page"`が付く
-- [ ] キーボードだけで、Tabで「…」に移動し、Enterで開き、Tabで中のリンクに入り、Escで閉じてフォーカスが「…」に戻る
-- [ ] 「…」はマウスを乗せただけでは開かない（クリックで開く）
-- [ ] 画面幅を変えると、入りきらない項目が「…」に折りたたまれる。JSが動く前の状態でも、狭い画面で項目がページの外にはみ出さない
+- [x] サイトのHTMLに`role="menu"`と`role="menuitem"`が出力されない
+- [x] ページ上部と下部のサイトナビゲーションで`<nav>`が二重にならない（各ページの`<nav>`は2つ）
+- [x] 「…」の中のリンクが、そのナビの`<nav>`ランドマークの中にある（`OverflowNavigation`の`Narrow`のstoryの`play`関数で確認）
+- [x] 現在のページの項目には、「…」に折りたたまれた場合も含めて`aria-current="page"`が付く
+- [x] キーボードだけで、Tabで「…」に移動し、Enterで開き、Tabで中のリンクに入り、Escで閉じてフォーカスが「…」に戻る
+- [x] 「…」はマウスを乗せただけでは開かない（クリックで開く）
+- [x] 画面幅を変えると、入りきらない項目が「…」に折りたたまれる。JSが動く前の状態でも、狭い画面で項目がページの外にはみ出さない
 
 見出しと記事
 
-- [ ] ページの見出し（`PageHeader`の`<h1>`）に、BudouXによる`<wbr>`が挿入されている
-- [ ] 非公開リポジトリの作業ブランチを`CONTENT_REF`で指定してsyncし、`apps/web`のビルドが通る
+- [x] ページの見出し（`PageHeader`の`<h1>`）に、BudouXによる`<wbr>`が挿入されている
+- [x] 非公開リポジトリの記事の書き換えを取り込んで、`apps/web`のビルドが通る（記事リポジトリの作業ツリーを書き換えた状態を`content:sync`で取り込んで確認）
 
 見た目と品質
 
-- [ ] 主要なページ（トップ、一覧、記事、タグ、固定ページ）とナビの見た目が、移行前と目視で変わらない
-- [ ] Storybookの全storyで、a11yテスト（axe）が通る
+- [x] 主要なページ（トップ、一覧、記事、タグ、固定ページ）とナビの見た目が、移行前と目視で変わらない。あわせて各段階で、ビルド後のHTMLと`dist/index.css`を移行前と比べ、意図した差分だけであることを確認
+- [x] Storybookの全storyで、a11yテスト（axe）が通る
 
-## 実装方針の選択肢
+## 採用した方針
 
-| 案 | 内容 | 利点 | 欠点 |
-| --- | --- | --- | --- |
-| 1（推奨） | Base UIの部品に薄くスタイルを当てたラッパーを`@shikakun/react`として持つ。Astroから使う部品は文字列の`as`を残し、部品の組み合わせは`.tsx`の中だけで行う | Base UIのドキュメントがそのまま使える。Astroからも今と同じ書き方で使える | 「Astroから使う部品」と「`.tsx`の中で組み合わせる部品」の区分を守る必要がある |
-| 2 | shadcn/uiのように、コードを`apps/web`へコピーして持つ | ライブラリの公開やビルドが不要 | Storybookで単独開発できる今の構成を失う。monorepoの利点が薄れる |
-| 3 | 要素の切り替えをすべて`render`に統一する | Base UIと書き方が完全にそろう | Astroや記事のMDXから使えない（背景を参照） |
+Base UIの部品に薄くスタイルを当てたラッパーを`@shikakun/react`として持つ。Astroから使う部品は文字列の`as`を残し、部品の組み合わせは`.tsx`の中だけで行う。
 
-案1を採用する。主な設計上の決定は次のとおり。
+検討して不採用にした代替案：
 
-- **部品の名前と構造**：Base UIにそろえる。各部品はBase UIのpropsの型を継承し、残りのpropsはすべて渡す。refは普通のpropとして受け取る（`forwardRef`は使わない）
-- **要素の切り替え**：Astroから使う`Text`・`Heading`・`VisuallyHidden`は、文字列で要素を選ぶ`as`を残す。`render`は`.tsx`の中での組み合わせ（例：`NavigationMenu.Trigger render={<Button …/>}`）に使う。この区分を`docs/specs/react-components.md`に書く
-- **スタイルの当て方**：状態はBase UIのdata属性（`[data-disabled]`・`[data-popup-open]`・`[data-active]`など）に当てる。見た目の種類（`appearance`・`color`など）はCSS Modulesのクラスで表し、種類ごとの対応表でクラスを選ぶ。Base UIのdata属性と名前が衝突しないよう、種類にはdata属性を使わない。`capitalize`によるクラス名の組み立てはやめる
-- **`className`の合成**：Base UIの`className`は関数も受け取るため、利用側から渡された`className`と内部のクラスを合成する補助関数を1つ用意する（Base UIの`mergeProps`は文字列しか結合しない）
-- **`Button`と`LinkButton`**：CSSは共有する。Base UIのドキュメントが「リンクをButtonで描画しない」としているため、2つに分ける
-  - マウスカーソルは、リンクは指の形、ボタンは矢印のまま差を残す
-  - `<button>`の既定スタイルが継承を切る`letter-spacing`・`word-spacing`・`text-transform`・`text-indent`・`text-align`は、共有するCSSで明示する
-  - リンクの無効化（`aria-disabled`と`preventDefault`の組み合わせ）は、HTMLにない振る舞いなのでやめる
-- **`OverflowNavigation`**
-  - 項目の幅を測って、何個まで表示できるかを決める処理は、今の`NavigationMenu`のものを引き継ぐ
-  - 幅を測る不可視の複製には、素の`LinkButton`を使う（`NavigationMenu.Link`はRootの中でないと動かないため）
-  - 見えている項目は`NavigationMenu.Link render={<LinkButton …/>}`で描画する
-  - Rootは`render={<div />}`にして、`SiteNavigation.astro`の`<nav aria-label>`を残す
-  - 「…」のポップアップは、`Portal`の`container`でnavの中に出す
-  - マウスを乗せたときに開く既定の挙動は、`onValueChange`で開いた理由が`'trigger-hover'`のときに`eventDetails.cancel()`を呼んで止める
-  - JSが動く前（`data-measured`がない状態）は`overflow-x: auto`にする
-- **ビルド**
-  - 部品ごとのファイルで出力する（`preserveModules`に相当する設定）
-  - `sideEffects: ["**/*.css"]`を指定する
-  - `@base-ui/react`のサブパス（`@base-ui/react/navigation-menu`など）にも当たるよう、外部扱いは正規表現で指定する。dependenciesもまとめて外部扱いにする
-- **BudouX**：`PageHeader.astro`で、文字列の見出しをBudouXで分節してから`Heading`に渡す
-- **`Prose`**：`apps/web`のAstroコンポーネントにし、スタイルはCSS Modulesのまま移す。Astroの`<style>`はスコープの都合で、Markdownが出力する要素にスタイルが当たらないため
-- **バージョン**：changesetでmajorとして記録する。`fixed`の設定により`@shikakun/design-tokens`も同じバージョンになることを確かめる
+- **shadcn/uiのようにコードを`apps/web`へコピーして持つ**：Storybookで単独開発できる構成と、monorepoの利点を失うため
+- **要素の切り替えをすべて`render`に統一する**：`render`はReact要素しか受け付けず、Astroや記事のMDXから使えないため
+- **見た目の種類をdata属性（`data-appearance`など）で表す**：Base UIのdata属性（`data-filled`・`data-active`など）と名前が衝突しうるため、CSS Modulesのクラスと対応表にした
+- **`Menu`をBase UIで作り直す**：サイトで使うのはナビの「…」だけで、サイト内のリンクの集まりには`role="menu"`より、Navigation Menuのディスクロージャー型が合うため。使う画面ができたときに追加する
+- **`PageList`・`FormattedDate`もサイトへ移す**：UI部品としての側面があるためライブラリに残し、Markdownの出力に依存する`Prose`だけを移した
 
-## 作業の分割
+当初計画からの変更点：
 
-ひとつのPull requestの中で、次の単位でコミットする。各コミットの時点で`apps/web`の呼び出しも直し、ビルドが壊れない順序にする。
+- **ナビのJSが大きかった原因**：計画では、1ファイルへの出力・`sideEffects`の未指定・`Heading`の先頭でのBudouXの読み込みを原因としていた。実際の主な原因は、Astroのアイランドがimport先のモジュール全体を入口にすることだった。`package.json`の`exports`に部品ごとの入口を追加し、アイランドは部品の入口から読み込むようにした
+- **共有スタイルの当て方**：計画では`composes`で共有する予定だった。別ファイルのクラスを`composes`で取り込むと、ViteがそのCSSを取り込んだ側にも複製し、規則の重複と順序の変化が起きたため、TSXでimportしてクラスを当てる形にした
+- **CSS Modulesの読み込み場所**：`Button`の中身を描画する`ButtonContent.tsx`が`Button.module.css`を先に読み込み、共有スタイルとの順序が入れ替わったため、CSS Modulesを読み込むのを`buttonClassNames.ts`の1か所にまとめた
+- **`className`を合成する補助関数**：作業2で用意する予定だったが、最初に使う作業4に回した
+- **`capitalize`の削除**：`Text`のクラス名の組み立てにも使われていたため、`Text`も対応表でクラスを選ぶ形に書き換えてから削除した
+- **`NavigationMenu.Link`の`render`**：関数の形で書く予定だったが、Base UIが`render`の要素のpropsを優先して統合することを確かめ、ドキュメントと同じ要素の形にした。関数の形ではHTMLの`color`属性の型が`LinkButton`の`color`と衝突した
+- **axeの設定**：ポップアップを開いた状態で、Base UIのフォーカスガード（`aria-hidden`でフォーカスできる要素）が`aria-hidden-focus`の違反になった。`.storybook/preview.ts`で、このルールの対象から`[data-base-ui-focus-guard]`だけを除いた
+- **`Prose`のCSS**：Astroで別ファイルとして読み込まれ、`global.css`より後ろに来るようになった。`.prose em`の太さの指定が和文の`em`の太字（`em:lang(ja)`）を上書きするようになったため、`.prose em`の太さの指定を削った
+- **見た目の細かな変化**：ナビのポップアップの開閉時間をトークン（0.2秒）にした（従来は0.15秒）。「…」ボタンにBase UIの`Button`が`tabindex="0"`を付けるようになった
+- **ナビのJSのサイズ**：作業1で69KB（gzip後24KB）まで減ったが、Base UIの`Button`とNavigation Menuを入れた結果、完了時は112KB（gzip後38KB）になった
+- **記事との組み合わせの確認方法**：`CONTENT_REF`ではなく、記事リポジトリの作業ツリーを書き換えた状態を`content:sync`で取り込んで確かめた
 
-1. **ビルドの整備**：`@base-ui/react`を追加し、部品ごとのファイル出力、`sideEffects`、外部扱い、`rolldownOptions`を整え、`react-icons`の分類を直す
-   - 確認：`pnpm build`が通り、ナビのクライアント用JSのサイズが小さくなる
-2. **共通の土台**：`className`を合成する補助関数を用意する。`Interactive`をCSSで共有するスタイルにし、公開をやめる
-   - 確認：`PageList`と`Button`の見た目が変わらない
-3. **見出しのBudouX**：`Heading`からBudouXを外し、`PageHeader.astro`で処理する
-   - 確認：ページの`<h1>`に`<wbr>`が入る
-4. **`Button`と`LinkButton`**：`Button`と`LinkButton`に分け、サイトの呼び出しを`LinkButton`に直す
-   - 確認：記事のタグボタン、リンク一覧、記事内のボタンの見た目と動作が変わらない
-5. **ナビ**：`NavigationMenu`と`OverflowNavigation`を作り、`SiteNavigation.astro`を置き換えたうえで、`Menu`と`@floating-ui/react`を削除する
-   - 確認：ナビゲーションの受け入れ条件
-6. **不要なものの整理**：`TextField`と`capitalize`を削除し、`formatDate`の公開をやめ、不要になった依存（`aria-attribute-types`など）を外す
-   - 確認：`pnpm lint`・`pnpm typecheck`・`pnpm test`が通る
-7. **`Prose`の移動**：`Prose`を`apps/web`へ移す。並行して、非公開リポジトリの作業ブランチで記事のimportを書き換える
-   - 確認：`CONTENT_REF`に作業ブランチを指定してビルドが通り、記事の見た目が変わらない
-8. **仕上げ**：changesetを追加し、`docs/specs`（`react-components.md`・`website.md`・`overview.md`など）を更新する
-   - 確認：仕様が実装と一致している
+## 作業の分割（実績）
 
-マージは、非公開リポジトリの作業ブランチの`main`へのマージと同じタイミングで行う。
+ひとつのPull requestの中で、次のコミットに分けた。
 
-## リスクと軽減策
+1. `f72a7c0` ビルドの整備：部品ごとのファイル出力、`sideEffects`、依存の外部扱い、`rolldownOptions`、部品ごとの入口、`@base-ui/react`の追加、`react-icons`の分類の修正
+2. `7166801` `Interactive`の廃止：共有スタイル（`src/styles/interactive.module.css`）にし、`Button`と`PageList`はTSXでimportする
+3. `e58f823` 見出しのBudouX：`PageHeader.astro`で分節して`<wbr>`を挟み、`Heading`とライブラリからBudouXを外す
+4. `02d0ad1` `Button`と`LinkButton`：Base UIの`Button`を包み、リンクを`LinkButton`に分ける
+5. `bc8dd6d` ナビ：Base UI準拠の`NavigationMenu`と`OverflowNavigation`を作り、`Menu`と`@floating-ui/react`を削除する
+6. `89c31bf` 不要なものの整理：`TextField`・`capitalize`の削除、`formatDate`の公開停止、`aria-attribute-types`の削除
+7. `dead42c` `Prose`の移動：`apps/web`の`Prose.astro`にし、記事リポジトリのimportを書き換える
+8. `7d3afe0` 仕上げ：changesetの追加と`docs/specs`の更新
 
-| リスク | 影響 | 軽減策 |
+あわせて、issueのテンプレートを、完了の書き換えをmainへのマージ前に行う形に変えた。
+
+マージは、記事リポジトリの`main`へ先にマージし、続けて公開リポジトリのPull requestをマージする。
+
+## リスクと軽減策（当時の判断）
+
+| リスク | 影響 | 軽減策と対応 |
 | --- | --- | --- |
-| 公開リポジトリと非公開リポジトリのマージの順序がずれる | 記事が古いimportを参照し、本番のビルド（デプロイ）が失敗する | 記事に影響する変更をコミット7にまとめる。`CONTENT_REF`で作業ブランチを合わせたビルドを受け入れ条件にし、両方を同時にマージする |
-| `.astro`やMDXから`render`や部品の組み合わせを使ってしまう | 開発時にエラーが出る。または状態が共有されず動かない | Astroから使う部品と`.tsx`の中で組み合わせる部品の区分を仕様に書く。組み合わせが必要な箇所は組み立て済みの部品（`OverflowNavigation`）として提供する |
-| VRTがない状態でCSSを全面的に書き換える | 見た目が意図せず変わっても気づけない | 作業前に主要なページのスクリーンショットを手元で撮り、移行後に目視で比べる |
-| Base UIのNavigation Menuの挙動が想定と違う（マウスで開く、ポップアップの出力先） | キーボード操作やランドマークの構造が受け入れ条件を満たさない | Storybookと実際のページで、受け入れ条件のキーボード操作を確かめる。満たせない場合は、「…」だけBase UIの`Popover`にする案を検討する |
-| 部品ごとのファイル出力でCSSの読み込みが変わる | `@shikakun/react/css`にスタイルが含まれなくなる | ビルド後に`dist/index.css`へ全部品のスタイルが含まれることを確かめる |
+| 公開リポジトリと非公開リポジトリのマージの順序がずれる | 記事が古いimportを参照し、本番のビルド（デプロイ）が失敗する | 記事に影響する変更をコミット7にまとめた。`Text`・`VisuallyHidden`の`as`を残したため、記事で書き換えるのは`Prose`のimportだけになった。記事リポジトリを先にマージし、続けて公開リポジトリをマージする |
+| `.astro`やMDXから`render`や部品の組み合わせを使ってしまう | 開発時にエラーが出る。または状態が共有されず動かない | 区分を[react-components.md](../specs/react-components.md)に書いた。組み合わせが必要なナビは組み立て済みの`OverflowNavigation`として提供した |
+| VRTがない状態でCSSを全面的に書き換える | 見た目が意図せず変わっても気づけない | 各段階でビルド後のHTMLと`dist/index.css`を移行前と比べ、差分が意図したものだけであることを確かめた。CSSの規則の順序の変化（共有スタイル、`Prose`）もこの比較で見つけた |
+| Base UIのNavigation Menuの挙動が想定と違う（マウスで開く、ポップアップの出力先） | キーボード操作やランドマークの構造が受け入れ条件を満たさない | ホバーでの開閉は`onValueChange`で止め、ポップアップは`OverflowNavigation`の要素の中に出力した。`Popover`への切り替えは不要だった。ポップアップの出力先は`play`関数で確かめる |
+| 部品ごとのファイル出力でCSSの読み込みが変わる | `@shikakun/react/css`にスタイルが含まれなくなる | `dist/index.css`は1ファイルのまま全部品のスタイルを含み、サイズも移行前と同じであることを確かめた |
 
 ## 完了の定義
 
@@ -167,7 +151,7 @@
 
 ## 参考
 
-- [docs/specs/react-components.md](../specs/react-components.md)：現行のコンポーネント仕様
+- [docs/specs/react-components.md](../specs/react-components.md)：コンポーネントの仕様
 - [docs/specs/website.md](../specs/website.md)：サイトでの利用箇所
 - [docs/specs/content-sync.md](../specs/content-sync.md)：`CONTENT_REF`と記事の同期
 - [docs/specs/ci-cd.md](../specs/ci-cd.md)：CIとデプロイ
