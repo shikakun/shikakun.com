@@ -49,8 +49,8 @@ export const FONT_FAMILY = 'Inter, "Noto Sans JP"';
 //   color.palette.green.300 → 枠線
 //   color.palette.green.800 → 文字
 export const COLOR_BACKGROUND = '#ffffff';
-export const COLOR_BORDER = '#87efae';
-export const COLOR_TEXT = '#3a5e47';
+export const COLOR_BORDER = '#87ead7';
+export const COLOR_TEXT = '#2f5f56';
 
 // タイトル先頭に来たとき、左端の余白を詰める全角の始め約物。
 // satori は OpenType の palt/chws を解さないため、負の textIndent で 1 行目だけ詰める。
