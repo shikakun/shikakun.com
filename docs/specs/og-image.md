@@ -40,7 +40,7 @@
 - タイトルは最大3行。超える場合は省略記号`…`で切り詰める。
 - タイトル先頭が全角の始め約物（「『（など）の場合、負の`textIndent`で1行目だけ左端に詰める（satoriはOpenTypeの`palt`/`chws`を解さないため）。
 - フォント（Inter・Noto Sans JPのMedium/SemiBold）とアバター画像は`apps/og/assets/`に同梱する。
-- 意匠（寸法・配色・フォントサイズ）は`src/consts.ts`に集約されている。配色は`@shikakun/design-tokens`のトークン値と一致する定数として持つ（design-tokensのJSエクスポートが型不整合のため。[design-tokens.md](./design-tokens.md)）。
+- 意匠（寸法・配色・フォントサイズ）は`src/consts.ts`に集約されている。配色は`@shikakun/design-tokens`のトークン値と一致する定数として持つ（design-tokensのJavaScriptのエクスポートが型不整合のため。[design-tokens.md](./design-tokens.md)）。
 
 ### 決定性
 

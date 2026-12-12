@@ -19,7 +19,7 @@
 | `./button`・`./link-button`・`./navigation-menu`・`./overflow-navigation`・`./text`・`./heading`・`./page-list`・`./formatted-date`・`./visually-hidden` | 各コンポーネント単体 |
 | `./css` | 全部品のスタイル |
 
-Astroのアイランド（`client:*`）として使う部品は、部品ごとの入口から読み込む。アイランドのJSにはimportしたモジュールが公開するものがすべて含まれるため、`.`から読み込むと全部品が含まれる。静的に描画する部品は`.`から読み込んでよい。
+Astroのアイランド（`client:*`）として使う部品は、部品ごとの入口から読み込む。アイランドのJavaScriptにはimportしたモジュールが公開するものがすべて含まれるため、`.`から読み込むと全部品が含まれる。静的に描画する部品は`.`から読み込んでよい。
 
 ## 設計の決まり
 
@@ -30,6 +30,7 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 - **`className`の合成**：Base UIの部品は`className`に状態を受け取る関数も渡せるため、内部のクラスとの合成は`src/utils/mergeClassName`で行う。
 - **共有スタイル**：複数の部品が使うスタイル（`src/styles/`）は、TSXでimportしてクラスを当てる。別ファイルのクラスを`composes`で取り込むと、ViteがそのCSSを取り込んだ側にも複製して出力し、規則の重複と順序の変化が起きる。`composes`は同じファイルの中だけで使う。
 - **CSSの順序**：`dist/index.css`の規則の順序はCSS Modulesのimport順で決まる。1つの部品の中でCSS Modulesを読み込む場所は1か所にまとめる（例：`Button`は`buttonClassNames.ts`だけが読み込む）。
+- **強制カラーモード**：強制カラーモード（`forced-colors: active`）では`box-shadow`が消え、背景色はシステムの色に上書きされる。このため、境界や状態をこれらだけで示さない。outlinedの枠線は`border`で描き、その太さのぶん余白を減らして大きさを保つ。フォーカスリングは`outline`で描き、強制カラーモードでは`Highlight`の色にする。ポップアップは透明な`outline`を持たせ、強制カラーモードでだけ境界が描かれるようにする。tintedの面で示す現在地（`aria-current="page"`）は、強制カラーモードで下線を足す。
 
 ## コンポーネント
 
@@ -37,7 +38,7 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 
 | コンポーネント | 内容 |
 | --- | --- |
-| `Button` | Base UIの`Button`にスタイルを当てた`<button>`。Base UIのprops（`disabled`・`focusableWhenDisabled`・`render`・`type`など）を受け取る。種類は`appearance`（text/outlined/tinted/filled、既定text）・`color`（primary/neutral/informative/negative、既定neutral）・`size`（s/m）・`shape`（square/circle/none）・`width`（auto/full/half/third）・`layout`（center/start/space-between）。中身は`leadingIcon`/`trailingIcon`付きのラベルか、`icon`だけ（このとき`aria-label`が必須）のどちらか。無効状態のスタイルは`[data-disabled]`に当てる |
+| `Button` | Base UIの`Button`にスタイルを当てた`<button>`。Base UIのprops（`disabled`・`focusableWhenDisabled`・`render`・`type`など）を受け取る。種類は`appearance`（text/outlined/tinted/filled、既定text）・`color`（primary/neutral/informative/negative、既定neutral）・`size`（s/m）・`shape`（square/circle/none）・`width`（auto/full/half/third）・`layout`（center/start/space-between）。中身は`leadingIcon`/`trailingIcon`付きのラベルか、`icon`だけ（このとき`aria-label`が必須）のどちらか。無効状態のスタイルは`[data-disabled]`に当てる。filledはホバー時に800、押下時に900へ背景を暗くし、白い文字のコントラストを保つ |
 | `LinkButton` | `Button`と同じ見た目の`<a>`。`href`は必須で、種類と中身のpropsは`Button`と共通。`target="_blank"`のときは`rel`を指定しなければ`noopener noreferrer`を付ける。無効状態は持たない |
 | `NavigationMenu` | Base UIの`NavigationMenu`にスタイルを当てた複合コンポーネント。`Root`・`Item`・`Link`・`Trigger`はBase UIのもの。`List`は項目の横並び、`Content`はポップアップ内の余白を持つ。`Popup`はBase UIの`Portal`・`Positioner`・`Popup`・`Viewport`をまとめ、`container`・`side`・`align`・`sideOffset`（既定4）を受け取る。開閉の表現は`[data-starting-style]`/`[data-ending-style]`での不透明度と拡大縮小 |
 | `OverflowNavigation` | `NavigationMenu`を組み立てた水平ナビゲーション。`items`は`{ href, label, target?, isCurrent? }`。ResizeObserverと非表示のghost要素で各項目の幅を計測し、入りきらない項目を「もっと見る」ボタンのポップアップへ折りたたむ。ポップアップは自身の要素の中に出力するため、利用側のナビゲーションランドマークの中に入る。ホバーでは開閉しない（`onValueChange`で`trigger-hover`を取り消す）。現在の項目は`isCurrent`で`aria-current="page"`になる。計測前（`data-measured`がない間）は横スクロールで表示する。Root要素は`<div>`で、`<nav>`は利用側で用意する |
@@ -62,6 +63,7 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 - ユニットテスト（`unit`、`pnpm test`）はVitest（jsdom環境）。`getHeadingStyle`・`getTextClassNames`・`formatDate`に`*.test.ts`がある。
 - ストーリーのテスト（`storybook`、`pnpm test-storybook`）は`@storybook/addon-vitest`で各storyをテストとして実行する。Vitestのブラウザモード（Playwright・chromium）で描画し、`play`関数も実行する。Storybookのビルドや配信は不要（[ci-cd.md](./ci-cd.md)）。
 - `.storybook/preview.ts`で`a11y.test: 'error'`を指定しており、axeによるアクセシビリティ違反があるとテストが失敗する。axeの`aria-hidden-focus`ルールは、Base UIがポップアップの前後に置くフォーカスガード（`[data-base-ui-focus-guard]`。Tabキーでのフォーカス移動を開閉ボタンとポップアップの間でつなぐ要素）を対象から除く。
+- `Design Tokens/Color`の`Palette`のstory（`src/design-tokens/Color.stories.tsx`）は、カラーパレットの一覧。読み込まれた`tokens.css`の`:root`から`--color-palette-*`を実行時に読み取り、色ごとに50〜950の段とhexを並べる。値をstoryに書き写さないので、パレットを変えてもページを直す必要はない。
 - `OverflowNavigation`の`Narrow`のstoryは、`play`関数で、幅が足りないときに項目が「もっと見る」へ折りたたまれることと、開いたポップアップの中のリンクがコンポーネントの中に表示されることを確かめる。
 
 ## 関連ファイル

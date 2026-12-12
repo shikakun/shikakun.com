@@ -25,7 +25,7 @@
   background-color: var(--color-palette-white);
   border-radius: var(--size-radius-m);
   box-shadow: var(--elevation-shadow-2);
-  outline: none;
+  outline: var(--size-border-m) solid transparent;
   overflow: hidden;
   transform-origin: var(--transform-origin);
   transition-property: opacity, transform;

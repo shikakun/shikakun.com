@@ -2,6 +2,11 @@
   padding-block: var(--size-spacing-3xl);
 }
 
+.footer > time {
+  color: var(--color-semantic-neutral-700);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 57.5rem) {
   .content {
     padding-inline-start: var(--size-spacing-m);
