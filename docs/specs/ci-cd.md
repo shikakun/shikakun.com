@@ -34,19 +34,34 @@ Pull requestのCIでは非公開コンテンツリポジトリへアクセスし
 1. `@shikakun/design-tokens`・`@shikakun/react`をビルド
 2. Deploy key（secret `CONTENT_REPO_DEPLOY_KEY`）をssh-agentへ登録
 3. `pnpm --filter @shikakun/web content:sync`を`CONTENT_REPO_URL=git@github.com:shikakun/shikakun.com-content.git`・`CONTENT_REF=main`・`CONTENT_REQUIRED='true'`で実行（取得失敗はエラー）
-4. `pnpm --filter @shikakun/web build`（`astro build`。この中でsitemap・feed.xmlも生成される）
-5. `cloudflare/wrangler-action`で`deploy --config apps/web/wrangler.jsonc`を実行し、`apps/web/dist`をCloudflare Workersの静的アセットとしてデプロイ（Worker名`web`などの設定は`apps/web/wrangler.jsonc`に書く）
+4. このリポジトリと、取り込んだコンテンツ（`apps/web/.content-cache`）のコミットの短いSHAを控える
+5. `pnpm --filter @shikakun/web build`（`astro build`。この中でsitemap・feed.xmlも生成される）
+6. `cloudflare/wrangler-action`で`deploy --config apps/web/wrangler.jsonc`を実行し、`apps/web/dist`をCloudflare Workersの静的アセットとしてデプロイ（Worker名`web`などの設定は`apps/web/wrangler.jsonc`に書く）。Workerのバージョンには、`--tag`にこのリポジトリのSHAを、`--message`に`code <SHA> / content <SHA> (<トリガー>)`を記録する
 
 必要なsecrets：`CONTENT_REPO_DEPLOY_KEY`・`CLOUDFLARE_API_TOKEN`・`CLOUDFLARE_ACCOUNT_ID`。
+
+ウェブサイトにはバージョン番号を付けず、リリースタグも作らない。コンテンツを毎日別のリポジトリから取り込むため、このリポジトリのタグだけでは本番の状態を再現できないからだ。どのデプロイがどのコードとコンテンツから作られたかは、Workerのバージョンに記録したSHAで追う。
+
+### ロールバック
+
+1. Cloudflareのダッシュボードか`wrangler rollback <version-id> --name web`で、戻したい時点のWorkerのバージョンへ切り替える。再ビルドしないので数秒で戻る。`<version-id>`は`wrangler versions list --name web`のメッセージから選ぶ
+2. 次の定期デプロイ（0:00 JST）や`main`へのpushで`main`の最新が出し直されるため、それまでに`main`（または非公開コンテンツリポジトリ）で原因のコミットをrevertするか修正する
 
 ## パッケージ公開（publish.yml）
 
 `main`へのpushで`changesets/action`を実行する。
 
 - 未リリースのchangesetがあれば、バージョン更新のPull request（タイトル「Update package versions」）を作成・更新する。
-- バージョン更新がmergeされると、`pnpm release`（全ビルド→`changeset publish`）でGitHub Packages（`npm.pkg.github.com`）へ公開し、GitHub Releasesを作成する。
+- バージョン更新がmergeされると、`pnpm release`（全ビルド→`changeset publish`）でGitHub Packages（`npm.pkg.github.com`）へ公開し、`@shikakun/react@0.1.0`の形式でタグを打ち、GitHub Releasesを作成する。タグは手で打たない。
 
 公開対象は`publishConfig`を持つ`@shikakun/design-tokens`と`@shikakun/react`（`apps/*`はprivate）。changesetsの設定は`.changeset/config.json`（`access: public`・`baseBranch: main`）。変更を入れる際は`pnpm changeset`でchangesetを追加する。
+
+- 2つのパッケージは`fixed`で常に同じバージョンにそろえ、デザインシステムとして1つのバージョン番号で扱う。片方だけを変えたときも両方のバージョンが上がる
+- `privatePackages`（`version: false`・`tag: false`）で、`apps/*`をバージョン更新とタグの対象から外す
+
+### ロールバック
+
+公開済みのバージョンは取り消さない（unpublishしない）。利用側で依存を前のバージョンに戻し、問題のあるバージョンは`npm deprecate`で利用者に知らせる。修正はpatchの新しいバージョンとして公開する。
 
 ## 関連ファイル
 
