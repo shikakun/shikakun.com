@@ -30,6 +30,7 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 - **`className`の合成**：Base UIの部品は`className`に状態を受け取る関数も渡せるため、内部のクラスとの合成は`src/utils/mergeClassName`で行う。
 - **共有スタイル**：複数の部品が使うスタイル（`src/styles/`）は、TSXでimportしてクラスを当てる。別ファイルのクラスを`composes`で取り込むと、ViteがそのCSSを取り込んだ側にも複製して出力し、規則の重複と順序の変化が起きる。`composes`は同じファイルの中だけで使う。
 - **CSSの順序**：`dist/index.css`の規則の順序はCSS Modulesのimport順で決まる。1つの部品の中でCSS Modulesを読み込む場所は1か所にまとめる（例：`Button`は`buttonClassNames.ts`だけが読み込む）。
+- **強制カラーモード**：強制カラーモード（`forced-colors: active`）では`box-shadow`が消え、背景色はシステムの色に上書きされる。このため、境界や状態をこれらだけで示さない。outlinedの枠線は`border`で描き、その太さのぶん余白を減らして大きさを保つ。フォーカスリングは`outline`で描き、強制カラーモードでは`Highlight`の色にする。ポップアップは透明な`outline`を持たせ、強制カラーモードでだけ境界が描かれるようにする。tintedの面で示す現在地（`aria-current="page"`）は、強制カラーモードで下線を足す。
 
 ## コンポーネント
 

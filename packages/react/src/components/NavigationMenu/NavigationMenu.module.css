@@ -25,7 +25,8 @@
   background-color: var(--color-palette-white);
   border-radius: var(--size-radius-m);
   box-shadow: var(--elevation-shadow-2);
-  outline: none;
+  /* 強制カラーでは影が消えるため、透明な枠をシステムの色で描かせてポップアップの境界を残す */
+  outline: var(--size-border-m) solid transparent;
   overflow: hidden;
   transform-origin: var(--transform-origin);
   transition-property: opacity, transform;
