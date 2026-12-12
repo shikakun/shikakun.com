@@ -36,9 +36,16 @@ jobs:
           CONTENT_REPO_URL: git@github.com:shikakun/shikakun.com-content.git
           CONTENT_REF: main
           CONTENT_REQUIRED: 'true'
+      - id: revisions
+        run: |
+          echo "code=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "content=$(git -C apps/web/.content-cache rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
       - run: pnpm --filter @shikakun/web build
       - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config apps/web/wrangler.jsonc
+          command: >-
+            deploy --config apps/web/wrangler.jsonc
+            --tag ${{ steps.revisions.outputs.code }}
+            --message "code ${{ steps.revisions.outputs.code }} / content ${{ steps.revisions.outputs.content }} (${{ github.event_name }})"
