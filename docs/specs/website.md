@@ -101,7 +101,7 @@ Astro統合として`@astrojs/mdx`・`@astrojs/react`・`@astrojs/sitemap`に加
 
 `src/styles/bracket-syntax.css`は角括弧構文が生成する要素のスタイル（[markdown-pipeline.md](./markdown-pipeline.md)）。
 
-選択範囲（`::selection`）は`primary-200`の背景に`primary-950`の文字。背景だけを変えるとリンクの文字が4.5:1を下回るため、文字色も指定する。
+選択範囲（`::selection`）は`primary-200`の背景に`primary-950`の文字。背景だけを変えると、`primary-700`（ナビゲーション、コードの予約語）や`neutral-700`（日付、キャプション）の文字が4.5:1を下回るため、文字色も指定する。
 
 ## 配色
 
@@ -109,8 +109,7 @@ Astro統合として`@astrojs/mdx`・`@astrojs/react`・`@astrojs/sitemap`に加
 
 | 役割 | トークン | 白に対するコントラスト | 使う場所 |
 | --- | --- | --- | --- |
-| 見出しの墨 | `primary-950` | 15.05:1 | 記事の見出し（`Prose`）、ページタイトル（`PageHeader`） |
-| 本文の墨 | `primary-900` | 10.75:1 | 全体の文字色（`Layout`）、`PageList`のタイトル |
+| 墨 | `primary-900` | 10.75:1 | 全体の文字色（`Layout`）。本文、見出し、ページタイトル、`PageList`のタイトル |
 | 差し色 | `primary-700` | 5.14:1 | 本文中のリンクの下線、ナビゲーション、コードの予約語・定数 |
 | 補助の文字 | `neutral-700` | 5.31:1 | 日付（`PageList`・記事末尾）、キャプション、コードのコメント |
 | 面 | `primary-100`・`neutral-100` | — | 操作できるもののホバーや`tinted`・コード（ブロックとインライン） |

@@ -52,7 +52,6 @@
 }
 
 .prose h1 {
-  color: var(--color-semantic-primary-950);
   font-size: var(--typography-font-size-2xl);
   font-weight: var(--typography-font-weight-normal);
   line-height: var(--typography-line-height-2xl-dense);
@@ -61,7 +60,6 @@
 }
 
 .prose h2 {
-  color: var(--color-semantic-primary-950);
   font-size: var(--typography-font-size-2xl);
   font-weight: var(--typography-font-weight-normal);
   line-height: var(--typography-line-height-2xl-dense);
@@ -73,7 +71,6 @@
 .prose h4,
 .prose h5,
 .prose h6 {
-  color: var(--color-semantic-primary-950);
   font-size: var(--typography-font-size-xl);
   font-weight: var(--typography-font-weight-bold);
   line-height: var(--typography-line-height-xl-dense);
