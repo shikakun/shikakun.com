@@ -37,14 +37,50 @@ export const LIGHTNESS: Record<Step, number> = {
   '900': round((BASE_LIGHTNESS['800'] + BASE_LIGHTNESS['950']) / 2, 3),
 };
 
-const HUE: Record<ColorName, number> = {
-  green: 155,
-  blue: 260,
-  red: 28,
-  gray: 155,
+const PRIMARY_HUE = 180;
+
+const INFORMATIVE_HUE = 265;
+
+const NEGATIVE_HUE = {
+  surfaceUpTo500: 56,
+  textFrom700: 30,
 };
 
-const PRIMARY_GAMUT_RATIO: Record<Step, number> = {
+function negativeHue(step: Step): number {
+  const lightness = LIGHTNESS[step];
+  const surfaceEnd = LIGHTNESS['500'];
+  const textStart = LIGHTNESS['700'];
+  if (lightness >= surfaceEnd) return NEGATIVE_HUE.surfaceUpTo500;
+  if (lightness <= textStart) return NEGATIVE_HUE.textFrom700;
+  const t = (lightness - textStart) / (surfaceEnd - textStart);
+  return round(
+    NEGATIVE_HUE.textFrom700 + (NEGATIVE_HUE.surfaceUpTo500 - NEGATIVE_HUE.textFrom700) * t,
+    1,
+  );
+}
+
+const HUE: Record<ColorName, (step: Step) => number> = {
+  green: () => PRIMARY_HUE,
+  blue: () => INFORMATIVE_HUE,
+  red: negativeHue,
+  gray: () => PRIMARY_HUE,
+};
+
+const PRIMARY_PERCEIVED_CHROMA: Record<Step, number> = {
+  '50': 9,
+  '100': 17,
+  '200': 33,
+  '300': 50,
+  '400': 53,
+  '500': 54,
+  '600': 46,
+  '700': 35,
+  '800': 25,
+  '900': 18,
+  '950': 13,
+};
+
+const GAMUT_RATIO: Record<Step, number> = {
   '50': 0.62,
   '100': 0.62,
   '200': 0.66,
@@ -58,14 +94,14 @@ const PRIMARY_GAMUT_RATIO: Record<Step, number> = {
   '950': 0.4,
 };
 
+const MAX_GAMUT_RATIO = 0.9;
+
 const MAX_PERCEIVED_CHROMA_RELATIVE_TO_PRIMARY: Record<'blue' | 'red', number> = {
   blue: 1.2,
   red: 1.35,
 };
 
-const MAX_GAMUT_RATIO_WHEN_RAISING = 0.9;
-
-const NEUTRAL_PERCEIVED_CHROMA = 6;
+const NEUTRAL_PERCEIVED_CHROMA = 7;
 
 function round(value: number, digits: number): number {
   const factor = 10 ** digits;
@@ -119,40 +155,50 @@ function withSinglePeak(chromas: number[]): number[] {
   return result;
 }
 
-function chromaByGamutRatio(hue: number): number[] {
+function primaryChroma(): number[] {
   return withSinglePeak(
-    STEPS.map((step) => maxSrgbChroma(LIGHTNESS[step], hue) * PRIMARY_GAMUT_RATIO[step]),
+    STEPS.map((step) => {
+      const lightness = LIGHTNESS[step];
+      const isLightStep = lightness >= LIGHTNESS['300'];
+      const maxRatio = isLightStep ? GAMUT_RATIO[step] : MAX_GAMUT_RATIO;
+      return chromaForPerceivedChroma(
+        lightness,
+        PRIMARY_HUE,
+        PRIMARY_PERCEIVED_CHROMA[step],
+        maxSrgbChroma(lightness, PRIMARY_HUE) * maxRatio,
+      );
+    }),
   );
 }
 
-function chromaWithinPrimaryBand(name: 'blue' | 'red', primaryChroma: number[]): number[] {
-  const hue = HUE[name];
-  const byGamutRatio = chromaByGamutRatio(hue);
+function chromaWithinPrimaryBand(name: 'blue' | 'red', primary: number[]): number[] {
+  const hueAt = HUE[name];
   return withSinglePeak(
     STEPS.map((step, i) => {
       const lightness = LIGHTNESS[step];
+      const hue = hueAt(step);
       const maxChroma = maxSrgbChroma(lightness, hue);
-      const primaryPerceivedChroma = perceivedChroma(oklch(lightness, primaryChroma[i], HUE.green));
+      const primaryPerceived = perceivedChroma(oklch(lightness, primary[i], PRIMARY_HUE));
       const lower = chromaForPerceivedChroma(
         lightness,
         hue,
-        primaryPerceivedChroma,
-        maxChroma * MAX_GAMUT_RATIO_WHEN_RAISING,
+        primaryPerceived,
+        maxChroma * MAX_GAMUT_RATIO,
       );
       const upper = chromaForPerceivedChroma(
         lightness,
         hue,
-        primaryPerceivedChroma * MAX_PERCEIVED_CHROMA_RELATIVE_TO_PRIMARY[name],
+        primaryPerceived * MAX_PERCEIVED_CHROMA_RELATIVE_TO_PRIMARY[name],
         maxChroma,
       );
-      return Math.min(Math.max(byGamutRatio[i], lower), upper);
+      return Math.min(Math.max(maxChroma * GAMUT_RATIO[step], lower), upper);
     }),
   );
 }
 
 function neutralChroma(): number[] {
   return STEPS.map((step) =>
-    chromaForPerceivedChroma(LIGHTNESS[step], HUE.gray, NEUTRAL_PERCEIVED_CHROMA, 0.05),
+    chromaForPerceivedChroma(LIGHTNESS[step], PRIMARY_HUE, NEUTRAL_PERCEIVED_CHROMA, 0.05),
   );
 }
 
@@ -178,14 +224,14 @@ function token(lightness: number, chroma: number, hue: number): ColorToken {
   };
 }
 
-function scale(hue: number, chromas: number[]): Record<Step, ColorToken> {
+function scale(name: ColorName, chromas: number[]): Record<Step, ColorToken> {
   return Object.fromEntries(
-    STEPS.map((step, i) => [step, token(LIGHTNESS[step], chromas[i], hue)]),
+    STEPS.map((step, i) => [step, token(LIGHTNESS[step], chromas[i], HUE[name](step))]),
   ) as Record<Step, ColorToken>;
 }
 
 export function generatePalette() {
-  const green = chromaByGamutRatio(HUE.green);
+  const green = primaryChroma();
   return {
     $schema: 'https://www.designtokens.org/schemas/2025.10/format.json',
     color: {
@@ -196,10 +242,10 @@ export function generatePalette() {
         transparent: {
           $value: { colorSpace: 'oklch', components: [0, 0, 0], alpha: 0, hex: '#00000000' },
         },
-        gray: scale(HUE.gray, neutralChroma()),
-        green: scale(HUE.green, green),
-        blue: scale(HUE.blue, chromaWithinPrimaryBand('blue', green)),
-        red: scale(HUE.red, chromaWithinPrimaryBand('red', green)),
+        gray: scale('gray', neutralChroma()),
+        green: scale('green', green),
+        blue: scale('blue', chromaWithinPrimaryBand('blue', green)),
+        red: scale('red', chromaWithinPrimaryBand('red', green)),
       },
     },
   };
