@@ -138,17 +138,16 @@
 
 /* a（classを持つLinkButtonなどの部品は、部品側の配色に任せる） */
 .prose a:where(:not([class]), [data-footnote-backref]) {
-  color: var(--color-semantic-primary-700);
+  text-decoration-color: var(--color-semantic-primary-700);
   text-decoration-thickness: var(--size-border-m);
 }
 
 .prose a:where(:not([class]), [data-footnote-backref]):hover {
-  color: var(--color-semantic-primary-800);
   text-decoration-thickness: var(--size-border-l);
 }
 
 .prose a:where(:not([class]), [data-footnote-backref]):active {
-  color: var(--color-semantic-primary-900);
+  color: var(--color-semantic-primary-950);
 }
 
 /* strong, em */

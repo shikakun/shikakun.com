@@ -24,7 +24,7 @@
   overflow-wrap: anywhere;
 
   /* テキストと下線の距離をすこし空ける */
-  text-underline-offset: 0.1em;
+  text-underline-offset: 0.2em;
 
   /* モバイルデバイスでディスプレイを回転させた場合に、意図せずテキストが拡大される挙動を防ぐ */
   -webkit-text-size-adjust: 100%;
