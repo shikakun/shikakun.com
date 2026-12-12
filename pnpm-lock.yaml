@@ -264,6 +264,9 @@ importers:
       astro:
         specifier: 7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@10.2.2))(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
+      budoux:
+        specifier: 0.10.5
+        version: 0.10.5
       fast-xml-parser:
         specifier: 5.12.1
         version: 5.12.1
@@ -346,9 +349,6 @@ importers:
       aria-attribute-types:
         specifier: 1.0.0
         version: 1.0.0
-      budoux:
-        specifier: 0.10.5
-        version: 0.10.5
       clsx:
         specifier: ^2.1.1
         version: 2.1.1

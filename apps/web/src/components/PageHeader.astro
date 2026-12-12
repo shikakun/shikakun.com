@@ -1,5 +1,6 @@
 ---
 import { Heading, Text } from '@shikakun/react';
+import { japaneseParser } from '../lib/budoux';
 import styles from './PageHeader.module.css';
 
 interface Props {
@@ -8,9 +9,12 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const phrases = japaneseParser.parse(title);
 ---
 
 <header class={styles.header}>
-  <Heading level={1}>{title}</Heading>
+  <Heading level={1}>
+    {phrases.map((phrase, index) => (index === 0 ? phrase : <><wbr />{phrase}</>))}
+  </Heading>
   {description && <Text as="p" fontSize="m" lineHeight="normal">{description}</Text>}
 </header>
