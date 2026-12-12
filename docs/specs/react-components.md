@@ -19,7 +19,7 @@
 | `./button`・`./link-button`・`./navigation-menu`・`./overflow-navigation`・`./text`・`./heading`・`./page-list`・`./formatted-date`・`./visually-hidden` | 各コンポーネント単体 |
 | `./css` | 全部品のスタイル |
 
-Astroのアイランド（`client:*`）として使う部品は、部品ごとの入口から読み込む。アイランドのJSにはimportしたモジュールが公開するものがすべて含まれるため、`.`から読み込むと全部品が含まれる。静的に描画する部品は`.`から読み込んでよい。
+Astroのアイランド（`client:*`）として使う部品は、部品ごとの入口から読み込む。アイランドのJavaScriptにはimportしたモジュールが公開するものがすべて含まれるため、`.`から読み込むと全部品が含まれる。静的に描画する部品は`.`から読み込んでよい。
 
 ## 設計の決まり
 

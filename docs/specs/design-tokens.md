@@ -48,7 +48,7 @@
 ## 利用方法と既知の問題
 
 - **CSS変数として使うのが実際の利用方法**。`apps/web`の`Layout.astro`と`packages/react`のStorybookが`@shikakun/design-tokens/css`をimportし、各CSS Modulesが`var(--…)`で参照する。
-- **JSエクスポートは実質使えない**：`dist/index.js`（javascript/esm形式）と`dist/index.d.ts`（カスタム宣言）の構造が一致しておらず、JavaScript/TypeScriptからトークン値を参照できない。このため、JSでトークン値が必要な箇所（例：`apps/og/src/consts.ts`の配色）は値をローカル定数として持ち、対応するトークン名をコメントに記す運用になっている。
+- **JavaScriptのエクスポートは実質使えない**：`dist/index.js`（javascript/esm形式）と`dist/index.d.ts`（カスタム宣言）の構造が一致しておらず、JavaScript/TypeScriptからトークン値を参照できない。このため、JavaScriptでトークン値が必要な箇所（例：`apps/og/src/consts.ts`の配色）は値をローカル定数として持ち、対応するトークン名をコメントに記す運用になっている。
 
 ## 関連ファイル
 
