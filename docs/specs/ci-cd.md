@@ -52,9 +52,16 @@ Pull requestのCIでは非公開コンテンツリポジトリへアクセスし
 `main`へのpushで`changesets/action`を実行する。
 
 - 未リリースのchangesetがあれば、バージョン更新のPull request（タイトル「Update package versions」）を作成・更新する。
-- バージョン更新がmergeされると、`pnpm release`（全ビルド→`changeset publish`）でGitHub Packages（`npm.pkg.github.com`）へ公開し、GitHub Releasesを作成する。
+- バージョン更新がmergeされると、`pnpm release`（全ビルド→`changeset publish`）でGitHub Packages（`npm.pkg.github.com`）へ公開し、`@shikakun/react@0.1.0`の形式でタグを打ち、GitHub Releasesを作成する。タグは手で打たない。
 
 公開対象は`publishConfig`を持つ`@shikakun/design-tokens`と`@shikakun/react`（`apps/*`はprivate）。changesetsの設定は`.changeset/config.json`（`access: public`・`baseBranch: main`）。変更を入れる際は`pnpm changeset`でchangesetを追加する。
+
+- 2つのパッケージは`fixed`で常に同じバージョンにそろえ、デザインシステムとして1つのバージョン番号で扱う。片方だけを変えたときも両方のバージョンが上がる
+- `privatePackages`（`version: false`・`tag: false`）で、`apps/*`をバージョン更新とタグの対象から外す
+
+### ロールバック
+
+公開済みのバージョンは取り消さない（unpublishしない）。利用側で依存を前のバージョンに戻し、問題のあるバージョンは`npm deprecate`で利用者に知らせる。修正はpatchの新しいバージョンとして公開する。
 
 ## 関連ファイル
 
