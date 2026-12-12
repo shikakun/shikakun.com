@@ -3,10 +3,14 @@ export { Button, LinkButton } from './Button';
 export { FormattedDate } from './FormattedDate';
 export type { HeadingProps } from './Heading';
 export { Heading } from './Heading';
-export type { MenuItemProps, MenuProps } from './Menu';
-export { Menu } from './Menu';
-export type { NavigationMenuItem, NavigationMenuProps } from './NavigationMenu';
+export type {
+  NavigationMenuContentProps,
+  NavigationMenuListProps,
+  NavigationMenuPopupProps,
+} from './NavigationMenu';
 export { NavigationMenu } from './NavigationMenu';
+export type { OverflowNavigationItem, OverflowNavigationProps } from './OverflowNavigation';
+export { OverflowNavigation } from './OverflowNavigation';
 export type { PageListItem, PageListProps } from './PageList';
 export { PageList } from './PageList';
 export type { ProseProps } from './Prose';

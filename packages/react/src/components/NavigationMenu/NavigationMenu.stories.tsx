@@ -1,45 +1,52 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { LuChevronDown } from 'react-icons/lu';
+import { Button, LinkButton } from '../Button';
 import { NavigationMenu } from './NavigationMenu';
 
-const meta: Meta<typeof NavigationMenu> = {
+const meta: Meta<typeof NavigationMenu.Root> = {
   title: 'Components/NavigationMenu',
-  component: NavigationMenu,
+  component: NavigationMenu.Root,
   tags: ['autodocs'],
 };
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const items = [
-  { href: '/', label: 'Home', isCurrent: true },
-  { href: '/poetry', label: 'Poetry' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About' },
+const guides = [
+  { href: '#getting-started', label: 'はじめに' },
+  { href: '#components', label: 'コンポーネント' },
+  { href: '#tokens', label: 'デザイントークン' },
 ];
 
 export const Default: Story = {
-  args: { items },
-};
-
-export const Narrow: Story = {
-  args: { items },
-  decorators: [
-    (Story) => (
-      <div style={{ width: 200 }}>
-        <Story />
-      </div>
-    ),
-  ],
-};
-
-export const VeryNarrow: Story = {
-  args: { items },
-  decorators: [
-    (Story) => (
-      <div style={{ width: 60 }}>
-        <Story />
-      </div>
-    ),
-  ],
+  render: () => (
+    <NavigationMenu.Root>
+      <NavigationMenu.List>
+        <NavigationMenu.Item>
+          <NavigationMenu.Link render={<LinkButton href="#home">ホーム</LinkButton>} />
+        </NavigationMenu.Item>
+        <NavigationMenu.Item>
+          <NavigationMenu.Trigger
+            render={<Button trailingIcon={<LuChevronDown size={18} />}>ガイド</Button>}
+          />
+          <NavigationMenu.Content>
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+              {guides.map(({ href, label }) => (
+                <li key={href}>
+                  <NavigationMenu.Link
+                    render={
+                      <LinkButton href={href} width="full" shape="none" layout="start">
+                        {label}
+                      </LinkButton>
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+          </NavigationMenu.Content>
+        </NavigationMenu.Item>
+      </NavigationMenu.List>
+      <NavigationMenu.Popup align="start" />
+    </NavigationMenu.Root>
+  ),
 };
