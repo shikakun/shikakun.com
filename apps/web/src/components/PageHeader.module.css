@@ -5,6 +5,10 @@
   padding-block: var(--size-spacing-2xl);
 }
 
+.title {
+  color: var(--color-semantic-primary-950);
+}
+
 @media (min-width: 57.5rem) {
   .header {
     padding-inline-start: var(--size-spacing-m);

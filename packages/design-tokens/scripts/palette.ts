@@ -68,10 +68,10 @@ const HUE: Record<ColorName, (step: Step) => number> = {
 
 const PRIMARY_PERCEIVED_CHROMA: Record<Step, number> = {
   '50': 9,
-  '100': 17,
-  '200': 33,
-  '300': 50,
-  '400': 53,
+  '100': 13,
+  '200': 24,
+  '300': 34,
+  '400': 42,
   '500': 54,
   '600': 46,
   '700': 35,
@@ -83,7 +83,7 @@ const PRIMARY_PERCEIVED_CHROMA: Record<Step, number> = {
 const GAMUT_RATIO: Record<Step, number> = {
   '50': 0.62,
   '100': 0.62,
-  '200': 0.66,
+  '200': 0.62,
   '300': 0.62,
   '400': 0.72,
   '500': 0.8,

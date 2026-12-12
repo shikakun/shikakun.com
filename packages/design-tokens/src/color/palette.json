@@ -115,29 +115,29 @@
         "100": {
           "$value": {
             "colorSpace": "oklch",
-            "components": [0.962, 0.0331, 180],
-            "hex": "#dcfaf3"
+            "components": [0.962, 0.0232, 180],
+            "hex": "#e3f8f3"
           }
         },
         "200": {
           "$value": {
             "colorSpace": "oklch",
-            "components": [0.925, 0.0738, 180],
-            "hex": "#b0f7e8"
+            "components": [0.925, 0.0512, 180],
+            "hex": "#c2f2e7"
           }
         },
         "300": {
           "$value": {
             "colorSpace": "oklch",
-            "components": [0.871, 0.098, 180],
-            "hex": "#87ead7"
+            "components": [0.871, 0.0787, 180],
+            "hex": "#9ae6d6"
           }
         },
         "400": {
           "$value": {
             "colorSpace": "oklch",
-            "components": [0.792, 0.1293, 180],
-            "hex": "#3dd6be"
+            "components": [0.792, 0.102, 180],
+            "hex": "#68d1be"
           }
         },
         "500": {

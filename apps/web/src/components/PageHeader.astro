@@ -13,7 +13,7 @@ const phrases = japaneseParser.parse(title);
 ---
 
 <header class={styles.header}>
-  <Heading level={1}>
+  <Heading level={1} className={styles.title}>
     {phrases.map((phrase, index) => (index === 0 ? phrase : <><wbr />{phrase}</>))}
   </Heading>
   {description && <Text as="p" fontSize="m" lineHeight="normal">{description}</Text>}

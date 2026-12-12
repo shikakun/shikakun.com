@@ -4,6 +4,19 @@
   font-weight: var(--typography-font-weight-normal);
   line-height: var(--typography-line-height-m-comfort);
   letter-spacing: var(--typography-letter-spacing-default);
+
+  /* shikiConfig.theme: 'css-variables'のコードブロックの配色 */
+  --astro-code-foreground: var(--color-semantic-neutral-950);
+  --astro-code-background: var(--color-semantic-neutral-100);
+  --astro-code-token-keyword: var(--color-semantic-primary-700);
+  --astro-code-token-constant: var(--color-semantic-primary-700);
+  --astro-code-token-link: var(--color-semantic-primary-700);
+  --astro-code-token-string: var(--color-semantic-primary-800);
+  --astro-code-token-string-expression: var(--color-semantic-primary-800);
+  --astro-code-token-comment: var(--color-semantic-neutral-700);
+  --astro-code-token-function: var(--astro-code-foreground);
+  --astro-code-token-parameter: var(--astro-code-foreground);
+  --astro-code-token-punctuation: var(--astro-code-foreground);
 }
 
 /* コンテナの先頭・末尾の余白の削除 */
@@ -39,6 +52,7 @@
 }
 
 .prose h1 {
+  color: var(--color-semantic-primary-950);
   font-size: var(--typography-font-size-2xl);
   font-weight: var(--typography-font-weight-normal);
   line-height: var(--typography-line-height-2xl-dense);
@@ -47,6 +61,7 @@
 }
 
 .prose h2 {
+  color: var(--color-semantic-primary-950);
   font-size: var(--typography-font-size-2xl);
   font-weight: var(--typography-font-weight-normal);
   line-height: var(--typography-line-height-2xl-dense);
@@ -58,6 +73,7 @@
 .prose h4,
 .prose h5,
 .prose h6 {
+  color: var(--color-semantic-primary-950);
   font-size: var(--typography-font-size-xl);
   font-weight: var(--typography-font-weight-bold);
   line-height: var(--typography-line-height-xl-dense);
@@ -118,6 +134,21 @@
 
 .prose hr + * {
   margin-block-start: 0;
+}
+
+/* a（classを持つLinkButtonなどの部品は、部品側の配色に任せる） */
+.prose a:where(:not([class]), [data-footnote-backref]) {
+  color: var(--color-semantic-primary-700);
+  text-decoration-thickness: var(--size-border-m);
+}
+
+.prose a:where(:not([class]), [data-footnote-backref]):hover {
+  color: var(--color-semantic-primary-800);
+  text-decoration-thickness: var(--size-border-l);
+}
+
+.prose a:where(:not([class]), [data-footnote-backref]):active {
+  color: var(--color-semantic-primary-900);
 }
 
 /* strong, em */
@@ -253,7 +284,7 @@
   font-size: var(--typography-font-size-s);
   line-height: var(--typography-line-height-s-normal);
   color: var(--color-semantic-neutral-950);
-  background-color: var(--color-semantic-neutral-200);
+  background-color: var(--color-semantic-neutral-100);
   border-radius: var(--size-radius-m);
 }
 
@@ -303,7 +334,7 @@
   padding-block: var(--size-spacing-xs);
   padding-inline: var(--size-spacing-m);
   text-align: start;
-  border-block-end: var(--size-border-m) solid var(--color-semantic-neutral-400);
+  border-block-end: var(--size-border-m) solid var(--color-semantic-neutral-300);
 }
 
 .prose tbody th:first-child,
