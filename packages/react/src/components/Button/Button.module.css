@@ -204,11 +204,11 @@
 }
 
 .appearanceFilledColorPrimary:not([data-disabled]):hover {
-  background-color: var(--color-semantic-primary-600);
+  background-color: var(--color-semantic-primary-800);
 }
 
 .appearanceFilledColorPrimary:not([data-disabled]):active {
-  background-color: var(--color-semantic-primary-500);
+  background-color: var(--color-semantic-primary-900);
 }
 
 .appearanceFilledColorNeutral {
@@ -217,11 +217,11 @@
 }
 
 .appearanceFilledColorNeutral:not([data-disabled]):hover {
-  background-color: var(--color-semantic-neutral-600);
+  background-color: var(--color-semantic-neutral-800);
 }
 
 .appearanceFilledColorNeutral:not([data-disabled]):active {
-  background-color: var(--color-semantic-neutral-500);
+  background-color: var(--color-semantic-neutral-900);
 }
 
 .appearanceFilledColorInformative {
@@ -230,11 +230,11 @@
 }
 
 .appearanceFilledColorInformative:not([data-disabled]):hover {
-  background-color: var(--color-semantic-informative-600);
+  background-color: var(--color-semantic-informative-800);
 }
 
 .appearanceFilledColorInformative:not([data-disabled]):active {
-  background-color: var(--color-semantic-informative-500);
+  background-color: var(--color-semantic-informative-900);
 }
 
 .appearanceFilledColorNegative {
@@ -243,11 +243,11 @@
 }
 
 .appearanceFilledColorNegative:not([data-disabled]):hover {
-  background-color: var(--color-semantic-negative-600);
+  background-color: var(--color-semantic-negative-800);
 }
 
 .appearanceFilledColorNegative:not([data-disabled]):active {
-  background-color: var(--color-semantic-negative-500);
+  background-color: var(--color-semantic-negative-900);
 }
 
 /**
