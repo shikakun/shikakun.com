@@ -18,6 +18,10 @@
       "types": "./dist/components/FormattedDate/FormattedDate.d.ts",
       "import": "./dist/components/FormattedDate/FormattedDate.js"
     },
+    "./link-button": {
+      "types": "./dist/components/Button/LinkButton.d.ts",
+      "import": "./dist/components/Button/LinkButton.js"
+    },
     "./heading": {
       "types": "./dist/components/Heading/Heading.d.ts",
       "import": "./dist/components/Heading/Heading.js"

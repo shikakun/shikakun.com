@@ -1,5 +1,5 @@
-export type { ButtonProps } from './Button';
-export { Button } from './Button';
+export type { ButtonProps, LinkButtonProps } from './Button';
+export { Button, LinkButton } from './Button';
 export { FormattedDate } from './FormattedDate';
 export type { HeadingProps } from './Heading';
 export { Heading } from './Heading';

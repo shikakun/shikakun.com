@@ -27,7 +27,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Button, type ButtonProps } from '../Button';
+import { Button, type ButtonProps, LinkButton, type LinkButtonProps } from '../Button';
 import styles from './Menu.module.css';
 
 interface MenuContextValue {
@@ -138,17 +138,15 @@ function MenuRoot({
 
 MenuRoot.displayName = 'Menu';
 
-type MenuTriggerType = 'button';
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
-type MenuTriggerProps = {
-  readonly type?: MenuTriggerType;
-} & Omit<ButtonProps, 'onClick' | 'href' | 'target' | 'type'>;
+type MenuTriggerProps = DistributiveOmit<ButtonProps, 'onClick' | 'type'>;
 
-function MenuTrigger({ type: _type = 'button', ...buttonProps }: MenuTriggerProps) {
+function MenuTrigger(buttonProps: MenuTriggerProps) {
   const { refs, getReferenceProps } = useMenuContext();
   return (
     <Button
-      ref={refs.setReference as Ref<HTMLButtonElement>}
+      ref={refs.setReference}
       type="button"
       {...buttonProps}
       {...(getReferenceProps() as object)}
@@ -201,12 +199,9 @@ MenuPopup.displayName = 'Menu.Popup';
 type MenuItemButtonProps = {
   readonly href?: never;
   readonly onClick?: () => void;
-} & Omit<ButtonProps, 'onClick' | 'href' | 'target' | 'type' | 'appearance'>;
+} & DistributiveOmit<ButtonProps, 'onClick' | 'type' | 'appearance'>;
 
-type MenuItemLinkProps = {
-  readonly href: string;
-  readonly target?: string;
-} & Omit<ButtonProps, 'href' | 'target' | 'onClick' | 'type' | 'appearance'>;
+type MenuItemLinkProps = DistributiveOmit<LinkButtonProps, 'onClick' | 'appearance'>;
 
 export type MenuItemProps = MenuItemButtonProps | MenuItemLinkProps;
 
@@ -222,7 +217,7 @@ function MenuItemButton({ onClick, disabled, ...buttonProps }: MenuItemButtonPro
         width="full"
         layout="space-between"
         {...buttonProps}
-        ref={ref as Ref<HTMLButtonElement>}
+        ref={ref}
         type="button"
         appearance="text"
         shape="none"
@@ -241,7 +236,7 @@ function MenuItemButton({ onClick, disabled, ...buttonProps }: MenuItemButtonPro
   );
 }
 
-function MenuItemLink({ href, target, disabled, ...buttonProps }: MenuItemLinkProps) {
+function MenuItemLink(linkProps: MenuItemLinkProps) {
   const { getItemProps, activeIndex, closeMenu } = useMenuContext();
   const { ref, index } = useListItem();
   const isActive = activeIndex === index;
@@ -249,22 +244,15 @@ function MenuItemLink({ href, target, disabled, ...buttonProps }: MenuItemLinkPr
 
   return (
     <li className={styles.item} role="presentation">
-      <Button
+      <LinkButton
         width="full"
         layout="space-between"
-        {...buttonProps}
+        {...linkProps}
         ref={ref as Ref<HTMLAnchorElement>}
-        href={href}
-        target={target}
         appearance="text"
         shape="none"
-        disabled={disabled}
         tabIndex={tabIndex}
-        {...(getItemProps({
-          onClick: () => {
-            if (!disabled) closeMenu();
-          },
-        }) as object)}
+        {...(getItemProps({ onClick: closeMenu }) as object)}
       />
     </li>
   );

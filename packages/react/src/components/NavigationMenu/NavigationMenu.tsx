@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LuEllipsis } from 'react-icons/lu';
-import { Button } from '../Button';
+import { Button, LinkButton } from '../Button';
 import { Menu } from '../Menu';
 import styles from './NavigationMenu.module.css';
 
@@ -84,7 +84,7 @@ export const NavigationMenu = ({ items }: NavigationMenuProps) => {
               measureItemRefs.current[i] = el;
             }}
           >
-            <Button href={item.href}>{item.label}</Button>
+            <LinkButton href={item.href}>{item.label}</LinkButton>
           </span>
         ))}
         <span ref={measureTriggerRef}>
@@ -95,7 +95,7 @@ export const NavigationMenu = ({ items }: NavigationMenuProps) => {
       <ul className={styles.list}>
         {visibleItems.map(({ href, label, target, isCurrent }) => (
           <li key={href}>
-            <Button
+            <LinkButton
               href={href}
               target={target}
               appearance={isCurrent ? 'tinted' : 'text'}
@@ -103,7 +103,7 @@ export const NavigationMenu = ({ items }: NavigationMenuProps) => {
               aria-current={isCurrent ? 'page' : undefined}
             >
               {label}
-            </Button>
+            </LinkButton>
           </li>
         ))}
         {hasHidden && (

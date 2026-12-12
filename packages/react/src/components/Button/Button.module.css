@@ -9,6 +9,11 @@
   font-weight: var(--typography-font-weight-normal);
   font-size: var(--typography-font-size-m);
   line-height: var(--typography-line-height-m-dense);
+  letter-spacing: var(--typography-letter-spacing-default);
+  word-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  text-align: start;
   text-decoration: unset;
   background: unset;
   border: unset;
@@ -24,11 +29,11 @@
   color: var(--color-semantic-primary-700);
 }
 
-.appearanceTextColorPrimary:not(.disabled):hover {
+.appearanceTextColorPrimary:not([data-disabled]):hover {
   color: var(--color-semantic-primary-800);
 }
 
-.appearanceTextColorPrimary:not(.disabled):active {
+.appearanceTextColorPrimary:not([data-disabled]):active {
   color: var(--color-semantic-primary-900);
 }
 
@@ -36,11 +41,11 @@
   color: var(--color-semantic-neutral-700);
 }
 
-.appearanceTextColorNeutral:not(.disabled):hover {
+.appearanceTextColorNeutral:not([data-disabled]):hover {
   color: var(--color-semantic-neutral-800);
 }
 
-.appearanceTextColorNeutral:not(.disabled):active {
+.appearanceTextColorNeutral:not([data-disabled]):active {
   color: var(--color-semantic-neutral-900);
 }
 
@@ -48,11 +53,11 @@
   color: var(--color-semantic-informative-700);
 }
 
-.appearanceTextColorInformative:not(.disabled):hover {
+.appearanceTextColorInformative:not([data-disabled]):hover {
   color: var(--color-semantic-informative-800);
 }
 
-.appearanceTextColorInformative:not(.disabled):active {
+.appearanceTextColorInformative:not([data-disabled]):active {
   color: var(--color-semantic-informative-900);
 }
 
@@ -60,11 +65,11 @@
   color: var(--color-semantic-negative-700);
 }
 
-.appearanceTextColorNegative:not(.disabled):hover {
+.appearanceTextColorNegative:not([data-disabled]):hover {
   color: var(--color-semantic-negative-800);
 }
 
-.appearanceTextColorNegative:not(.disabled):active {
+.appearanceTextColorNegative:not([data-disabled]):active {
   color: var(--color-semantic-negative-900);
 }
 
@@ -77,12 +82,12 @@
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-primary-300);
 }
 
-.appearanceOutlinedColorPrimary:not(.disabled):hover {
+.appearanceOutlinedColorPrimary:not([data-disabled]):hover {
   color: var(--color-semantic-primary-800);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-primary-400);
 }
 
-.appearanceOutlinedColorPrimary:not(.disabled):active {
+.appearanceOutlinedColorPrimary:not([data-disabled]):active {
   color: var(--color-semantic-primary-900);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-primary-500);
 }
@@ -93,12 +98,12 @@
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-neutral-300);
 }
 
-.appearanceOutlinedColorNeutral:not(.disabled):hover {
+.appearanceOutlinedColorNeutral:not([data-disabled]):hover {
   color: var(--color-semantic-neutral-800);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-neutral-400);
 }
 
-.appearanceOutlinedColorNeutral:not(.disabled):active {
+.appearanceOutlinedColorNeutral:not([data-disabled]):active {
   color: var(--color-semantic-neutral-900);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-neutral-500);
 }
@@ -109,12 +114,12 @@
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-informative-300);
 }
 
-.appearanceOutlinedColorInformative:not(.disabled):hover {
+.appearanceOutlinedColorInformative:not([data-disabled]):hover {
   color: var(--color-semantic-informative-800);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-informative-400);
 }
 
-.appearanceOutlinedColorInformative:not(.disabled):active {
+.appearanceOutlinedColorInformative:not([data-disabled]):active {
   color: var(--color-semantic-informative-900);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-informative-500);
 }
@@ -125,12 +130,12 @@
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-negative-300);
 }
 
-.appearanceOutlinedColorNegative:not(.disabled):hover {
+.appearanceOutlinedColorNegative:not([data-disabled]):hover {
   color: var(--color-semantic-negative-800);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-negative-400);
 }
 
-.appearanceOutlinedColorNegative:not(.disabled):active {
+.appearanceOutlinedColorNegative:not([data-disabled]):active {
   color: var(--color-semantic-negative-900);
   box-shadow: inset 0 0 0 var(--size-border-l) var(--color-semantic-negative-500);
 }
@@ -143,11 +148,11 @@
   background-color: var(--color-semantic-primary-100);
 }
 
-.appearanceTintedColorPrimary:not(.disabled):hover {
+.appearanceTintedColorPrimary:not([data-disabled]):hover {
   color: var(--color-semantic-primary-900);
 }
 
-.appearanceTintedColorPrimary:not(.disabled):active {
+.appearanceTintedColorPrimary:not([data-disabled]):active {
   color: var(--color-palette-black);
 }
 
@@ -156,11 +161,11 @@
   background-color: var(--color-semantic-neutral-100);
 }
 
-.appearanceTintedColorNeutral:not(.disabled):hover {
+.appearanceTintedColorNeutral:not([data-disabled]):hover {
   color: var(--color-semantic-neutral-900);
 }
 
-.appearanceTintedColorNeutral:not(.disabled):active {
+.appearanceTintedColorNeutral:not([data-disabled]):active {
   color: var(--color-palette-black);
 }
 
@@ -169,11 +174,11 @@
   background-color: var(--color-semantic-informative-100);
 }
 
-.appearanceTintedColorInformative:not(.disabled):hover {
+.appearanceTintedColorInformative:not([data-disabled]):hover {
   color: var(--color-semantic-informative-900);
 }
 
-.appearanceTintedColorInformative:not(.disabled):active {
+.appearanceTintedColorInformative:not([data-disabled]):active {
   color: var(--color-palette-black);
 }
 
@@ -182,11 +187,11 @@
   background-color: var(--color-semantic-negative-100);
 }
 
-.appearanceTintedColorNegative:not(.disabled):hover {
+.appearanceTintedColorNegative:not([data-disabled]):hover {
   color: var(--color-semantic-negative-900);
 }
 
-.appearanceTintedColorNegative:not(.disabled):active {
+.appearanceTintedColorNegative:not([data-disabled]):active {
   color: var(--color-palette-black);
 }
 
@@ -198,11 +203,11 @@
   background-color: var(--color-semantic-primary-700);
 }
 
-.appearanceFilledColorPrimary:not(.disabled):hover {
+.appearanceFilledColorPrimary:not([data-disabled]):hover {
   background-color: var(--color-semantic-primary-600);
 }
 
-.appearanceFilledColorPrimary:not(.disabled):active {
+.appearanceFilledColorPrimary:not([data-disabled]):active {
   background-color: var(--color-semantic-primary-500);
 }
 
@@ -211,11 +216,11 @@
   background-color: var(--color-semantic-neutral-700);
 }
 
-.appearanceFilledColorNeutral:not(.disabled):hover {
+.appearanceFilledColorNeutral:not([data-disabled]):hover {
   background-color: var(--color-semantic-neutral-600);
 }
 
-.appearanceFilledColorNeutral:not(.disabled):active {
+.appearanceFilledColorNeutral:not([data-disabled]):active {
   background-color: var(--color-semantic-neutral-500);
 }
 
@@ -224,11 +229,11 @@
   background-color: var(--color-semantic-informative-700);
 }
 
-.appearanceFilledColorInformative:not(.disabled):hover {
+.appearanceFilledColorInformative:not([data-disabled]):hover {
   background-color: var(--color-semantic-informative-600);
 }
 
-.appearanceFilledColorInformative:not(.disabled):active {
+.appearanceFilledColorInformative:not([data-disabled]):active {
   background-color: var(--color-semantic-informative-500);
 }
 
@@ -237,11 +242,11 @@
   background-color: var(--color-semantic-negative-700);
 }
 
-.appearanceFilledColorNegative:not(.disabled):hover {
+.appearanceFilledColorNegative:not([data-disabled]):hover {
   background-color: var(--color-semantic-negative-600);
 }
 
-.appearanceFilledColorNegative:not(.disabled):active {
+.appearanceFilledColorNegative:not([data-disabled]):active {
   background-color: var(--color-semantic-negative-500);
 }
 
@@ -321,7 +326,7 @@
 /**
  * disabled
  */
-.disabled {
+.root[data-disabled] {
   cursor: not-allowed;
   opacity: 0.5;
   pointer-events: none;
