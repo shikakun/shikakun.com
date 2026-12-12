@@ -27,7 +27,6 @@
     box-shadow: none;
   }
 
-  /* 強制カラーでは背景色が上書きされ、tintedの面で示している現在地が消えるため、下線で示す */
   .root[aria-current="page"] {
     text-decoration-line: underline;
     text-decoration-thickness: var(--size-border-l);

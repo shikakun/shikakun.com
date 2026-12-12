@@ -5,7 +5,6 @@
   line-height: var(--typography-line-height-m-comfort);
   letter-spacing: var(--typography-letter-spacing-default);
 
-  /* shikiConfig.theme: 'css-variables'のコードブロックの配色 */
   --astro-code-foreground: var(--color-semantic-neutral-950);
   --astro-code-background: var(--color-semantic-neutral-100);
   --astro-code-token-keyword: var(--color-semantic-primary-700);
@@ -133,7 +132,7 @@
   margin-block-start: 0;
 }
 
-/* a（classを持つLinkButtonなどの部品は、部品側の配色に任せる） */
+/* a */
 .prose a:where(:not([class]), [data-footnote-backref]) {
   text-decoration-color: var(--color-semantic-primary-700);
   text-decoration-thickness: var(--size-border-m);

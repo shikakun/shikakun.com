@@ -1,7 +1,5 @@
 import Color from 'colorjs.io';
 
-// 色の決め方は docs/specs/design-tokens.md の「カラーパレットの決め方」を参照。
-
 export const STEPS = [
   '50',
   '100',

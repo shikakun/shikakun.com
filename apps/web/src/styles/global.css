@@ -53,7 +53,6 @@
 }
 
 ::selection {
-  /* 選択範囲をサイトの配色にそろえる。背景だけを変えるとprimary-700やneutral-700の文字のコントラストが4.5:1を下回るため、文字色も指定 */
   color: var(--color-semantic-primary-950);
   background-color: var(--color-semantic-primary-200);
 }
