@@ -63,6 +63,7 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 - ユニットテスト（`unit`、`pnpm test`）はVitest（jsdom環境）。`getHeadingStyle`・`getTextClassNames`・`formatDate`に`*.test.ts`がある。
 - ストーリーのテスト（`storybook`、`pnpm test-storybook`）は`@storybook/addon-vitest`で各storyをテストとして実行する。Vitestのブラウザモード（Playwright・chromium）で描画し、`play`関数も実行する。Storybookのビルドや配信は不要（[ci-cd.md](./ci-cd.md)）。
 - `.storybook/preview.ts`で`a11y.test: 'error'`を指定しており、axeによるアクセシビリティ違反があるとテストが失敗する。axeの`aria-hidden-focus`ルールは、Base UIがポップアップの前後に置くフォーカスガード（`[data-base-ui-focus-guard]`。Tabキーでのフォーカス移動を開閉ボタンとポップアップの間でつなぐ要素）を対象から除く。
+- `Design Tokens/Color`の`Palette`のstory（`src/design-tokens/Color.stories.tsx`）は、カラーパレットの一覧。読み込まれた`tokens.css`の`:root`から`--color-palette-*`を実行時に読み取り、色ごとに50〜950の段とhexを並べる。値をstoryに書き写さないので、パレットを変えてもページを直す必要はない。
 - `OverflowNavigation`の`Narrow`のstoryは、`play`関数で、幅が足りないときに項目が「もっと見る」へ折りたたまれることと、開いたポップアップの中のリンクがコンポーネントの中に表示されることを確かめる。
 
 ## 関連ファイル
