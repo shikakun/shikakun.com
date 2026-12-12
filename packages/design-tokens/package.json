@@ -19,13 +19,18 @@
   "scripts": {
     "dev": "style-dictionary build --config style-dictionary.config.ts --watch",
     "build": "style-dictionary build --config style-dictionary.config.ts",
+    "generate:palette": "node scripts/generate-palette.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
-    "lint:fix": "biome check --write ."
+    "lint:fix": "biome check --write .",
+    "test": "vitest run"
   },
   "devDependencies": {
+    "@types/node": "26.6.11",
+    "colorjs.io": "0.7.1",
     "style-dictionary": "5.8.0",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
