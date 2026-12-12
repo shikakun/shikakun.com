@@ -3,8 +3,6 @@ export { Button } from './Button';
 export { FormattedDate } from './FormattedDate';
 export type { HeadingProps } from './Heading';
 export { Heading } from './Heading';
-export type { InteractiveColor, InteractiveProps } from './Interactive';
-export { Interactive } from './Interactive';
 export type { MenuItemProps, MenuProps } from './Menu';
 export { Menu } from './Menu';
 export type { NavigationMenuItem, NavigationMenuProps } from './NavigationMenu';

@@ -1,5 +1,6 @@
+import clsx from 'clsx';
+import interactive from '../../styles/interactive.module.css';
 import { FormattedDate } from '../FormattedDate';
-import { Interactive } from '../Interactive';
 import { Text } from '../Text';
 import styles from './PageList.module.css';
 
@@ -19,7 +20,10 @@ export const PageList = ({ items, titleLineClamp = false }: PageListProps) =>
     <ul className={styles.list}>
       {items.map((item) => (
         <li key={item.href}>
-          <Interactive as="a" href={item.href} color="primary" className={styles.link}>
+          <a
+            href={item.href}
+            className={clsx(interactive.root, interactive.colorPrimary, styles.link)}
+          >
             <span className={styles.title}>
               <Text fontSize="m" lineHeight="normal" lineClamp={titleLineClamp}>
                 {item.title}
@@ -35,7 +39,7 @@ export const PageList = ({ items, titleLineClamp = false }: PageListProps) =>
                 </span>
               </>
             )}
-          </Interactive>
+          </a>
         </li>
       ))}
     </ul>

@@ -2,8 +2,8 @@ import type { KebabCaseAria } from 'aria-attribute-types';
 import clsx from 'clsx';
 import type { MouseEvent, ReactNode, Ref } from 'react';
 import { forwardRef } from 'react';
+import interactive from '../../styles/interactive.module.css';
 import { capitalize } from '../../utils/capitalize';
-import { Interactive } from '../Interactive';
 import styles from './Button.module.css';
 
 export type ButtonAppearance = 'text' | 'outlined' | 'tinted' | 'filled';
@@ -48,6 +48,13 @@ const layoutClassMap = {
   'space-between': 'LayoutSpaceBetween',
 } as const satisfies Record<ButtonLayout, string>;
 
+const overlayClassMap = {
+  neutral: interactive.colorNeutral,
+  primary: interactive.colorPrimary,
+  informative: interactive.colorInformative,
+  negative: interactive.colorNegative,
+} as const satisfies Record<ButtonColor, string | undefined>;
+
 const cls = (key: string) => styles[key as keyof typeof styles] ?? '';
 
 export const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonProps>(
@@ -74,7 +81,12 @@ export const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonPr
     },
     ref,
   ) => {
+    // filled は background-color を直接変化させるため、オーバーレイが二重にかからないよう重ねない
+    const overlayClassName = appearance === 'filled' ? undefined : overlayClassMap[color];
+
     const rootClassName = clsx(
+      interactive.root,
+      overlayClassName,
       styles.root,
       cls(`appearance${capitalize(appearance)}Color${capitalize(color)}`),
       cls(`size${capitalize(size)}`),
@@ -88,8 +100,6 @@ export const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonPr
 
     const bodyClassName = clsx(styles.body, cls(`body${layoutClassMap[layout]}`));
     const visualClassName = styles.visual;
-    // filled は background-color を直接変化させるため、オーバーレイが二重にかからないよう color を渡さない
-    const interactiveColor = appearance === 'filled' ? undefined : color;
 
     const resolvedAriaLabel =
       ariaLabel ?? (icon && typeof children === 'string' ? children : undefined);
@@ -117,10 +127,8 @@ export const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonPr
     if (href !== undefined) {
       const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
       return (
-        <Interactive
-          as="a"
+        <a
           ref={ref as Ref<HTMLAnchorElement>}
-          color={interactiveColor}
           className={rootClassName}
           href={href}
           target={target}
@@ -138,15 +146,13 @@ export const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonPr
           {...(ariaProps as object)}
         >
           {content}
-        </Interactive>
+        </a>
       );
     }
 
     return (
-      <Interactive
-        as="button"
+      <button
         ref={ref as Ref<HTMLButtonElement>}
-        color={interactiveColor}
         className={rootClassName}
         type={type}
         aria-label={resolvedAriaLabel}
@@ -156,7 +162,7 @@ export const Button = forwardRef<HTMLAnchorElement | HTMLButtonElement, ButtonPr
         {...(ariaProps as object)}
       >
         {content}
-      </Interactive>
+      </button>
     );
   },
 );
