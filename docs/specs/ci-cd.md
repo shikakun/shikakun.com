@@ -58,6 +58,7 @@ Pull requestのCIでは非公開コンテンツリポジトリへアクセスし
 
 - 2つのパッケージは`fixed`で常に同じバージョンにそろえ、デザインシステムとして1つのバージョン番号で扱う。片方だけを変えたときも両方のバージョンが上がる
 - `privatePackages`（`version: false`・`tag: false`）で、`apps/*`をバージョン更新とタグの対象から外す
+- `format: false`で、`changeset version`が生成したCHANGELOGをchangesetsに整形させない。既定の`"auto"`では`biome.json`からBiomeが選ばれるが、pnpmでは`pnpm exec @biomejs/biome`（パッケージ名）を実行して失敗するため（[changesets/format#56](https://github.com/changesets/format/issues/56)）。生成されるCHANGELOGはそのままでもBiomeのチェックを通る。修正がリリースされたら`"auto"`に戻してよい
 
 ### ロールバック
 
