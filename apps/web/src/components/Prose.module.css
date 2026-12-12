@@ -127,7 +127,6 @@
 
 .prose em {
   font-style: unset;
-  font-weight: var(--typography-font-weight-normal);
 }
 
 /* lists */

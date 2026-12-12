@@ -1,12 +1,13 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { FormattedDate, LinkButton, Prose } from '@shikakun/react';
+import { FormattedDate, LinkButton } from '@shikakun/react';
 import type { ImageMetadata } from 'astro';
 import React from 'react';
 import { LuTag } from 'react-icons/lu';
 import Layout from '../layouts/Layout.astro';
 import { extractExcerpt } from '../lib/excerpt';
 import PageHeader from './PageHeader.astro';
+import Prose from './Prose.astro';
 import 'virtual:astro:image-styles.css';
 import styles from './ArticlePage.module.css';
 

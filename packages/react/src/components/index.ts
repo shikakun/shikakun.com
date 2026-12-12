@@ -13,8 +13,6 @@ export type { OverflowNavigationItem, OverflowNavigationProps } from './Overflow
 export { OverflowNavigation } from './OverflowNavigation';
 export type { PageListItem, PageListProps } from './PageList';
 export { PageList } from './PageList';
-export type { ProseProps } from './Prose';
-export { Prose } from './Prose';
 export type { TextProps } from './Text';
 export { Text } from './Text';
 export type { VisuallyHiddenProps } from './VisuallyHidden';
