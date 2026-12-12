@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { NavigationMenu } from '@shikakun/react';
+import { OverflowNavigation } from '@shikakun/react/overflow-navigation';
 import shikakun from '../assets/brand/shikakun.png';
 import styles from './SiteNavigation.module.css';
 
@@ -31,5 +31,5 @@ const items = rawItems.map(({ href, label }) => ({
   <a class={styles.icon} href="/">
     <Image src={shikakun} class={styles.shikakun} alt="Home" />
   </a>
-  <NavigationMenu client:load items={items} />
+  <OverflowNavigation client:load items={items} />
 </nav>

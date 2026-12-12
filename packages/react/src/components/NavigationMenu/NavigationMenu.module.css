@@ -1,31 +1,47 @@
-.root {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.root:not([data-measured]) {
-  overflow: visible;
-}
-
-.ghost {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  gap: var(--size-spacing-2xs);
-  visibility: hidden;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
 .list {
   display: flex;
-  gap: var(--size-spacing-2xs);
-  list-style: none;
-  margin: 0;
-  padding: 0;
   flex-wrap: nowrap;
   align-items: center;
+  gap: var(--size-spacing-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content {
+  box-sizing: border-box;
+  min-width: var(--size-scale-128);
+  padding-block: var(--size-spacing-2xs);
+}
+
+.positioner {
+  width: var(--positioner-width);
+  height: var(--positioner-height);
+}
+
+.popup {
+  width: var(--popup-width);
+  height: var(--popup-height);
+  background-color: var(--color-palette-white);
+  border-radius: var(--size-radius-m);
+  box-shadow: var(--elevation-shadow-2);
+  outline: none;
+  overflow: hidden;
+  transform-origin: var(--transform-origin);
+  transition-property: opacity, transform;
+  transition-duration: var(--motion-duration-default);
+  transition-timing-function: var(--motion-easing-default);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
 }

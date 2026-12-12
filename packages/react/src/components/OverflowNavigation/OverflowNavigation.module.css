@@ -1,0 +1,30 @@
+.root {
+  flex: 1;
+  min-width: 0;
+}
+
+.container {
+  position: relative;
+  overflow: hidden;
+}
+
+.container:not([data-measured]) {
+  overflow-x: auto;
+}
+
+.ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: var(--size-spacing-2xs);
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hiddenList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

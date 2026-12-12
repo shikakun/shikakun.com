@@ -23,6 +23,7 @@
     "@shikakun/design-tokens": "workspace:*",
     "@shikakun/react": "workspace:*",
     "astro": "7.4.14",
+    "budoux": "0.10.5",
     "fast-xml-parser": "5.12.1",
     "mdast-util-to-string": "^4.0.0",
     "react": "19.3.1",

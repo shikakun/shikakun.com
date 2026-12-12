@@ -5,6 +5,14 @@ const preview: Preview = {
   parameters: {
     a11y: {
       test: 'error',
+      config: {
+        rules: [
+          {
+            id: 'aria-hidden-focus',
+            selector: '[aria-hidden="true"]:not([data-base-ui-focus-guard])',
+          },
+        ],
+      },
     },
     controls: {
       matchers: {

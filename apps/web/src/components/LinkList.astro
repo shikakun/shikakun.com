@@ -1,5 +1,5 @@
 ---
-import { Button } from '@shikakun/react';
+import { LinkButton } from '@shikakun/react';
 import React from 'react';
 import {
   FaBandcamp,
@@ -41,7 +41,7 @@ const links = [
 <ul class={styles.list}>
   {links.map(({ label, href, Icon }) => (
     <li>
-      <Button
+      <LinkButton
         href={href}
         target={href.startsWith('https://shikakun.com') ? undefined : '_blank'}
         appearance="tinted"
@@ -52,7 +52,7 @@ const links = [
         trailingIcon={React.createElement(LuChevronRight)}
       >
         {label}
-      </Button>
+      </LinkButton>
     </li>
   ))}
 </ul>

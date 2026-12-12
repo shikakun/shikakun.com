@@ -1,12 +1,13 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Button, FormattedDate, Prose } from '@shikakun/react';
+import { FormattedDate, LinkButton } from '@shikakun/react';
 import type { ImageMetadata } from 'astro';
 import React from 'react';
 import { LuTag } from 'react-icons/lu';
 import Layout from '../layouts/Layout.astro';
 import { extractExcerpt } from '../lib/excerpt';
 import PageHeader from './PageHeader.astro';
+import Prose from './Prose.astro';
 import 'virtual:astro:image-styles.css';
 import styles from './ArticlePage.module.css';
 
@@ -59,7 +60,7 @@ const tagMetaMap = Object.fromEntries(allTagMetas.map((t) => [t.id, t.data]));
                 const meta = tagMetaMap[tag];
                 return (
                   <li>
-                    <Button href={`/${tag}`} appearance="outlined" size="s" leadingIcon={React.createElement(LuTag, { size: 16 })}>{meta?.title ?? tag}</Button>
+                    <LinkButton href={`/${tag}`} appearance="outlined" size="s" leadingIcon={React.createElement(LuTag, { size: 16 })}>{meta?.title ?? tag}</LinkButton>
                   </li>
                 );
               })}
