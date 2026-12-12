@@ -63,7 +63,7 @@ Astro統合として`@astrojs/mdx`・`@astrojs/react`・`@astrojs/sitemap`に加
 - **RSS**：`<link rel="alternate" type="application/rss+xml" href="/feed.xml">`。
 - **Google Analytics**：本番ビルド（`import.meta.env.PROD`）かつ`GA_MEASUREMENT_ID`があるときのみgtag.jsを読み込む。
 - **ナビゲーション**：`SiteNavigation`をページ上部と下部の2箇所に置く。
-- **スタイルの読み込み順**：`@shikakun/design-tokens/css`→`@shikakun/react/css`→`src/styles/global.css`→`src/styles/bracket-syntax.css`。
+- **スタイルの読み込み順**：`@shikakun/design-tokens/css`→`@shikakun/react/css`→`src/styles/global.css`→`src/styles/bracket-syntax.css`。各コンポーネントのCSS Modulesはその後に続き、`Prose`のスタイルは`Prose`を使うページでだけ別ファイルとして読み込まれる。
 
 サイト定数は`src/consts.ts`（`SITE_TITLE`・`SITE_DESCRIPTION`・`SITE_LANG: 'ja'`・`SITE_REGION: 'JP'`・`SITE_X_ID`・`GA_MEASUREMENT_ID`）。
 
@@ -85,13 +85,14 @@ Astro統合として`@astrojs/mdx`・`@astrojs/react`・`@astrojs/sitemap`に加
 
 | コンポーネント | 役割 |
 | --- | --- |
-| `ArticlePage.astro` | 記事ページ本体。`<article>`内に`PageHeader`（`header: false`で省略）・本文（`prose: false`でなければ`Prose`で包む）・`<footer>`（日付とタグボタン）を出力 |
+| `ArticlePage.astro` | 記事ページ本体。`<article>`内に`PageHeader`（`header: false`で省略）・本文（`prose: false`でなければ`Prose`で包む）・`<footer>`（日付と`LinkButton`のタグボタン）を出力 |
+| `Prose.astro` | 記事本文用のタイポグラフィスタイルを与えるラッパー（`<div>`）。Markdownが生成する見出し・リスト・コードブロック・GFMの脚注などのスタイルを`Prose.module.css`に持つ。記事のMDXからは`../../components/Prose.astro`で読み込む |
 | `TagPage.astro` | タグページ。タグのメタ情報を見出しにし、該当ページを`PageList`で一覧表示 |
-| `PageHeader.astro` | `<h1>`（`Heading`）と説明文のヘッダー |
+| `PageHeader.astro` | `<h1>`（`Heading`）と説明文のヘッダー。タイトルはBudouX（`src/lib/budoux.ts`のパーサー）で分節し、分節の境界に`<wbr>`を挟んで`Heading`へ渡す |
 | `PageListContainer.astro` | 一覧の余白を整えるラッパー |
-| `SiteNavigation.astro` | サイトナビゲーション。項目（Home・Poetry・Note・Podcast・Link・Manzai）はこのファイルにハードコードされ、現在のパスから`isCurrent`を判定して`NavigationMenu`（`client:load`）へ渡す |
-| `LinkList.astro` | 外部プロフィール（SNS・音楽サービスなど）へのリンクボタン一覧。リンク先はこのファイルにハードコード |
-| `ArticleButton.tsx` | MDX本文内で使うリンクボタン。`http(s)`始まりなら外部リンク扱いで`target="_blank"`とアイコンを切り替える |
+| `SiteNavigation.astro` | サイトナビゲーション。`<nav aria-label>`の中にホームへのアイコンリンクと`OverflowNavigation`（`@shikakun/react/overflow-navigation`から読み込み、`client:load`）を置く。項目（Home・Poetry・Note・Podcast・Link・Manzai）はこのファイルにハードコードされ、現在のパスから`isCurrent`を判定して渡す |
+| `LinkList.astro` | 外部プロフィール（SNS・音楽サービスなど）への`LinkButton`の一覧。リンク先はこのファイルにハードコード |
+| `ArticleButton.tsx` | MDX本文内で使うリンクボタン（`LinkButton`）。`http(s)`始まりなら外部リンク扱いで`target="_blank"`とアイコンを切り替える |
 | `BananaEpisodeList.astro` | PodcastのRSS（anchor.fm）をビルド時にfetchし、最新6件のエピソードをタイトル・日付・分数（秒は20秒未満で切り捨て、以上で切り上げ）で一覧表示。取得失敗時は代替メッセージを出す |
 
 ## グローバルスタイル
