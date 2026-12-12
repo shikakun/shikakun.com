@@ -2,14 +2,45 @@
   "name": "@shikakun/react",
   "version": "0.1.0",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/components/Button/Button.d.ts",
+      "import": "./dist/components/Button/Button.js"
+    },
+    "./formatted-date": {
+      "types": "./dist/components/FormattedDate/FormattedDate.d.ts",
+      "import": "./dist/components/FormattedDate/FormattedDate.js"
+    },
+    "./heading": {
+      "types": "./dist/components/Heading/Heading.d.ts",
+      "import": "./dist/components/Heading/Heading.js"
+    },
+    "./navigation-menu": {
+      "types": "./dist/components/NavigationMenu/NavigationMenu.d.ts",
+      "import": "./dist/components/NavigationMenu/NavigationMenu.js"
+    },
+    "./page-list": {
+      "types": "./dist/components/PageList/PageList.d.ts",
+      "import": "./dist/components/PageList/PageList.js"
+    },
+    "./text": {
+      "types": "./dist/components/Text/Text.d.ts",
+      "import": "./dist/components/Text/Text.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/components/VisuallyHidden/VisuallyHidden.d.ts",
+      "import": "./dist/components/VisuallyHidden/VisuallyHidden.js"
     },
     "./css": {
-      "import": "./dist/index.css",
-      "types": "./types/css.d.ts"
+      "types": "./types/css.d.ts",
+      "import": "./dist/index.css"
     }
   },
   "files": [
@@ -32,11 +63,13 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@base-ui/react": "1.9.0",
     "@floating-ui/react": "0.27.20",
     "@shikakun/design-tokens": "workspace:*",
     "aria-attribute-types": "1.0.0",
     "budoux": "0.10.5",
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "react-icons": "5.7.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "11.0.2",
@@ -52,7 +85,6 @@
     "playwright": "1.65.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-icons": "5.7.0",
     "storybook": "11.0.2",
     "typescript": "6.0.3",
     "vite": "8.4.1",

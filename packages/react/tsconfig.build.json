@@ -4,6 +4,7 @@
     "src/**/*.stories.tsx",
     "src/**/*.stories.ts",
     "src/**/*.test.tsx",
-    "src/**/*.test.ts"
+    "src/**/*.test.ts",
+    "src/storyHelpers.ts"
   ]
 }
