@@ -19,7 +19,7 @@ Pull requestのCIでは非公開コンテンツリポジトリへアクセスし
 
 ### e2eテスト
 
-`playwright.config.ts`と`e2e/`。Desktop Chromeのみ。`webServer`として`pnpm --filter @shikakun/web dev`（ポート4321）を起動する。CIではworkers 1・retries 2。現状のテストは`e2e/accessibility.test.ts`で、トップページと記事ページ1件に対してaxe（`@axe-core/playwright`）を実行し、アクセシビリティ違反がゼロであることを検査する。
+`playwright.config.ts`と`e2e/`。Desktop Chromeのみ。`webServer`として`pnpm --filter @shikakun/web dev`（ポート4321）を起動する。AstroはAIエージェントの環境を検知すると`astro dev`をバックグラウンドで常駐させ、起動したプロセス自体はすぐ終了するため、Playwrightがdevサーバーの終了を検知してテストが失敗する。これを避けるため`ASTRO_DEV_BACKGROUND=0`でフォアグラウンドに固定している。CIではworkers 1・retries 2。現状のテストは`e2e/accessibility.test.ts`で、トップページと記事ページ1件に対してaxe（`@axe-core/playwright`）を実行し、アクセシビリティ違反がゼロであることを検査する。
 
 ## デプロイ（deploy.yml）
 
