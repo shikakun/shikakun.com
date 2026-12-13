@@ -1,0 +1,19 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import styles from './HomeIntro.module.css';
+import Prose from './Prose.astro';
+
+interface Props {
+  profile: CollectionEntry<'profile'>;
+}
+
+const { profile } = Astro.props;
+const { Content } = await render(profile);
+---
+
+<div class={styles.intro}>
+  <Prose>
+    <Content />
+    <p><a href="/shikakun/">プロフィールを読む</a></p>
+  </Prose>
+</div>
