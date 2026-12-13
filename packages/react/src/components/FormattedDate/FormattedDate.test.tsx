@@ -9,6 +9,12 @@ describe('FormattedDate', () => {
     );
   });
 
+  it('細かさを指定すると、表示だけを丸めてdatetime属性には元の値を出力する', () => {
+    expect(
+      renderToStaticMarkup(<FormattedDate date="2026-10-03" format="numeric" precision="month" />),
+    ).toBe('<time dateTime="2026-10-03">2026/10</time>');
+  });
+
   it('期間の終了が不正な値の場合、何も描画しない', () => {
     expect(renderToStaticMarkup(<FormattedDate date="2024-04/2025-13" />)).toBe('');
   });

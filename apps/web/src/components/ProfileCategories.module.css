@@ -1,19 +1,31 @@
+/* 略歴と登壇の日付の列を、セクションをまたいで同じ幅にそろえる */
 .categories {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-spacing-2xl);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-spacing-2xl) var(--size-spacing-l);
+}
+
+@container profile-views (min-width: 30rem) {
+  .categories {
+    grid-template-columns: max-content 1fr;
+  }
 }
 
 .section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-spacing-s);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-s);
+}
+
+.section > * {
+  grid-column: 1 / -1;
 }
 
 .history {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--size-spacing-s) var(--size-spacing-l);
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-s);
   margin: 0;
   line-height: var(--typography-line-height-m-normal);
 }
@@ -22,6 +34,7 @@
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-3xs);
 }
 
 .period {

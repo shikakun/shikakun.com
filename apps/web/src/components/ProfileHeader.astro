@@ -1,5 +1,8 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
+import { LinkButton } from '@shikakun/react';
+import React from 'react';
+import { LuChevronRight } from 'react-icons/lu';
 import PageHeader from './PageHeader.astro';
 import styles from './ProfileHeader.module.css';
 import Prose from './Prose.astro';
@@ -17,20 +20,14 @@ const { Content } = await render(profile);
   <Prose>
     <Content />
   </Prose>
-  {
-    profile.data.skills.length > 0 && (
-      <dl class={styles.skills}>
-        {profile.data.skills.map((skill) => (
-          <div class={styles.skill}>
-            <dt class={styles.skillTitle}>{skill.title}</dt>
-            <dd class={styles.skillDescription}>{skill.description}</dd>
-          </div>
-        ))}
-      </dl>
-    )
-  }
-  <p class={styles.links}>
-    <a href="/link/">Link</a>
-    <a href="/shikakun.json" class={styles.json}>shikakun.json</a>
-  </p>
+  <div class={styles.link}>
+    <LinkButton
+      href="/link/"
+      appearance="outlined"
+      color="primary"
+      trailingIcon={React.createElement(LuChevronRight)}
+    >
+      SNSアカウント
+    </LinkButton>
+  </div>
 </div>

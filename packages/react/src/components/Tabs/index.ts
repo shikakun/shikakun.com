@@ -1,2 +1,2 @@
-export type { TabsListProps, TabsPanelProps, TabsTabProps } from './Tabs';
+export type { TabsHeaderProps, TabsListProps, TabsPanelProps, TabsTabProps } from './Tabs';
 export { Tabs } from './Tabs';

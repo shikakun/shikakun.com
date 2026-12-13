@@ -3,12 +3,11 @@ import type { ImageMetadata } from 'astro';
 import PageHeader from '../components/PageHeader.astro';
 import ProfileCategories from '../components/ProfileCategories.astro';
 import ProfileHeader from '../components/ProfileHeader.astro';
-import ProfileJson from '../components/ProfileJson.astro';
 import ProfileTimeline from '../components/ProfileTimeline.astro';
 import { ProfileViews } from '../components/ProfileViews';
 import Layout from '../layouts/Layout.astro';
 import { extractExcerpt } from '../lib/excerpt';
-import { buildCategories, buildChapters, buildPerson, buildResume } from '../lib/profile';
+import { buildCategories, buildChapters, buildPerson } from '../lib/profile';
 import { loadProfile } from '../lib/profile-data';
 
 // 記事と同じく、非公開リポジトリの assets/shikakun/og.png があればそれを使う
@@ -28,35 +27,27 @@ const personJson =
   title="Profile"
   description={profile && (extractExcerpt(profile.body) || undefined)}
   ogImage={ogImage}
-  ogImageAlt={ogImage ? 'Profile' : undefined}
+  ogImageAlt={ogImage ? "Profile" : undefined}
 >
   <Fragment slot="head">
-    {
-      profile && (
-        <>
-          <link rel="alternate" type="application/json" href="/shikakun.json" />
-          <script type="application/ld+json" set:html={personJson} />
-        </>
-      )
-    }
+    {profile && (
+      <>
+        <link rel="alternate" type="application/json" href="/shikakun.json" />
+        <script type="application/ld+json" set:html={personJson} />
+      </>
+    )}
   </Fragment>
   <main>
-    {
-      profile ? (
-        <>
-          <ProfileHeader profile={profile} />
-          <ProfileViews client:load>
-            <ProfileTimeline slot="timeline" chapters={buildChapters(sources)} />
-            <ProfileCategories slot="category" {...buildCategories(sources)} />
-            <ProfileJson
-              slot="json"
-              resume={buildResume({ ...sources, profile, site })}
-            />
-          </ProfileViews>
-        </>
-      ) : (
-        <PageHeader title="Profile" />
-      )
-    }
+    {profile ? (
+      <>
+        <ProfileHeader profile={profile} />
+        <ProfileViews client:load>
+          <ProfileTimeline slot="timeline" chapters={buildChapters(sources)} />
+          <ProfileCategories slot="category" {...buildCategories(sources)} />
+        </ProfileViews>
+      </>
+    ) : (
+      <PageHeader title="Profile" />
+    )}
   </main>
 </Layout>

@@ -1,34 +1,70 @@
 .timeline {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-spacing-2xl);
+  --timeline-marker-size: var(--size-scale-16);
+  --timeline-marker-start: var(--size-spacing-s);
+  --timeline-gutter: calc(
+    var(--timeline-marker-start) +
+    var(--timeline-marker-size) +
+    var(--size-spacing-l)
+  );
+  /* 丸を見出しの1行目の中心に合わせる */
+  --timeline-marker-top: calc(
+    (var(--typography-line-height-l-dense) - var(--timeline-marker-size)) /
+    2
+  );
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-spacing-2xl) var(--size-spacing-l);
   margin: 0;
-  padding: 0 0 0 var(--size-spacing-xl);
+  padding: 0 0 0 var(--timeline-gutter);
   list-style: none;
+}
+
+/* 登壇の日付の列を、章をまたいで同じ幅にそろえる */
+@container profile-views (min-width: 30rem) {
+  .timeline {
+    grid-template-columns: max-content 1fr;
+  }
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--timeline-marker-top) + var(--timeline-marker-size) / 2) 0;
+  inset-inline-start: calc(
+    var(--timeline-marker-start) +
+    var(--timeline-marker-size) /
+    2 -
+    var(--size-border-l) /
+    2
+  );
   border-inline-start: var(--size-border-l) solid var(--color-semantic-primary-300);
 }
 
 .chapter {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-spacing-m);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-m);
+}
+
+.chapter > *,
+.section > * {
+  grid-column: 1 / -1;
 }
 
 .marker {
   position: absolute;
-  top: var(--size-scale-4);
-  left: calc(-1 * var(--size-spacing-xl) - var(--size-scale-8) - var(--size-border-l) / 2);
+  top: var(--timeline-marker-top);
+  inset-inline-start: calc(var(--timeline-marker-start) - var(--timeline-gutter));
   box-sizing: border-box;
-  width: var(--size-scale-16);
-  height: var(--size-scale-16);
-  border: var(--size-border-l) solid var(--color-semantic-primary-700);
+  width: var(--timeline-marker-size);
+  height: var(--timeline-marker-size);
+  border: var(--size-border-l) solid var(--color-semantic-primary-300);
   border-radius: var(--size-radius-full);
   background-color: var(--color-palette-white);
-}
-
-.markerCurrent {
-  background-color: var(--color-semantic-primary-700);
 }
 
 .heading {
@@ -37,8 +73,7 @@
   gap: var(--size-spacing-2xs);
 }
 
-.period,
-.unit {
+.period {
   color: var(--color-semantic-neutral-700);
   font-size: var(--typography-font-size-s);
   line-height: var(--typography-line-height-s-dense);
@@ -46,9 +81,9 @@
 }
 
 .section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-spacing-s);
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-s);
   margin-block-start: var(--size-spacing-xs);
 }
 

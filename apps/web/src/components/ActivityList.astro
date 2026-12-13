@@ -1,0 +1,46 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import { FormattedDate } from '@shikakun/react';
+import styles from './ActivityList.module.css';
+
+interface Props {
+  entries: CollectionEntry<'talks' | 'publications'>[];
+}
+
+const { entries } = Astro.props;
+
+const items = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    href: entry.data.page ? `/${entry.data.page.id}/` : entry.data.url,
+    source:
+      entry.collection === 'talks'
+        ? { name: entry.data.event, url: entry.data.eventUrl }
+        : { name: entry.data.publisher, url: entry.data.publisherUrl },
+    Content: entry.body?.trim() ? (await render(entry)).Content : undefined,
+  })),
+);
+---
+
+<dl class={styles.list}>
+  {
+    items.map(({ entry, href, source, Content }) => (
+      <div class={styles.item}>
+        <dt class={styles.date}>
+          <FormattedDate date={entry.data.date} format="numeric" precision="month" />
+        </dt>
+        <dd class={styles.body}>
+          {href ? <a href={href}>{entry.data.title}</a> : entry.data.title}
+          <span class={styles.source}>
+            {source.url ? <a href={source.url}>{source.name}</a> : source.name}
+          </span>
+          {Content && (
+            <div class={styles.description}>
+              <Content />
+            </div>
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

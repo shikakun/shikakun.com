@@ -1,17 +1,18 @@
+import { LinkButton } from '@shikakun/react/link-button';
 import { Tabs } from '@shikakun/react/tabs';
+import { VisuallyHidden } from '@shikakun/react/visually-hidden';
 import type { ReactNode } from 'react';
+import { LuExternalLink } from 'react-icons/lu';
 import styles from './ProfileViews.module.css';
 
 type Props = {
   timeline?: ReactNode;
   category?: ReactNode;
-  json?: ReactNode;
 };
 
 const VIEWS = [
   { value: 'timeline', label: 'タイムライン' },
   { value: 'category', label: 'カテゴリー' },
-  { value: 'json', label: 'JSON' },
 ] as const;
 
 // Base UIはタブとパネルの対応づけをハイドレーション後に行うため、サーバーで出力するHTMLでも対応がわかるようにidで結ぶ
@@ -20,13 +21,23 @@ const panelId = (value: string) => `profile-view-panel-${value}`;
 
 export const ProfileViews = (props: Props) => (
   <Tabs.Root defaultValue="timeline" className={styles.views}>
-    <Tabs.List aria-label="表示" activateOnFocus>
-      {VIEWS.map(({ value, label }) => (
-        <Tabs.Tab key={value} value={value} id={tabId(value)} aria-controls={panelId(value)}>
-          {label}
-        </Tabs.Tab>
-      ))}
-    </Tabs.List>
+    <Tabs.Header>
+      <Tabs.List aria-label="表示" activateOnFocus>
+        {VIEWS.map(({ value, label }) => (
+          <Tabs.Tab key={value} value={value} id={tabId(value)} aria-controls={panelId(value)}>
+            {label}
+          </Tabs.Tab>
+        ))}
+      </Tabs.List>
+      <LinkButton
+        href="/shikakun.json"
+        target="_blank"
+        size="s"
+        trailingIcon={<LuExternalLink size={16} />}
+      >
+        JSON<VisuallyHidden>（新しいタブで開く）</VisuallyHidden>
+      </LinkButton>
+    </Tabs.Header>
     {VIEWS.map(({ value }) => (
       <Tabs.Panel
         key={value}

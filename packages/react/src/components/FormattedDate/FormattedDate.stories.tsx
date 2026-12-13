@@ -13,6 +13,10 @@ const meta: Meta<typeof FormattedDate> = {
       control: 'inline-radio',
       options: ['english', 'numeric'],
     },
+    precision: {
+      control: 'inline-radio',
+      options: ['year', 'month', 'day'],
+    },
   },
 };
 
@@ -76,3 +80,12 @@ export const NumericPeriod: Story = {
   },
 };
 NumericPeriod.storyName = '数字の表記の期間';
+
+export const Precision: Story = {
+  args: {
+    date: '2026-04-03',
+    format: 'numeric',
+    precision: 'month',
+  },
+};
+Precision.storyName = '細かさの指定';

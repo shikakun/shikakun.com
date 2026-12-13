@@ -25,11 +25,11 @@
 ## 価値（なぜやるか）
 
 - URLをひとつ伝えるだけで、経歴・できること・つくってきたものが伝わる
-- 経歴を1つのデータとして持ち、同じデータをタイムライン・カテゴリー・JSONの表示に切り替えて見せる。その仕組み自体が、デザインシステムと同じ考え方でUIを組み立てられることの実演になる
+- 経歴を1つのデータとして持ち、同じデータをタイムライン・カテゴリーの表示に切り替えて見せ、JSONとしても開けるようにする。その仕組み自体が、デザインシステムと同じ考え方でUIを組み立てられることの実演になる
 - 経歴をJSON Resumeの形式とschema.orgの`Person`でも出すことで、AIエージェントや検索エンジンが機械的に読めるようになる
 - 依頼を受けて書いた詩もProjectsに入れ、仕事と詩を分けずにひとりの活動として見せられる
 
-成功の判定：`/shikakun/`を開けば、経歴・できること・Projects・登壇がタイムラインで読め、同じ内容をカテゴリーとJSONに切り替えて見られること。
+成功の判定：`/shikakun/`を開けば、経歴・できること・Projects・登壇がタイムラインで読め、同じ内容をカテゴリーに切り替えて見られ、`/shikakun.json`を開けること。
 
 ## スコープ
 
@@ -44,11 +44,11 @@
 プロフィール（`/shikakun/`）
 
 - `src/pages/shikakun.astro`として、プロフィールのデータから組み立てる専用のページを作る
-- 上から、名前・肩書き・要約・できること（3項目）・`/link/`と`/shikakun.json`へのリンク、表示の切り替え（見出しは置かない）の順に並べる
-- 表示の切り替えは「タイムライン」「カテゴリー」「JSON」の3つで、初期表示はタイムライン
-  - **タイムライン**：経歴と学歴を章にして新しい順に並べ、各章にその期間のProjectsと登壇を入れる。章への振り分けは日付で決める（開始日が章の期間に入るものをその章に置く）。在職中の個人の制作物にも、個人・会社の区別のラベルは付けない
-  - **カテゴリー**：経歴・Projects・登壇・学歴の節に分ける
-  - **JSON**：`/shikakun.json`の中身を、記事のコードブロックと同じ配色で表示する。コピーのボタンは置かない
+- 上から、名前・肩書き・要約・できること（3項目）・`/link/`へのリンク、表示の切り替え（見出しは置かない）の順に並べる
+- 表示の切り替えは「タイムライン」「カテゴリー」の2つで、初期表示はタイムライン。切り替えの右端に、`/shikakun.json`を新しいタブで開くリンクボタン（「JSON」）を置く
+  - **タイムライン**：経歴と学歴を章にして新しい順に並べ、各章にその期間のProjects・登壇・執筆を入れる。章への振り分けは日付で決める（開始日が章の期間に入るものをその章に置く）。在職中の個人の制作物にも、個人・会社の区別のラベルは付けない
+  - **カテゴリー**：略歴（職歴と学歴を新しい順に）・Projects・登壇・執筆の節に分ける
+  - 略歴・登壇・執筆の日付は年月までの数字の表記にし、日付と項目名の列を表示ごとに1つのグリッドで縦にそろえる（`subgrid`）。表示の幅が狭いときは、日付を項目名の上に積む（コンテナクエリ）
 - 日付は`2026/12/09`の数字の表記にする（年・年月・年月日の精度どおりに出す）。サイトのほかのページの英語表記は変えない
 - タイトルは`Profile — shikakun`、descriptionはプロフィールの要約にする。OG画像はプロフィール用を用意する
 - `<head>`に`<link rel="alternate" type="application/json" href="/shikakun.json">`と、schema.orgの`Person`のJSON-LDを置く
@@ -57,13 +57,14 @@
 データ
 
 - 非公開リポジトリに`profile/`を足し、`apps/web/src/content/profile/`へsyncする（syncの対応表と`.gitignore`に追加）
-- コレクションは3つ。いずれも`file()`ローダーで1ファイルにまとめる
+- コレクションは4つ。いずれも`file()`ローダーで1ファイルにまとめる
 
 | ファイル | コレクション | 中身 |
 | --- | --- | --- |
 | `profile/profile.yaml` | `profile` | `name`・`role`・`summary`・`skills: [{ title, description }]` |
-| `profile/history.yaml` | `history` | キーがid。`category`で形を分ける（`z.discriminatedUnion`）。`career`：`organization`・`formerName?`・`unit?`・`start`・`end?`（なければ現在）・`summary`・`positions?: [{ title, start }]`。`education`：`organization`・`unit?`・`start`・`end` |
+| `profile/history.yaml` | `history` | キーがid。`category`で形を分ける（`z.discriminatedUnion`）。`career`：`organization`・`formerName?`・`start`・`end?`（なければ現在）・`summary`。`education`：`organization`・`unit?`・`start`・`end` |
 | `profile/talks.yaml` | `talks` | キーがid。`date`・`title`・`event`・`eventUrl?`・`url?`・`page?: reference('pages')` |
+| `profile/publications.yaml` | `publications` | キーがid。寄稿した記事や本。`date`・`title`・`publisher`・`publisherUrl?`・`url?`・`page?: reference('pages')` |
 
 - 日付は年・年月・年月日の精度を保つ文字列として扱う。YAMLは引用符のない`2024`を数値、`2024-01-15`を`Date`として読むため、`z.preprocess`で文字列にそろえてから`^\d{4}(-(0[1-9]|1[0-2])(-\d{2})?)?$`で検証する
 - `pages`の`displayDate`を、年・年月・年月日の1点か、ISO 8601の期間の書き方（`開始/終了`。例：`2024/2025`・`2024-04/2025-03`）を受け付ける形にし、同じく検証する。いまのコンテンツの値はこの形に収まる
@@ -72,16 +73,16 @@
 
 出力
 
-- `/shikakun.json`をJSON Resumeの形式で出力する。プロフィールは`basics`、`career`は`work`、`education`は`education`、Projectsのページと登壇は`projects`に入れる（登壇は`type: "talk"`、イベント名は`entity`）。独自の項目は足さない
+- `/shikakun.json`をJSON Resumeの形式で出力する。プロフィールは`basics`、`career`は`work`、`education`は`education`、Projectsのページと登壇は`projects`に入れる（登壇は`type: "talk"`、イベント名は`entity`）。執筆は`publications`に入れる。独自の項目は足さない
 - ページの表示・`/shikakun.json`・JSON-LDは、同じ組み立ての関数から作る
 - `/llms.txt`に`/shikakun/`と`/shikakun.json`を載せる
 
 部品
 
-- `@shikakun/react`に、Base UIの`Tabs`を土台にした`Tabs`（`Root`・`List`・`Tab`・`Indicator`・`Panel`）を足す。部品ごとの入口（`./tabs`）とstoryを用意する
+- `@shikakun/react`に、Base UIの`Tabs`を土台にした`Tabs`（`Root`・`Header`・`List`・`Tab`・`Panel`）を足す。部品ごとの入口（`./tabs`）とstoryを用意する
 - `FormattedDate`に、表記の選択（既定は英語表記、数字の表記は`2026/12/09`）と、期間（`開始/終了`）の表示を足す。期間は開始と終了をそれぞれ`<time>`で出す
-- `apps/web`に、`Tabs`を組み立てるアイランド（`ProfileViews.tsx`）を置く。3つの表示の中身はAstroのコンポーネントで書き、名前付きスロットで渡す
-- 年表・登壇の一覧・Projectsのカードは`apps/web`のAstroコンポーネントにする。Projectsの一覧は、使えるところでは既存の`PageList`を使う
+- `apps/web`に、`Tabs`を組み立てるアイランド（`ProfileViews.tsx`）を置く。2つの表示の中身はAstroのコンポーネントで書き、名前付きスロットで渡す
+- 年表・登壇と執筆の一覧・Projectsのカードは`apps/web`のAstroコンポーネントにする。Projectsの一覧は、使えるところでは既存の`PageList`を使う
 - スタイルはデザインシステムのルール（[react-components.md](../specs/react-components.md)の設計の決まり）とデザイントークンに従う
 
 仕様とリリース
@@ -95,7 +96,7 @@
 - **連絡フォーム**：別の機会に扱う
 - **SNSなどのリンクのデータ化**：`LinkList.astro`のハードコードはそのままにし、`/shikakun/`からは`/link/`へ導線を置くだけにする
 - **ホームのカバー画像と見出し**：いまの一覧の見せ方を保つ
-- **JSONのコピーのボタン**：リンクと表示で足りるため
+- **JSONのコピーのボタン**：リンクで足りるため
 - **個人・会社のラベル**：すべてをひとりの活動として並べるため
 - **英語版**：サイトは日本語のみ
 - **サイト全体の日付の表記の変更**：英語表記を残し、数字の表記は`/shikakun/`だけで使う
@@ -113,7 +114,7 @@
 
 - [ ] `/shikakun/`のタイトルが`Profile — shikakun`、descriptionとog:descriptionがプロフィールの要約になっている
 - [ ] `/shikakun/`の`<head>`に、`/shikakun.json`への`rel="alternate"`と、schema.orgの`Person`のJSON-LDがある
-- [ ] 表示の切り替えが`role="tablist"`で、名前（「表示」）を持つ。3つの表示がすべてHTMLに出力され、初期表示のタイムライン以外には`hidden`属性が付いている
+- [ ] 表示の切り替えが`role="tablist"`で、名前（「表示」）を持つ。2つの表示がすべてHTMLに出力され、初期表示のタイムライン以外には`hidden`属性が付いている
 - [ ] キーボードだけで、表示を切り替えられる（Tabで切り替えに移動し、矢印キーで選ぶ）
 - [ ] JavaScriptを無効にしても、タイムラインと`/shikakun.json`へのリンクが見える
 - [ ] タイムラインで、登壇とProjectsが、日付の入る期間の章に表示される。期間外の日付のものがどの章にも入らない場合の扱いが仕様書に書かれている
@@ -168,7 +169,7 @@
 2. **`FormattedDate`の拡張**：表記の選択と期間の表示。確認：ユニットテスト、既定の出力が変わらない
 3. **`Tabs`の追加**：`@shikakun/react`に部品・入口・storyを足す。確認：storyのテスト（axe）
 4. **データの追加**：`profile`・`history`・`talks`のコレクション、syncの対応表、`.gitignore`。確認：非公開リポジトリの作業クローンに`profile/`を置いて`content:sync`とビルドが通る、空でもビルドが通る
-5. **`/shikakun/`のページ**：タイムライン・カテゴリー・JSONの表示、`ProfileViews.tsx`、タイトル・description・OG画像。確認：表示の切り替え、キーボード操作、JavaScriptなしの表示
+5. **`/shikakun/`のページ**：タイムライン・カテゴリーの表示とJSONへのリンク、`ProfileViews.tsx`、タイトル・description・OG画像。確認：表示の切り替え、キーボード操作、JavaScriptなしの表示
 6. **出力**：`/shikakun.json`・JSON-LD・`rel="alternate"`・`/llms.txt`。確認：JSON Resumeのスキーマでの検証
 7. **ナビゲーションとホーム**：ナビゲーションの項目、ホームの冒頭。確認：全ページのナビゲーション、ホームのビルド後のHTMLの差分
 8. **仕上げ**：e2eテスト、changeset、`docs/specs`の更新、このissueの完了の書き換え
@@ -180,7 +181,7 @@
 | 非公開リポジトリに`profile/`がないままデプロイされる | `/shikakun/`が空になる | データがないときは最小限の表示にし、ビルドは失敗させない。マージは非公開リポジトリを先にする |
 | パネルのルート要素に`display`を当てる | `hidden`が上書きされ、選ばれていない表示が見えてしまう | パネルのルートには`display`を当てない。受け入れ条件で`hidden`の効き方を確かめる |
 | YAMLの日付が数値や`Date`として読まれる | 検証で落ちる、または精度が失われる | `z.preprocess`で文字列にそろえる。受け入れ条件で引用符なしの値を確かめる |
-| 3つの表示で同じ内容がHTMLに重複する | 生のHTMLを読む道具には冗長になる | 機械向けには`/shikakun.json`とJSON-LDを`rel="alternate"`などで示す |
+| 2つの表示で同じ内容がHTMLに重複する | 生のHTMLを読む道具には冗長になる | 機械向けには`/shikakun.json`とJSON-LDを`rel="alternate"`などで示す |
 | `/shikakun`が`/[slug]`と衝突する | 同名のページやタグを作ると、静的なルートが優先されて警告が出る | 仕様書のルーティングの表に書く |
 | `<Code>`の既定の配色（`github-dark`）が使われる | 記事のコードブロックと配色がずれる | `theme="css-variables"`を指定し、`--astro-code-*`の割り当てを共有する |
 

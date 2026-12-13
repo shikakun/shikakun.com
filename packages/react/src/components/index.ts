@@ -13,7 +13,7 @@ export type { OverflowNavigationItem, OverflowNavigationProps } from './Overflow
 export { OverflowNavigation } from './OverflowNavigation';
 export type { PageListItem, PageListProps } from './PageList';
 export { PageList } from './PageList';
-export type { TabsListProps, TabsPanelProps, TabsTabProps } from './Tabs';
+export type { TabsHeaderProps, TabsListProps, TabsPanelProps, TabsTabProps } from './Tabs';
 export { Tabs } from './Tabs';
 export type { TextProps } from './Text';
 export { Text } from './Text';

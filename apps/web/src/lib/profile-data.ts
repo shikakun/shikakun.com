@@ -6,6 +6,7 @@ export async function loadProfile() {
     profile,
     history: await getCollection('history'),
     talks: await getCollection('talks'),
+    publications: await getCollection('publications'),
     projects: await getCollection(
       'pages',
       (page) => page.data.listed !== false && page.data.tags?.includes('projects') === true,

@@ -7,13 +7,9 @@ const career = {
   data: {
     category: 'career' as const,
     organization: '会社',
-    unit: '部署',
+    position: 'デザイナー',
     start: '2012-04',
     end: '2023-12',
-    positions: [
-      { title: 'シニアデザイナー', start: '2018' },
-      { title: 'デザイナー', start: '2012-04' },
-    ],
   },
   body: '説明の[リンク](https://example.com)です。',
 };
@@ -40,6 +36,11 @@ const talk = (id: string, date: string) => ({
   data: { date, title: id, event: 'イベント' },
   body: undefined,
 });
+const publication = (id: string, date: string) => ({
+  id,
+  data: { date, title: id, publisher: '媒体', url: `https://example.com/${id}` },
+  body: '本文です。',
+});
 const project = (id: string, displayDate: string) => ({
   id,
   data: { title: id, displayDate },
@@ -51,6 +52,7 @@ describe('buildChapters', () => {
     const chapters = buildChapters({
       history,
       talks: [talk('year-only', '2024'), talk('in-gap', '2012-03-20'), talk('too-old', '2001')],
+      publications: [],
       projects: [],
     });
     expect(chapters.map(({ entry, talks }) => [entry.id, talks.map((t) => t.id)])).toEqual([
@@ -64,6 +66,7 @@ describe('buildChapters', () => {
     const chapters = buildChapters({
       history,
       talks: [],
+      publications: [],
       projects: [project('long-project', '2020/2025')],
     });
     expect(chapters.find(({ entry }) => entry.id === 'company')?.projects.map((p) => p.id)).toEqual(
@@ -75,7 +78,7 @@ describe('buildChapters', () => {
 describe('buildResume', () => {
   const resume = buildResume({
     profile: {
-      data: { name: 'shikakun', role: 'ソフトウェアデザイナー', skills: [] },
+      data: { name: 'shikakun', role: 'ソフトウェアデザイナー' },
       body: '要約です。',
     },
     history,
@@ -91,14 +94,15 @@ describe('buildResume', () => {
         body: undefined,
       },
     ],
+    publications: [publication('article', '2024-12-08')],
     projects: [project('long-project', '2020/2025')],
     site: new URL('https://example.com'),
   });
 
-  it('経歴は最新の役職と、記法を取り除いた説明を持つ', () => {
+  it('経歴は記法を取り除いた説明を持つ', () => {
     expect(resume.work.find((work) => work.name === '会社')).toEqual({
       name: '会社',
-      position: 'シニアデザイナー',
+      position: 'デザイナー',
       startDate: '2012-04',
       endDate: '2023-12',
       summary: '説明のリンクです。',
@@ -124,17 +128,30 @@ describe('buildResume', () => {
       },
     ]);
   });
+
+  it('執筆はprojectsではなくpublicationsに入る', () => {
+    expect(resume.publications).toEqual([
+      {
+        name: 'article',
+        publisher: '媒体',
+        releaseDate: '2024-12-08',
+        url: 'https://example.com/article',
+        summary: '本文です。',
+      },
+    ]);
+  });
 });
 
 describe('buildResume and JSON Resume', () => {
   it('JSON Resumeのスキーマで検証して通る', async () => {
     const resume = buildResume({
       profile: {
-        data: { name: 'shikakun', role: 'ソフトウェアデザイナー', skills: [] },
+        data: { name: 'shikakun', role: 'ソフトウェアデザイナー' },
         body: '要約',
       },
       history,
       talks: [talk('talk', '2026-10')],
+      publications: [publication('article', '2024-12-08')],
       projects: [project('long-project', '2020/2025')],
       site: new URL('https://example.com'),
     });
@@ -148,7 +165,7 @@ describe('buildResume and JSON Resume', () => {
 describe('buildPerson', () => {
   it('終わっていない経歴をworksForに、それ以外の経歴と学歴をalumniOfに入れる', () => {
     const person = buildPerson({
-      profile: { data: { name: 'shikakun', role: 'ソフトウェアデザイナー', skills: [] }, body: '' },
+      profile: { data: { name: 'shikakun', role: 'ソフトウェアデザイナー' }, body: '' },
       history,
       site: new URL('https://example.com'),
     });

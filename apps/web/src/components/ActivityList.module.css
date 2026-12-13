@@ -1,7 +1,9 @@
+/* 日付と本文の列は親のグリッドから受け取り、ほかのリストと日付の列幅をそろえる */
 .list {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--size-spacing-xs) var(--size-spacing-l);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-xs);
   margin: 0;
   line-height: var(--typography-line-height-m-normal);
 }
@@ -10,6 +12,7 @@
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-3xs);
 }
 
 .date {
@@ -32,7 +35,7 @@
   text-decoration-thickness: var(--size-border-l);
 }
 
-.event {
+.source {
   display: block;
   color: var(--color-semantic-neutral-700);
   font-size: var(--typography-font-size-xs);

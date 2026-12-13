@@ -41,12 +41,6 @@ const profile = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
-    skills: z.array(
-      z.object({
-        title: z.string(),
-        description: z.string(),
-      }),
-    ),
   }),
 });
 
@@ -57,17 +51,9 @@ const history = defineCollection({
       category: z.literal('career'),
       organization: z.string(),
       formerName: z.string().optional(),
-      unit: z.string().optional(),
+      position: z.string().optional(),
       start: partialDateSchema,
       end: partialDateSchema.optional(),
-      positions: z
-        .array(
-          z.object({
-            title: z.string(),
-            start: partialDateSchema,
-          }),
-        )
-        .optional(),
     }),
     z.object({
       category: z.literal('education'),
@@ -91,4 +77,16 @@ const talks = defineCollection({
   }),
 });
 
-export const collections = { pages, tags, profile, history, talks };
+const publications = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/profile/publications' }),
+  schema: z.object({
+    date: partialDateSchema,
+    title: z.string(),
+    publisher: z.string(),
+    publisherUrl: z.url().optional(),
+    url: z.url().optional(),
+    page: reference('pages').optional(),
+  }),
+});
+
+export const collections = { pages, tags, profile, history, talks, publications };
