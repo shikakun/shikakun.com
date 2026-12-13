@@ -7,16 +7,20 @@ type HistoryEntry = Pick<CollectionEntry<'history'>, 'id' | 'data' | 'body'>;
 type TalkEntry = Pick<CollectionEntry<'talks'>, 'id' | 'data' | 'body'>;
 type ProjectEntry = Pick<CollectionEntry<'pages'>, 'id' | 'data' | 'body'>;
 
-type Sources = {
-  history: HistoryEntry[];
-  talks: TalkEntry[];
-  projects: ProjectEntry[];
+type Sources<H extends HistoryEntry, T extends TalkEntry, P extends ProjectEntry> = {
+  history: H[];
+  talks: T[];
+  projects: P[];
 };
 
-export type Chapter = {
-  entry: HistoryEntry;
-  projects: ProjectEntry[];
-  talks: TalkEntry[];
+export type Chapter<
+  H extends HistoryEntry = HistoryEntry,
+  T extends TalkEntry = TalkEntry,
+  P extends ProjectEntry = ProjectEntry,
+> = {
+  entry: H;
+  projects: P[];
+  talks: T[];
 };
 
 const startOf = (date: string): string => date.split('/')[0];
@@ -31,17 +35,21 @@ const toComparable = (date: string): string => {
 
 const byDateDesc = (a: string, b: string): number => toComparable(b).localeCompare(toComparable(a));
 
-const sortHistory = (history: HistoryEntry[]): HistoryEntry[] =>
+const sortHistory = <H extends HistoryEntry>(history: H[]): H[] =>
   [...history].sort((a, b) => byDateDesc(a.data.start, b.data.start));
 
-const sortTalks = (talks: TalkEntry[]): TalkEntry[] =>
+const sortTalks = <T extends TalkEntry>(talks: T[]): T[] =>
   [...talks].sort((a, b) => byDateDesc(a.data.date, b.data.date));
 
 const toPlainText = (body: string | undefined): string | undefined =>
   toPlainParagraphs(body).join('\n\n') || undefined;
 
-export function buildChapters({ history, talks, projects }: Sources): Chapter[] {
-  const chapters: Chapter[] = sortHistory(history).map((entry) => ({
+export function buildChapters<H extends HistoryEntry, T extends TalkEntry, P extends ProjectEntry>({
+  history,
+  talks,
+  projects,
+}: Sources<H, T, P>): Chapter<H, T, P>[] {
+  const chapters: Chapter<H, T, P>[] = sortHistory(history).map((entry) => ({
     entry,
     projects: [],
     talks: [],
@@ -61,7 +69,11 @@ export function buildChapters({ history, talks, projects }: Sources): Chapter[] 
   return chapters;
 }
 
-export function buildCategories({ history, talks, projects }: Sources) {
+export function buildCategories<
+  H extends HistoryEntry,
+  T extends TalkEntry,
+  P extends ProjectEntry,
+>({ history, talks, projects }: Sources<H, T, P>) {
   const sorted = sortHistory(history);
   return {
     careers: sorted.filter((entry) => entry.data.category === 'career'),
@@ -77,7 +89,7 @@ export function buildResume({
   talks,
   projects,
   site,
-}: Sources & { profile: ProfileEntry; site: URL }) {
+}: Sources<HistoryEntry, TalkEntry, ProjectEntry> & { profile: ProfileEntry; site: URL }) {
   const { careers, educations } = buildCategories({ history, talks, projects });
   const pageUrl = (id: string) => new URL(`/${id}/`, site).href;
 

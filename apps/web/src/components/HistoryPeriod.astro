@@ -1,0 +1,20 @@
+---
+import { FormattedDate } from '@shikakun/react';
+
+interface Props {
+  start: string;
+  end?: string;
+}
+
+const { start, end } = Astro.props;
+---
+
+{
+  end ? (
+    <FormattedDate date={`${start}/${end}`} format="numeric" />
+  ) : (
+    <>
+      <FormattedDate date={start} format="numeric" /> – 現在
+    </>
+  )
+}

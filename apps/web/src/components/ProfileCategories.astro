@@ -1,0 +1,85 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Heading, PageList } from '@shikakun/react';
+import { getPageDate } from '../lib/page-date';
+import HistoryPeriod from './HistoryPeriod.astro';
+import styles from './ProfileCategories.module.css';
+import TalkList from './TalkList.astro';
+
+interface Props {
+  careers: CollectionEntry<'history'>[];
+  educations: CollectionEntry<'history'>[];
+  projects: CollectionEntry<'pages'>[];
+  talks: CollectionEntry<'talks'>[];
+}
+
+const { careers, educations, projects, talks } = Astro.props;
+---
+
+<div class={styles.categories}>
+  {
+    careers.length > 0 && (
+      <section class={styles.section}>
+        <Heading level={2}>経歴</Heading>
+        <dl class={styles.history}>
+          {careers.map((entry) => (
+            <div class={styles.item}>
+              <dt class={styles.period}>
+                <HistoryPeriod start={entry.data.start} end={entry.data.end} />
+              </dt>
+              <dd class={styles.organization}>
+                {entry.data.organization}
+                {entry.data.unit && <span class={styles.unit}>{entry.data.unit}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+  {
+    projects.length > 0 && (
+      <section class={styles.section}>
+        <Heading level={2}>Projects</Heading>
+        <div class={styles.pageList}>
+          <PageList
+            items={projects.map((project) => ({
+              href: `/${project.id}/`,
+              title: project.data.title,
+              date: getPageDate(project),
+            }))}
+            dateFormat="numeric"
+          />
+        </div>
+      </section>
+    )
+  }
+  {
+    talks.length > 0 && (
+      <section class={styles.section}>
+        <Heading level={2}>登壇</Heading>
+        <TalkList talks={talks} />
+      </section>
+    )
+  }
+  {
+    educations.length > 0 && (
+      <section class={styles.section}>
+        <Heading level={2}>学歴</Heading>
+        <dl class={styles.history}>
+          {educations.map((entry) => (
+            <div class={styles.item}>
+              <dt class={styles.period}>
+                <HistoryPeriod start={entry.data.start} end={entry.data.end} />
+              </dt>
+              <dd class={styles.organization}>
+                {entry.data.organization}
+                {entry.data.unit && <span class={styles.unit}>{entry.data.unit}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+</div>

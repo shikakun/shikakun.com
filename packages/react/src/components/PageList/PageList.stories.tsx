@@ -25,6 +25,10 @@ const meta = {
       control: { type: 'radio' },
       options: [false, 1, 3],
     },
+    dateFormat: {
+      control: { type: 'inline-radio' },
+      options: ['english', 'numeric'],
+    },
   },
 } satisfies Meta<typeof PageList>;
 
@@ -32,3 +36,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const NumericDate: Story = {
+  args: { dateFormat: 'numeric' },
+};
+NumericDate.storyName = '数字の表記の日付';

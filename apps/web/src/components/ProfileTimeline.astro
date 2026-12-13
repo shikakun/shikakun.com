@@ -1,0 +1,77 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import { FormattedDate, Heading } from '@shikakun/react';
+import { getPageDate } from '../lib/page-date';
+import type { Chapter } from '../lib/profile';
+import HistoryPeriod from './HistoryPeriod.astro';
+import styles from './ProfileTimeline.module.css';
+import Prose from './Prose.astro';
+import TalkList from './TalkList.astro';
+
+interface Props {
+  chapters: Chapter<
+    CollectionEntry<'history'>,
+    CollectionEntry<'talks'>,
+    CollectionEntry<'pages'>
+  >[];
+}
+
+const { chapters } = Astro.props;
+
+const items = await Promise.all(
+  chapters.map(async (chapter) => ({
+    ...chapter,
+    Content: chapter.entry.body?.trim() ? (await render(chapter.entry)).Content : undefined,
+  })),
+);
+---
+
+<ol class={styles.timeline}>
+  {
+    items.map(({ entry, projects, talks, Content }, index) => (
+      <li class={styles.chapter}>
+        <span class:list={[styles.marker, index === 0 && styles.markerCurrent]} aria-hidden="true" />
+        <div class={styles.heading}>
+          <span class={styles.period}>
+            <HistoryPeriod start={entry.data.start} end={entry.data.end} />
+          </span>
+          <Heading level={2}>{entry.data.organization}</Heading>
+          {entry.data.unit && <span class={styles.unit}>{entry.data.unit}</span>}
+        </div>
+        {Content && (
+          <Prose>
+            <Content />
+          </Prose>
+        )}
+        {projects.length > 0 && (
+          <section class={styles.section}>
+            <Heading level={3}>Projects</Heading>
+            <ul class={styles.cards}>
+              {projects.map((project) => {
+                const date = getPageDate(project);
+                return (
+                  <li>
+                    <a class={styles.card} href={`/${project.id}/`}>
+                      {date && (
+                        <span class={styles.cardDate}>
+                          <FormattedDate date={date} format="numeric" />
+                        </span>
+                      )}
+                      <span>{project.data.title}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        {talks.length > 0 && (
+          <section class={styles.section}>
+            <Heading level={3}>登壇</Heading>
+            <TalkList talks={talks} />
+          </section>
+        )}
+      </li>
+    ))
+  }
+</ol>

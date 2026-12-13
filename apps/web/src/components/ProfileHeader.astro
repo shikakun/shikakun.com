@@ -1,0 +1,36 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import PageHeader from './PageHeader.astro';
+import styles from './ProfileHeader.module.css';
+import Prose from './Prose.astro';
+
+interface Props {
+  profile: CollectionEntry<'profile'>;
+}
+
+const { profile } = Astro.props;
+const { Content } = await render(profile);
+---
+
+<PageHeader title={profile.data.name} description={profile.data.role} />
+<div class={styles.content}>
+  <Prose>
+    <Content />
+  </Prose>
+  {
+    profile.data.skills.length > 0 && (
+      <dl class={styles.skills}>
+        {profile.data.skills.map((skill) => (
+          <div class={styles.skill}>
+            <dt class={styles.skillTitle}>{skill.title}</dt>
+            <dd class={styles.skillDescription}>{skill.description}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  <p class={styles.links}>
+    <a href="/link/">Link</a>
+    <a href="/shikakun.json" class={styles.json}>shikakun.json</a>
+  </p>
+</div>
