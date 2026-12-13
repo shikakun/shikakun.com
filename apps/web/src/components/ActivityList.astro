@@ -1,6 +1,8 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
 import { FormattedDate } from '@shikakun/react';
+import { LuExternalLink } from 'react-icons/lu';
+import { NEW_WINDOW_DESCRIPTION_ID } from '~/consts';
 import styles from './ActivityList.module.css';
 
 interface Props {
@@ -12,7 +14,11 @@ const { entries } = Astro.props;
 const items = await Promise.all(
   entries.map(async (entry) => ({
     entry,
-    href: entry.data.page ? `/${entry.data.page.id}/` : entry.data.url,
+    link: entry.data.page
+      ? { href: `/${entry.data.page.id}/`, isExternal: false }
+      : entry.data.url
+        ? { href: entry.data.url, isExternal: true }
+        : undefined,
     source:
       entry.collection === 'talks'
         ? { name: entry.data.event, url: entry.data.eventUrl }
@@ -24,13 +30,24 @@ const items = await Promise.all(
 
 <dl class={styles.list}>
   {
-    items.map(({ entry, href, source, Content }) => (
+    items.map(({ entry, link, source, Content }) => (
       <div class={styles.item}>
         <dt class={styles.date}>
           <FormattedDate date={entry.data.date} format="numeric" precision="month" />
         </dt>
         <dd class={styles.body}>
-          {href ? <a href={href}>{entry.data.title}</a> : entry.data.title}
+          {link ? (
+            link.isExternal ? (
+              <a href={link.href} target="_blank" aria-describedby={NEW_WINDOW_DESCRIPTION_ID}>
+                {entry.data.title}
+                <LuExternalLink className={styles.externalIcon} aria-hidden="true" />
+              </a>
+            ) : (
+              <a href={link.href}>{entry.data.title}</a>
+            )
+          ) : (
+            entry.data.title
+          )}
           <span class={styles.source}>
             {source.url ? <a href={source.url}>{source.name}</a> : source.name}
           </span>

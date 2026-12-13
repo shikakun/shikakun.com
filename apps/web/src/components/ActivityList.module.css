@@ -36,6 +36,11 @@
   text-decoration-thickness: var(--size-border-l);
 }
 
+.externalIcon {
+  margin-inline-start: var(--size-spacing-3xs);
+  vertical-align: -0.125em;
+}
+
 .source {
   display: block;
   color: var(--color-semantic-neutral-700);

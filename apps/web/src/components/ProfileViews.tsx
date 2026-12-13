@@ -1,8 +1,8 @@
 import { LinkButton } from '@shikakun/react/link-button';
 import { Tabs } from '@shikakun/react/tabs';
-import { VisuallyHidden } from '@shikakun/react/visually-hidden';
 import type { ReactNode } from 'react';
 import { LuExternalLink } from 'react-icons/lu';
+import { NEW_WINDOW_DESCRIPTION_ID } from '~/consts';
 import styles from './ProfileViews.module.css';
 
 type Props = {
@@ -32,10 +32,11 @@ export const ProfileViews = (props: Props) => (
       <LinkButton
         href="/shikakun.json"
         target="_blank"
+        aria-describedby={NEW_WINDOW_DESCRIPTION_ID}
         size="s"
         trailingIcon={<LuExternalLink size={16} />}
       >
-        JSON<VisuallyHidden>（新しいタブで開く）</VisuallyHidden>
+        JSON
       </LinkButton>
     </Tabs.Header>
     {VIEWS.map(({ value }) => (

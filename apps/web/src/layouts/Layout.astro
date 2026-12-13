@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import SiteNavigation from '~/components/SiteNavigation.astro';
 import {
   GA_MEASUREMENT_ID,
+  NEW_WINDOW_DESCRIPTION_ID,
   SITE_DESCRIPTION,
   SITE_LANG,
   SITE_REGION,
@@ -146,5 +147,7 @@ const ogImageType = MIME_TYPE[ogImage.format] ?? `image/${ogImage.format}`;
     </div>
     </div>
     <SiteNavigation label="ページ下部のサイトナビゲーション" />
+    {/* 新しいウィンドウで開くリンクがaria-describedbyで参照する。hiddenでも参照先のテキストは説明として読み上げられる */}
+    <p id={NEW_WINDOW_DESCRIPTION_ID} hidden>新しいウィンドウで開く</p>
   </body>
 </html>
