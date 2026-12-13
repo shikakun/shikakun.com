@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Heading, PageList } from '@shikakun/react';
+import { getPageDate } from '../lib/page-date';
+import ActivityList from './ActivityList.astro';
+import HistoryPeriod from './HistoryPeriod.astro';
+import styles from './ProfileCategories.module.css';
+
+interface Props {
+  history: CollectionEntry<'history'>[];
+  projects: CollectionEntry<'pages'>[];
+  talks: CollectionEntry<'talks'>[];
+  publications: CollectionEntry<'publications'>[];
+}
+
+const { history, projects, talks, publications } = Astro.props;
+---
+
+<div class={styles.categories}>
+  {history.length > 0 && (
+    <section class={styles.section}>
+      <Heading level={2}>略歴</Heading>
+      <dl class={styles.history}>
+        {history.map((entry) => (
+          <div class={styles.item}>
+            <dt class={styles.period}>
+              <HistoryPeriod start={entry.data.start} end={entry.data.end} />
+            </dt>
+            <dd class={styles.organization}>
+              {entry.data.organization}
+              {entry.data.category === "career" && entry.data.position && (
+                <span class={styles.unit}>{entry.data.position}</span>
+              )}
+              {entry.data.category === "education" && entry.data.unit && (
+                <span class={styles.unit}>{entry.data.unit}</span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+  {projects.length > 0 && (
+    <section class={styles.section}>
+      <Heading level={2}>プロジェクト</Heading>
+      <div class={styles.pageList}>
+        <PageList
+          items={projects.map((project) => ({
+            href: `/${project.id}/`,
+            title: project.data.title,
+            date: getPageDate(project),
+          }))}
+          dateFormat="numeric"
+        />
+      </div>
+    </section>
+  )}
+  {talks.length > 0 && (
+    <section class={styles.section}>
+      <Heading level={2}>登壇</Heading>
+      <ActivityList entries={talks} />
+    </section>
+  )}
+  {publications.length > 0 && (
+    <section class={styles.section}>
+      <Heading level={2}>執筆</Heading>
+      <ActivityList entries={publications} />
+    </section>
+  )}
+</div>

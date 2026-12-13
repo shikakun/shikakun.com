@@ -13,9 +13,10 @@ export type PageListItem = {
 export type PageListProps = {
   items: PageListItem[];
   titleLineClamp?: number | false;
+  dateFormat?: 'english' | 'numeric';
 };
 
-export const PageList = ({ items, titleLineClamp = false }: PageListProps) =>
+export const PageList = ({ items, titleLineClamp = false, dateFormat }: PageListProps) =>
   items.length === 0 ? null : (
     <ul className={styles.list}>
       {items.map((item) => (
@@ -34,7 +35,7 @@ export const PageList = ({ items, titleLineClamp = false }: PageListProps) =>
                 <span className={styles.leader} aria-hidden="true" />
                 <span className={styles.date}>
                   <Text fontSize="s" lineHeight="dense">
-                    <FormattedDate date={item.date} />
+                    <FormattedDate date={item.date} format={dateFormat} />
                   </Text>
                 </span>
               </>

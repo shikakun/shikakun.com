@@ -1,0 +1,53 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import { FormattedDate } from '@shikakun/react';
+import styles from './ActivityList.module.css';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  entries: CollectionEntry<'talks' | 'publications'>[];
+}
+
+const { entries } = Astro.props;
+
+const items = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    pageHref: entry.data.page && `/${entry.data.page.id}/`,
+    source:
+      entry.collection === 'talks'
+        ? { name: entry.data.event, url: entry.data.eventUrl }
+        : { name: entry.data.publisher, url: entry.data.publisherUrl },
+    Content: entry.body?.trim() ? (await render(entry)).Content : undefined,
+  })),
+);
+---
+
+<dl class={styles.list}>
+  {
+    items.map(({ entry, pageHref, source, Content }) => (
+      <div class={styles.item}>
+        <dt class={styles.date}>
+          <FormattedDate date={entry.data.date} format="numeric" precision="month" />
+        </dt>
+        <dd class={styles.body}>
+          {pageHref ? (
+            <a href={pageHref}>{entry.data.title}</a>
+          ) : entry.data.url ? (
+            <ExternalLink href={entry.data.url}>{entry.data.title}</ExternalLink>
+          ) : (
+            entry.data.title
+          )}
+          <span class={styles.source}>
+            {source.url ? <ExternalLink href={source.url}>{source.name}</ExternalLink> : source.name}
+          </span>
+          {Content && (
+            <div class={styles.description}>
+              <Content />
+            </div>
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

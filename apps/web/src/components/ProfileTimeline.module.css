@@ -1,0 +1,140 @@
+.timeline {
+  --timeline-marker-size: var(--size-scale-16);
+  --timeline-marker-start: var(--size-spacing-s);
+  --timeline-gutter: calc(
+    var(--timeline-marker-start) +
+    var(--timeline-marker-size) +
+    var(--size-spacing-l)
+  );
+  /* 丸を見出しの1行目の中心に合わせる */
+  --timeline-marker-top: calc(
+    (var(--typography-line-height-l-dense) - var(--timeline-marker-size)) /
+    2
+  );
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-spacing-2xl) var(--size-spacing-l);
+  margin: 0;
+  padding: 0 0 0 var(--timeline-gutter);
+  list-style: none;
+}
+
+/* 登壇の日付の列を、章をまたいで同じ幅にそろえる */
+@container profile-views (min-width: 30rem) {
+  .timeline {
+    grid-template-columns: max-content 1fr;
+  }
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--timeline-marker-top) + var(--timeline-marker-size) / 2) 0;
+  inset-inline-start: calc(
+    var(--timeline-marker-start) +
+    var(--timeline-marker-size) /
+    2 -
+    var(--size-border-l) /
+    2
+  );
+  border-inline-start: var(--size-border-l) solid var(--color-semantic-primary-300);
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-m);
+}
+
+.chapter > *,
+.section > * {
+  grid-column: 1 / -1;
+}
+
+.marker {
+  position: absolute;
+  top: var(--timeline-marker-top);
+  inset-inline-start: calc(var(--timeline-marker-start) - var(--timeline-gutter));
+  box-sizing: border-box;
+  width: var(--timeline-marker-size);
+  height: var(--timeline-marker-size);
+  border: var(--size-border-l) solid var(--color-semantic-primary-300);
+  border-radius: var(--size-radius-full);
+  background-color: var(--color-palette-white);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-2xs);
+}
+
+.period {
+  color: var(--color-semantic-neutral-700);
+  font-size: var(--typography-font-size-s);
+  line-height: var(--typography-line-height-s-dense);
+  font-variant-numeric: tabular-nums;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-s);
+  margin-block-start: var(--size-spacing-xs);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+  gap: var(--size-spacing-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-2xs);
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--size-spacing-m);
+  border: var(--size-border-m) solid var(--color-semantic-neutral-300);
+  border-radius: var(--size-radius-m);
+  color: inherit;
+  line-height: var(--typography-line-height-m-normal);
+  text-decoration: none;
+  transition-property: background-color;
+  transition-duration: var(--motion-duration-default);
+  transition-timing-function: var(--motion-easing-default);
+}
+
+.card:hover {
+  background-color: var(--color-semantic-primary-100);
+}
+
+.card:active {
+  color: var(--color-semantic-primary-950);
+}
+
+.card:focus-visible {
+  outline: var(--size-border-l) solid var(--color-semantic-primary-700);
+  outline-offset: calc(-1 * var(--size-border-l));
+}
+
+.cardDate {
+  color: var(--color-semantic-neutral-700);
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-xs-dense);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .card:focus-visible {
+    outline-color: Highlight;
+  }
+}

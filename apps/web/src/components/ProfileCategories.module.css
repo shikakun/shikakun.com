@@ -1,0 +1,59 @@
+.categories {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--size-spacing-2xl) var(--size-spacing-l);
+}
+
+/* 略歴と登壇の日付の列を、セクションをまたいで同じ幅にそろえる */
+@container profile-views (min-width: 30rem) {
+  .categories {
+    grid-template-columns: max-content 1fr;
+  }
+}
+
+.section {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-s);
+}
+
+.section > * {
+  grid-column: 1 / -1;
+}
+
+.history {
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-s);
+  margin: 0;
+  line-height: var(--typography-line-height-m-normal);
+}
+
+.item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-3xs);
+}
+
+.period {
+  color: var(--color-semantic-neutral-700);
+  font-size: var(--typography-font-size-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.organization {
+  margin: 0;
+}
+
+.unit {
+  display: block;
+  color: var(--color-semantic-neutral-700);
+  font-size: var(--typography-font-size-s);
+  line-height: var(--typography-line-height-s-normal);
+}
+
+.pageList {
+  margin-inline: calc((var(--size-interactive-component-m) - var(--size-scale-24)) * -1);
+}

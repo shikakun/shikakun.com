@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { PageList } from '@shikakun/react';
 import Layout from '../layouts/Layout.astro';
+import { getPageDate } from '../lib/page-date';
 import PageHeader from './PageHeader.astro';
 import PageListContainer from './PageListContainer.astro';
 
@@ -16,10 +17,6 @@ const { tag, tagPages } = Astro.props;
 
 const allTagMetas = await getCollection('tags');
 const tagMeta = allTagMetas.find((t) => t.id === tag);
-
-function getDate(page: Page): string | undefined {
-  return page.data.displayDate || page.data.date?.toISOString().slice(0, 10);
-}
 ---
 
 <Layout title={tagMeta?.data.title ?? tag} description={tagMeta?.data.description}>
@@ -30,7 +27,7 @@ function getDate(page: Page): string | undefined {
         items={tagPages.map((page) => ({
           href: `/${page.id}`,
           title: page.data.title,
-          date: getDate(page),
+          date: getPageDate(page),
         }))}
       />
     </PageListContainer>

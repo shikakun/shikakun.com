@@ -1,6 +1,7 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { displayDateSchema, partialDateSchema } from './lib/page-date';
 
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
@@ -8,7 +9,7 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     date: z.coerce.date().optional(),
-    displayDate: z.string().optional(),
+    displayDate: displayDateSchema.optional(),
     publishedAt: z.coerce.date().optional(),
     updatedAt: z.coerce.date().optional(),
     tags: z
@@ -35,4 +36,57 @@ const tags = defineCollection({
   }),
 });
 
-export const collections = { pages, tags };
+const profile = defineCollection({
+  loader: glob({ pattern: 'profile.md', base: './src/content/profile' }),
+  schema: z.object({
+    name: z.string(),
+    role: z.string(),
+  }),
+});
+
+const history = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/profile/history' }),
+  schema: z.discriminatedUnion('category', [
+    z.object({
+      category: z.literal('career'),
+      organization: z.string(),
+      formerName: z.string().optional(),
+      position: z.string().optional(),
+      start: partialDateSchema,
+      end: partialDateSchema.optional(),
+    }),
+    z.object({
+      category: z.literal('education'),
+      organization: z.string(),
+      unit: z.string().optional(),
+      start: partialDateSchema,
+      end: partialDateSchema,
+    }),
+  ]),
+});
+
+const talks = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/profile/talks' }),
+  schema: z.object({
+    date: partialDateSchema,
+    title: z.string(),
+    event: z.string(),
+    eventUrl: z.url().optional(),
+    url: z.url().optional(),
+    page: reference('pages').optional(),
+  }),
+});
+
+const publications = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/profile/publications' }),
+  schema: z.object({
+    date: partialDateSchema,
+    title: z.string(),
+    publisher: z.string(),
+    publisherUrl: z.url().optional(),
+    url: z.url().optional(),
+    page: reference('pages').optional(),
+  }),
+});
+
+export const collections = { pages, tags, profile, history, talks, publications };

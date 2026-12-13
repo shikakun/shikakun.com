@@ -1,0 +1,72 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-spacing-xs);
+  border-block-end: var(--size-border-m) solid var(--color-semantic-neutral-300);
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-block-end: var(--size-border-m) solid var(--color-semantic-neutral-300);
+}
+
+.header > .list {
+  flex: 1;
+  border-block-end: none;
+}
+
+.tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-interactive-component-m);
+  padding-inline: var(--size-spacing-s);
+  font-family: var(--typography-font-family-sans-serif);
+  font-weight: var(--typography-font-weight-normal);
+  font-size: var(--typography-font-size-m);
+  line-height: var(--typography-line-height-m-dense);
+  white-space: nowrap;
+  color: var(--color-semantic-neutral-700);
+  background: unset;
+  border: unset;
+  border-radius: var(--size-radius-l);
+  transition-property: color;
+  transition-duration: var(--motion-duration-default);
+  transition-timing-function: var(--motion-easing-default);
+}
+
+.tab:not([data-disabled]):hover,
+.tab[data-active] {
+  color: var(--color-semantic-neutral-900);
+}
+
+.tab[data-disabled] {
+  color: var(--color-semantic-neutral-400);
+}
+
+/*
+ * 強制カラーモードでは背景色が上書きされて消えるため、線はborderで描く。
+ * Base UIが渡す--active-tab-leftは書字方向によらず左端からの距離なので、起点もleftにする
+ */
+.indicator {
+  position: absolute;
+  inset-block-end: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--active-tab-width);
+  translate: var(--active-tab-left) 0;
+  border-block-end: var(--size-border-l) solid var(--color-semantic-primary-700);
+  transition-property: translate, width;
+  transition-duration: var(--motion-duration-default);
+  transition-timing-function: var(--motion-easing-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+}

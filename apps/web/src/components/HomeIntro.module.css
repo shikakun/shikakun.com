@@ -1,0 +1,13 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--size-spacing-l);
+  margin-block-end: var(--size-spacing-3xl);
+}
+
+@media (min-width: 57.5rem) {
+  .intro {
+    padding-inline-start: var(--size-spacing-m);
+  }
+}

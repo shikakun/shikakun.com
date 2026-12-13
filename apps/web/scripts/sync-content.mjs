@@ -52,6 +52,12 @@ const MAPPINGS = [
     match: (rel) => /\.yaml$/i.test(rel),
   },
   {
+    name: 'profile',
+    sourceSubdir: 'profile',
+    targetDir: path.join(WEB_ROOT, 'src/content/profile'),
+    match: (rel) => /\.md$/i.test(rel),
+  },
+  {
     name: 'assets',
     sourceSubdir: 'assets',
     targetDir: path.join(WEB_ROOT, 'src/assets/pages'),
@@ -191,7 +197,7 @@ export function runSync(env = process.env) {
   if (!copiedAny) {
     if (required) {
       throw new Error(
-        'ソースに pages/ tags/ assets/ のいずれも無く、コンテンツを sync できませんでした（CONTENT_REQUIRED=true）',
+        'ソースに pages/ tags/ profile/ assets/ のいずれも無く、コンテンツを sync できませんでした（CONTENT_REQUIRED=true）',
       );
     }
     log.warn('ソースに取り込み対象が無いため、既存のビルドツリーを保持して終了します（no-op）');

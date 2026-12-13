@@ -43,5 +43,7 @@ storybook-static/
 !/apps/web/src/content/pages/.gitkeep
 /apps/web/src/content/tags/*
 !/apps/web/src/content/tags/.gitkeep
+/apps/web/src/content/profile/*
+!/apps/web/src/content/profile/.gitkeep
 /apps/web/src/assets/pages/*
 !/apps/web/src/assets/pages/.gitkeep

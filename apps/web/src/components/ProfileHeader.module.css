@@ -1,0 +1,35 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-l);
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-m);
+  margin: 0;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-2xs);
+}
+
+.skillTitle {
+  font-weight: var(--typography-font-weight-bold);
+  line-height: var(--typography-line-height-m-normal);
+}
+
+.skillDescription {
+  margin: 0;
+  font-size: var(--typography-font-size-s);
+  line-height: var(--typography-line-height-s-comfort);
+}
+
+@media (min-width: 57.5rem) {
+  .content {
+    padding-inline-start: var(--size-spacing-m);
+  }
+}

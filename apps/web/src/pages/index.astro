@@ -1,34 +1,28 @@
 ---
 import { getCollection } from 'astro:content';
 import { PageList } from '@shikakun/react';
+import HomeIntro from '../components/HomeIntro.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PageListContainer from '../components/PageListContainer.astro';
 import Layout from '../layouts/Layout.astro';
+import { compareByDateDesc, getPageDate } from '../lib/page-date';
 
 const allPages = await getCollection('pages');
+const [profile] = await getCollection('profile');
 
-function getDate(page: (typeof allPages)[number]): string | undefined {
-  return page.data.displayDate || page.data.date?.toISOString().slice(0, 10);
-}
-
-function getSortKey(page: (typeof allPages)[number]): string {
-  return page.data.displayDate || page.data.date?.toISOString().slice(0, 10) || '';
-}
-
-const pages = allPages
-  .filter((page) => page.data.listed !== false)
-  .sort((a, b) => getSortKey(b).localeCompare(getSortKey(a)));
+const pages = allPages.filter((page) => page.data.listed !== false).sort(compareByDateDesc);
 ---
 
 <Layout title="shikakun" isHome>
   <main>
-    <PageHeader title="shikakun" />
+    <PageHeader title="shikakun" description={profile?.data.role} />
+    {profile && <HomeIntro />}
     <PageListContainer>
       <PageList
         items={pages.map((page) => ({
           href: `/${page.id}`,
           title: page.data.title,
-          date: getDate(page),
+          date: getPageDate(page),
         }))}
       />
     </PageListContainer>

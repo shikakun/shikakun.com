@@ -1,0 +1,58 @@
+/* 日付と本文の列は親のグリッドから受け取り、ほかのリストと日付の列幅をそろえる */
+.list {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-xs);
+  margin: 0;
+  line-height: var(--typography-line-height-m-normal);
+}
+
+.item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--size-spacing-3xs);
+}
+
+/* タイトルと行の高さをそろえ、文字サイズが違ってもタイトルの1行目と中央をそろえる */
+.date {
+  font-size: var(--typography-font-size-s);
+  line-height: var(--typography-line-height-m-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  margin: 0;
+}
+
+.body a {
+  color: inherit;
+  text-decoration-color: var(--color-semantic-primary-700);
+  text-underline-offset: 0.2em;
+}
+
+.body a:hover {
+  text-decoration-thickness: var(--size-border-l);
+}
+
+.source {
+  display: block;
+  color: var(--color-semantic-neutral-700);
+  font-size: var(--typography-font-size-xs);
+  line-height: var(--typography-line-height-xs-normal);
+}
+
+.description {
+  margin-block-start: var(--size-spacing-2xs);
+  font-size: var(--typography-font-size-s);
+  line-height: var(--typography-line-height-s-comfort);
+}
+
+.description > :first-child {
+  margin-block-start: 0;
+}
+
+.description > :last-child {
+  margin-block-end: 0;
+}

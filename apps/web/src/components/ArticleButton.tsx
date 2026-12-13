@@ -1,5 +1,6 @@
 import { LinkButton } from '@shikakun/react';
 import { LuChevronRight, LuExternalLink } from 'react-icons/lu';
+import { NEW_WINDOW_DESCRIPTION_ID } from '~/consts';
 
 type Props = {
   readonly href: string;
@@ -12,6 +13,7 @@ export const ArticleButton = ({ href, children }: Props) => {
     <LinkButton
       href={href}
       target={isExternal ? '_blank' : undefined}
+      aria-describedby={isExternal ? NEW_WINDOW_DESCRIPTION_ID : undefined}
       appearance="outlined"
       trailingIcon={isExternal ? <LuExternalLink size={18} /> : <LuChevronRight size={18} />}
     >

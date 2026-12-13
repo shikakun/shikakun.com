@@ -1,0 +1,23 @@
+---
+import { LinkButton } from '@shikakun/react';
+import React from 'react';
+import { LuChevronRight } from 'react-icons/lu';
+import styles from './HomeIntro.module.css';
+import Prose from './Prose.astro';
+---
+
+<div class={styles.intro}>
+  <Prose>
+    <p>
+      ソフトウェアの開発に携わりながら、詩を書いて朗読する活動をしています。
+    </p>
+  </Prose>
+  <LinkButton
+    href="/shikakun/"
+    appearance="outlined"
+    color="primary"
+    trailingIcon={React.createElement(LuChevronRight)}
+  >
+    Profile
+  </LinkButton>
+</div>

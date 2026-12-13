@@ -16,7 +16,7 @@
 | 入口 | 内容 |
 | --- | --- |
 | `.` | 全コンポーネントと型 |
-| `./button`・`./link-button`・`./navigation-menu`・`./overflow-navigation`・`./text`・`./heading`・`./page-list`・`./formatted-date`・`./visually-hidden` | 各コンポーネント単体 |
+| `./button`・`./link-button`・`./navigation-menu`・`./overflow-navigation`・`./tabs`・`./text`・`./heading`・`./page-list`・`./formatted-date`・`./visually-hidden` | 各コンポーネント単体 |
 | `./css` | 全部品のスタイル |
 
 Astroのアイランド（`client:*`）として使う部品は、部品ごとの入口から読み込む。アイランドのJavaScriptにはimportしたモジュールが公開するものがすべて含まれるため、`.`から読み込むと全部品が含まれる。静的に描画する部品は`.`から読み込んでよい。
@@ -30,7 +30,7 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 - **`className`の合成**：Base UIの部品は`className`に状態を受け取る関数も渡せるため、内部のクラスとの合成は`src/utils/mergeClassName`で行う。
 - **共有スタイル**：複数の部品が使うスタイル（`src/styles/`）は、TSXでimportしてクラスを当てる。別ファイルのクラスを`composes`で取り込むと、ViteがそのCSSを取り込んだ側にも複製して出力し、規則の重複と順序の変化が起きる。`composes`は同じファイルの中だけで使う。
 - **CSSの順序**：`dist/index.css`の規則の順序はCSS Modulesのimport順で決まる。1つの部品の中でCSS Modulesを読み込む場所は1か所にまとめる（例：`Button`は`buttonClassNames.ts`だけが読み込む）。
-- **強制カラーモード**：強制カラーモード（`forced-colors: active`）では`box-shadow`が消え、背景色はシステムの色に上書きされる。このため、境界や状態をこれらだけで示さない。outlinedの枠線は`border`で描き、その太さのぶん余白を減らして大きさを保つ。フォーカスリングは`outline`で描き、強制カラーモードでは`Highlight`の色にする。ポップアップは透明な`outline`を持たせ、強制カラーモードでだけ境界が描かれるようにする。tintedの面で示す現在地（`aria-current="page"`）は、強制カラーモードで下線を足す。
+- **強制カラーモード**：強制カラーモード（`forced-colors: active`）では`box-shadow`が消え、背景色はシステムの色に上書きされる。このため、境界や状態をこれらだけで示さない。outlinedの枠線は`border`で描き、その太さのぶん余白を減らして大きさを保つ。フォーカスリングは`outline`で描き、強制カラーモードでは`Highlight`の色にする。ポップアップは透明な`outline`を持たせ、強制カラーモードでだけ境界が描かれるようにする。tintedの面で示す現在地（`aria-current="page"`）は、強制カラーモードで下線を足す。`Tabs`の選択中を示す線は`border`で描く。
 
 ## コンポーネント
 
@@ -42,9 +42,10 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 | `LinkButton` | `Button`と同じ見た目の`<a>`。`href`は必須で、種類と中身のpropsは`Button`と共通。`target="_blank"`のときは`rel`を指定しなければ`noopener noreferrer`を付ける。無効状態は持たない |
 | `NavigationMenu` | Base UIの`NavigationMenu`にスタイルを当てた複合コンポーネント。`Root`・`Item`・`Link`・`Trigger`はBase UIのもの。`List`は項目の横並び、`Content`はポップアップ内の余白を持つ。`Popup`はBase UIの`Portal`・`Positioner`・`Popup`・`Viewport`をまとめ、`container`・`side`・`align`・`sideOffset`（既定4）を受け取る。開閉の表現は`[data-starting-style]`/`[data-ending-style]`での不透明度と拡大縮小 |
 | `OverflowNavigation` | `NavigationMenu`を組み立てた水平ナビゲーション。`items`は`{ href, label, target?, isCurrent? }`。ResizeObserverと非表示のghost要素で各項目の幅を計測し、入りきらない項目を「もっと見る」ボタンのポップアップへ折りたたむ。ポップアップは自身の要素の中に出力するため、利用側のナビゲーションランドマークの中に入る。ホバーでは開閉しない（`onValueChange`で`trigger-hover`を取り消す）。現在の項目は`isCurrent`で`aria-current="page"`になる。計測前（`data-measured`がない間）は横スクロールで表示する。Root要素は`<div>`で、`<nav>`は利用側で用意する |
+| `Tabs` | Base UIの`Tabs`にスタイルを当てた複合コンポーネント。`Root`はBase UIのもの。`List`はタブを横に並べて下に区切り線を引き、入りきらないときは横にスクロールする。選択中のタブの下には、Base UIの`Indicator`（`renderBeforeHydration`でハイドレーション前から位置を合わせる）で線を引き、`translate`と`width`のtransitionで移動させる（`prefers-reduced-motion: reduce`では動かさない）。`Tab`は文字だけで、ホバーと選択中で文字色を濃くする。`Header`は`List`とリンクなどの操作を横に並べる`<div>`で、区切り線を`List`の代わりに行の全幅に引く。`role="tablist"`にはタブしか置けないため、操作は`List`の外に置く。`Tab`と`Panel`は`Button`と同じフォーカスリングを持ち、非選択のパネルはBase UIが付ける`hidden`属性で隠れる |
 | `Text` | タイポグラフィ。デザイントークンで定義した組み合わせから`fontSize`（2xs〜6xl/inherit、既定m）・`fontWeight`・`fontFamily`（sansSerif/monospace）・`lineHeight`（dense/normal/comfort。fontSizeとの組でクラスが決まる）・`kerning`・`lineClamp`を指定する。`as`で出力要素を選ぶ（既定span） |
 | `Heading` | 見出し。`level`（1〜3）ごとに要素とタイポグラフィが決まる（1: h1/2xl/normal、2: h2/l/bold、3: h3/m/bold。行間はいずれもdense）。`word-break: keep-all`で、改行位置は子要素の`<wbr>`で決まる。`<wbr>`の挿入は呼び出し側で行う |
-| `FormattedDate` | `YYYY`・`YYYY-MM`・`YYYY-MM-DD`・`YYYY-MM-DD HH:MM`形式の文字列を英語表記（例：`Jun 25, 2026`）の`<time>`で出力する。不正な値のときは何も描画しない |
+| `FormattedDate` | `YYYY`・`YYYY-MM`・`YYYY-MM-DD`・`YYYY-MM-DD HH:MM`形式の文字列を`<time>`で出力する。`format`で英語表記（既定。例：`Jun 25, 2026`）か数字の表記（例：`2026/06/25`）を選ぶ。英語表記の`<time>`には`lang="en"`を付ける。`開始/終了`の期間は、開始と終了をそれぞれ`<time>`にしてダッシュでつなぐ。`precision`（year/month/day）を指定すると表示だけをその細かさに丸め、`datetime`属性には元の値を出す。不正な値のときは何も描画しない |
 | `PageList` | ページ一覧。タイトルと日付をリーダー（点線）でつなぐリスト。`titleLineClamp`で行数制限 |
 | `VisuallyHidden` | 視覚的に隠しつつ支援技術には読ませるラッパー。`as`で出力要素を選ぶ（既定span） |
 
@@ -52,9 +53,9 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 
 | モジュール | 内容 |
 | --- | --- |
-| `src/styles/interactive.module.css` | ホバー・押下時のオーバーレイとフォーカスリングの共有スタイル（`root`と`color*`）。`Button`・`LinkButton`・`PageList`が使う |
+| `src/styles/interactive.module.css` | ホバー・押下時のオーバーレイとフォーカスリングの共有スタイル（`root`と`color*`）。`Button`・`LinkButton`・`PageList`・`Tabs`が使う |
 | `src/utils/mergeClassName` | Base UIの`className`（文字列または状態を受け取る関数）に内部のクラスを合成する |
-| `src/utils/formatDate` | `FormattedDate`の実体。日付文字列の検証と英語表記への整形。不正な値は空文字を返す |
+| `src/utils/formatDate` | `FormattedDate`の実体。日付文字列の検証と英語表記・数字の表記への整形。不正な値は空文字を返す |
 
 ## Storybookとテスト
 

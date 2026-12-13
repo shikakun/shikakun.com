@@ -1,0 +1,13 @@
+.views {
+  container: profile-views / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-spacing-xl);
+  margin-block-start: var(--size-spacing-2xl);
+}
+
+@media (min-width: 57.5rem) {
+  .views {
+    padding-inline-start: var(--size-spacing-m);
+  }
+}
