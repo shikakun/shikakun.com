@@ -15,8 +15,8 @@ const pages = allPages.filter((page) => page.data.listed !== false).sort(compare
 
 <Layout title="shikakun" isHome>
   <main>
-    <PageHeader title="shikakun" description="Software Designer / Poet" />
-    {profile && <HomeIntro profile={profile} />}
+    <PageHeader title="shikakun" description={profile?.data.role} />
+    {profile && <HomeIntro />}
     <PageListContainer>
       <PageList
         items={pages.map((page) => ({
