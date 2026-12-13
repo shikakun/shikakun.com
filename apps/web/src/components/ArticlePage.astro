@@ -6,6 +6,7 @@ import React from 'react';
 import { LuTag } from 'react-icons/lu';
 import Layout from '../layouts/Layout.astro';
 import { extractExcerpt } from '../lib/excerpt';
+import { getPageDate } from '../lib/page-date';
 import PageHeader from './PageHeader.astro';
 import Prose from './Prose.astro';
 import 'virtual:astro:image-styles.css';
@@ -25,7 +26,7 @@ const perPageOgImages = import.meta.glob<{ default: ImageMetadata }>('/src/asset
 
 const { page } = Astro.props;
 const { Content } = await render(page);
-const date = page.data.displayDate || page.data.date?.toISOString().slice(0, 10);
+const date = getPageDate(page);
 
 const ogImage = perPageOgImages[`/src/assets/pages/${page.id}/og.png`]?.default;
 // frontmatter の description を最優先し、無ければ本文冒頭を抽出、それも空なら Layout の既定文言に委ねる。

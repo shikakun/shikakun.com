@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ArticlePage from '../components/ArticlePage.astro';
 import TagPage from '../components/TagPage.astro';
+import { compareByDateDesc } from '../lib/page-date';
 
 type Page = Awaited<ReturnType<typeof getCollection<'pages'>>>[number];
 
@@ -10,10 +11,6 @@ type Props = { type: 'page'; page: Page } | { type: 'tag'; tag: string; tagPages
 export async function getStaticPaths() {
   const allPages = await getCollection('pages');
   const tags = [...new Set(allPages.flatMap((p) => p.data.tags ?? []))];
-
-  function sortKey(page: Page): string {
-    return page.data.displayDate || page.data.date?.toISOString().slice(0, 10) || '';
-  }
 
   return [
     ...allPages.map((page) => ({
@@ -25,9 +22,7 @@ export async function getStaticPaths() {
       props: {
         type: 'tag' as const,
         tag,
-        tagPages: allPages
-          .filter((p) => p.data.tags?.includes(tag))
-          .sort((a, b) => sortKey(b).localeCompare(sortKey(a))),
+        tagPages: allPages.filter((p) => p.data.tags?.includes(tag)).sort(compareByDateDesc),
       },
     })),
   ];
