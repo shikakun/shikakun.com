@@ -10,9 +10,19 @@ const toDateString = (value: unknown) =>
       ? String(value)
       : value;
 
+const isOnCalendar = (point: string): boolean => {
+  const [year, month, day] = point.split('-').map(Number);
+  return day === undefined || day <= new Date(Date.UTC(year, month, 0)).getUTCDate();
+};
+
+const CALENDAR_MESSAGE = 'must be a date that exists on the calendar';
+
 export const partialDateSchema = z.preprocess(
   toDateString,
-  z.string().regex(new RegExp(`^${POINT}$`), 'must be YYYY, YYYY-MM, or YYYY-MM-DD'),
+  z
+    .string()
+    .regex(new RegExp(`^${POINT}$`), 'must be YYYY, YYYY-MM, or YYYY-MM-DD')
+    .refine(isOnCalendar, CALENDAR_MESSAGE),
 );
 
 export const displayDateSchema = z.preprocess(
@@ -22,7 +32,8 @@ export const displayDateSchema = z.preprocess(
     .regex(
       new RegExp(`^${POINT}(?:/${POINT})?$`),
       'must be YYYY, YYYY-MM, YYYY-MM-DD, or an ISO 8601 interval of them (e.g. 2024-04/2025-03)',
-    ),
+    )
+    .refine((value) => value.split('/').every(isOnCalendar), CALENDAR_MESSAGE),
 );
 
 type DatedPage = {

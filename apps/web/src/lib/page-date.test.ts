@@ -5,6 +5,11 @@ describe('partialDateSchema', () => {
   it('期間を受け付けない', () => {
     expect(partialDateSchema.safeParse('2024-04/2025-03').success).toBe(false);
   });
+
+  it('うるう年を踏まえて、その月にない日を受け付けない', () => {
+    expect(partialDateSchema.safeParse('2024-02-29').success).toBe(true);
+    expect(partialDateSchema.safeParse('2023-02-29').success).toBe(false);
+  });
 });
 
 describe('displayDateSchema', () => {
@@ -23,6 +28,7 @@ describe('displayDateSchema', () => {
   it('存在しない月や、終わりのない期間を受け付けない', () => {
     expect(displayDateSchema.safeParse('2024-13').success).toBe(false);
     expect(displayDateSchema.safeParse('2024/').success).toBe(false);
+    expect(displayDateSchema.safeParse('2024-01/2024-04-31').success).toBe(false);
   });
 });
 
