@@ -1,21 +1,27 @@
 import { z } from 'astro/zod';
 
 const POINT = String.raw`\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?`;
-const DISPLAY_DATE = new RegExp(`^${POINT}(?:/${POINT})?$`);
 
 // YAMLは引用符のない年を数値、年月日をDateとして読むため、文字列にそろえてから検証する
+const toDateString = (value: unknown) =>
+  value instanceof Date
+    ? value.toISOString().slice(0, 10)
+    : typeof value === 'number'
+      ? String(value)
+      : value;
+
+export const partialDateSchema = z.preprocess(
+  toDateString,
+  z.string().regex(new RegExp(`^${POINT}$`), 'must be YYYY, YYYY-MM, or YYYY-MM-DD'),
+);
+
 export const displayDateSchema = z.preprocess(
-  (value) =>
-    value instanceof Date
-      ? value.toISOString().slice(0, 10)
-      : typeof value === 'number'
-        ? String(value)
-        : value,
+  toDateString,
   z
     .string()
     .regex(
-      DISPLAY_DATE,
-      'displayDate must be YYYY, YYYY-MM, YYYY-MM-DD, or an ISO 8601 interval of them (e.g. 2024-04/2025-03)',
+      new RegExp(`^${POINT}(?:/${POINT})?$`),
+      'must be YYYY, YYYY-MM, YYYY-MM-DD, or an ISO 8601 interval of them (e.g. 2024-04/2025-03)',
     ),
 );
 

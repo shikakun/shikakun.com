@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { compareByDateDesc, displayDateSchema } from './page-date';
+import { compareByDateDesc, displayDateSchema, partialDateSchema } from './page-date';
+
+describe('partialDateSchema', () => {
+  it('期間を受け付けない', () => {
+    expect(partialDateSchema.safeParse('2024-04/2025-03').success).toBe(false);
+  });
+});
 
 describe('displayDateSchema', () => {
   it('YAMLが数値として読んだ年を文字列として受け付ける', () => {
