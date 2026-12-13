@@ -1,9 +1,8 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
 import { FormattedDate } from '@shikakun/react';
-import { LuExternalLink } from 'react-icons/lu';
-import { NEW_WINDOW_DESCRIPTION_ID } from '~/consts';
 import styles from './ActivityList.module.css';
+import ExternalLink from './ExternalLink.astro';
 
 interface Props {
   entries: CollectionEntry<'talks' | 'publications'>[];
@@ -14,11 +13,7 @@ const { entries } = Astro.props;
 const items = await Promise.all(
   entries.map(async (entry) => ({
     entry,
-    link: entry.data.page
-      ? { href: `/${entry.data.page.id}/`, isExternal: false }
-      : entry.data.url
-        ? { href: entry.data.url, isExternal: true }
-        : undefined,
+    pageHref: entry.data.page && `/${entry.data.page.id}/`,
     source:
       entry.collection === 'talks'
         ? { name: entry.data.event, url: entry.data.eventUrl }
@@ -30,26 +25,21 @@ const items = await Promise.all(
 
 <dl class={styles.list}>
   {
-    items.map(({ entry, link, source, Content }) => (
+    items.map(({ entry, pageHref, source, Content }) => (
       <div class={styles.item}>
         <dt class={styles.date}>
           <FormattedDate date={entry.data.date} format="numeric" precision="month" />
         </dt>
         <dd class={styles.body}>
-          {link ? (
-            link.isExternal ? (
-              <a href={link.href} target="_blank" aria-describedby={NEW_WINDOW_DESCRIPTION_ID}>
-                {entry.data.title}
-                <LuExternalLink className={styles.externalIcon} aria-hidden="true" />
-              </a>
-            ) : (
-              <a href={link.href}>{entry.data.title}</a>
-            )
+          {pageHref ? (
+            <a href={pageHref}>{entry.data.title}</a>
+          ) : entry.data.url ? (
+            <ExternalLink href={entry.data.url}>{entry.data.title}</ExternalLink>
           ) : (
             entry.data.title
           )}
           <span class={styles.source}>
-            {source.url ? <a href={source.url}>{source.name}</a> : source.name}
+            {source.url ? <ExternalLink href={source.url}>{source.name}</ExternalLink> : source.name}
           </span>
           {Content && (
             <div class={styles.description}>

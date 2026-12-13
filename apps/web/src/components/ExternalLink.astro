@@ -1,0 +1,16 @@
+---
+import { LuExternalLink } from 'react-icons/lu';
+import { NEW_WINDOW_DESCRIPTION_ID } from '~/consts';
+import styles from './ExternalLink.module.css';
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" aria-describedby={NEW_WINDOW_DESCRIPTION_ID}>
+  <slot />
+  <LuExternalLink className={styles.icon} aria-hidden="true" />
+</a>
