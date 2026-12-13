@@ -36,6 +36,9 @@ const startOf = (date: string): string => date.split('/')[0];
 
 const endOf = (date: string): string | undefined => date.split('/')[1];
 
+const latestOf = (item: { startDate: string; endDate?: string }): string =>
+  item.endDate ?? item.startDate;
+
 const toComparable = (date: string): string => {
   const [year, month = '01', day = '01'] = startOf(date).split('-');
   return `${year}-${month}-${day}`;
@@ -160,7 +163,7 @@ export function buildResume({
           }
         : [],
     ),
-    projects: [...projectItems, ...talkItems].sort((a, b) => byDateDesc(a.startDate, b.startDate)),
+    projects: [...projectItems, ...talkItems].sort((a, b) => byDateDesc(latestOf(a), latestOf(b))),
     publications: sortByDate(publications).map((publication) => ({
       name: publication.data.title,
       publisher: publication.data.publisher,

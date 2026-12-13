@@ -129,6 +129,18 @@ describe('buildResume', () => {
     ]);
   });
 
+  it('Projectsと登壇は、期間なら終了日で並べる', () => {
+    const { projects } = buildResume({
+      profile: { data: { name: 'shikakun', role: 'ソフトウェアデザイナー' }, body: undefined },
+      history,
+      talks: [talk('talk', '2025')],
+      publications: [],
+      projects: [project('long-project', '2020/2026')],
+      site: new URL('https://example.com'),
+    });
+    expect(projects.map(({ name }) => name)).toEqual(['long-project', 'talk']);
+  });
+
   it('執筆はpublicationsに入り、記事のページがなければ外部のURLを持つ', () => {
     expect(resume.publications).toEqual([
       {
