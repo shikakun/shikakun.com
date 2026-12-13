@@ -25,4 +25,10 @@ describe('formatDate', () => {
   it('時刻が想定していない形式の場合、空文字を返す', () => {
     expect(formatDate('2026-04-23 9:06')).toBe('');
   });
+
+  it('数字の表記では、月と日と時刻を2桁にそろえ、精度どおりに返す', () => {
+    expect(formatDate('2026-04', 'numeric')).toBe('2026/04');
+    expect(formatDate('2026-04-03', 'numeric')).toBe('2026/04/03');
+    expect(formatDate('2026-04-03 09:06', 'numeric')).toBe('2026/04/03 09:06');
+  });
 });
