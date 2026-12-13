@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest';
+import { buildChapters, buildResume } from './profile';
+
+const career = {
+  id: 'company',
+  data: {
+    category: 'career' as const,
+    organization: '会社',
+    unit: '部署',
+    start: '2012-04',
+    end: '2023-12',
+    positions: [
+      { title: 'シニアデザイナー', start: '2018' },
+      { title: 'デザイナー', start: '2012-04' },
+    ],
+  },
+  body: '説明の[リンク](https://example.com)です。',
+};
+const current = {
+  id: 'current',
+  data: { category: 'career' as const, organization: '現在の会社', start: '2024-01' },
+  body: undefined,
+};
+const school = {
+  id: 'school',
+  data: {
+    category: 'education' as const,
+    organization: '大学',
+    unit: '学科',
+    start: '2008-04',
+    end: '2012-03',
+  },
+  body: undefined,
+};
+const history = [career, current, school];
+
+const talk = (id: string, date: string) => ({
+  id,
+  data: { date, title: id, event: 'イベント' },
+  body: undefined,
+});
+const project = (id: string, displayDate: string) => ({
+  id,
+  data: { title: id, displayDate },
+  body: undefined,
+});
+
+describe('buildChapters', () => {
+  it('日付より前に始まった章のうち最も新しい章に入れ、年だけの日付はその年の初日として比べる', () => {
+    const chapters = buildChapters({
+      history,
+      talks: [talk('year-only', '2024'), talk('in-gap', '2012-03-20'), talk('too-old', '2001')],
+      projects: [],
+    });
+    expect(chapters.map(({ entry, talks }) => [entry.id, talks.map((t) => t.id)])).toEqual([
+      ['current', ['year-only']],
+      ['company', []],
+      ['school', ['in-gap']],
+    ]);
+  });
+
+  it('期間を持つProjectsは開始日で章に入れる', () => {
+    const chapters = buildChapters({
+      history,
+      talks: [],
+      projects: [project('long-project', '2020/2025')],
+    });
+    expect(chapters.find(({ entry }) => entry.id === 'company')?.projects.map((p) => p.id)).toEqual(
+      ['long-project'],
+    );
+  });
+});
+
+describe('buildResume', () => {
+  const resume = buildResume({
+    profile: {
+      data: { name: 'shikakun', role: 'ソフトウェアデザイナー', skills: [] },
+      body: '要約です。',
+    },
+    history,
+    talks: [
+      {
+        id: 'talk',
+        data: {
+          date: '2026-10',
+          title: '登壇',
+          event: 'イベント',
+          page: { id: 'article', collection: 'pages' as const },
+        },
+        body: undefined,
+      },
+    ],
+    projects: [project('long-project', '2020/2025')],
+    site: new URL('https://example.com'),
+  });
+
+  it('経歴は最新の役職と、記法を取り除いた説明を持つ', () => {
+    expect(resume.work.find((work) => work.name === '会社')).toEqual({
+      name: '会社',
+      position: 'シニアデザイナー',
+      startDate: '2012-04',
+      endDate: '2023-12',
+      summary: '説明のリンクです。',
+    });
+  });
+
+  it('期間を持つProjectsは開始日と終了日に分け、登壇はtype: talkとして記事のURLを持つ', () => {
+    expect(resume.projects).toEqual([
+      {
+        name: '登壇',
+        description: undefined,
+        type: 'talk',
+        entity: 'イベント',
+        startDate: '2026-10',
+        url: 'https://example.com/article/',
+      },
+      {
+        name: 'long-project',
+        description: undefined,
+        startDate: '2020',
+        endDate: '2025',
+        url: 'https://example.com/long-project/',
+      },
+    ]);
+  });
+});
