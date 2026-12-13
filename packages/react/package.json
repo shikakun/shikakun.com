@@ -38,6 +38,10 @@
       "types": "./dist/components/PageList/PageList.d.ts",
       "import": "./dist/components/PageList/PageList.js"
     },
+    "./tabs": {
+      "types": "./dist/components/Tabs/Tabs.d.ts",
+      "import": "./dist/components/Tabs/Tabs.js"
+    },
     "./text": {
       "types": "./dist/components/Text/Text.d.ts",
       "import": "./dist/components/Text/Text.js"

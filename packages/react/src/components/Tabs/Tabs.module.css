@@ -1,0 +1,23 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-spacing-2xs);
+}
+
+/* 非選択のパネルはBase UIが付けるhidden属性で隠れるため、displayを指定しない */
+.panel:focus-visible {
+  outline: var(--size-border-l) solid var(--color-semantic-neutral-900);
+  outline-offset: var(--size-border-l);
+}
+
+@media (forced-colors: active) {
+  .tab[data-active] {
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--size-border-l);
+  }
+
+  .panel:focus-visible {
+    outline-color: Highlight;
+  }
+}
