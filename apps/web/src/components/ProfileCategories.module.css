@@ -1,10 +1,10 @@
-/* 略歴と登壇の日付の列を、セクションをまたいで同じ幅にそろえる */
 .categories {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--size-spacing-2xl) var(--size-spacing-l);
 }
 
+/* 略歴と登壇の日付の列を、セクションをまたいで同じ幅にそろえる */
 @container profile-views (min-width: 30rem) {
   .categories {
     grid-template-columns: max-content 1fr;

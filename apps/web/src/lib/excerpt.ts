@@ -25,9 +25,6 @@ export function extractExcerpt(body: string | undefined, maxLength = MAX_LENGTH)
     : `${truncated.trimEnd()}…`;
 }
 
-/**
- * Markdownの生本文から記法を取り除き、空でない段落の配列にする。
- */
 export function toPlainParagraphs(body: string | undefined): string[] {
   if (!body) return [];
 

@@ -25,7 +25,7 @@ const school = {
     organization: '大学',
     unit: '学科',
     start: '2008-04',
-    end: '2012-03',
+    end: '2011-03',
   },
   body: undefined,
 };
@@ -51,7 +51,7 @@ describe('buildChapters', () => {
   it('日付より前に始まった章のうち最も新しい章に入れ、年だけの日付はその年の初日として比べる', () => {
     const chapters = buildChapters({
       history,
-      talks: [talk('year-only', '2024'), talk('in-gap', '2012-03-20'), talk('too-old', '2001')],
+      talks: [talk('year-only', '2024'), talk('in-gap', '2011-10'), talk('too-old', '2001')],
       publications: [],
       projects: [],
     });
@@ -129,7 +129,7 @@ describe('buildResume', () => {
     ]);
   });
 
-  it('執筆はprojectsではなくpublicationsに入る', () => {
+  it('執筆はpublicationsに入り、記事のページがなければ外部のURLを持つ', () => {
     expect(resume.publications).toEqual([
       {
         name: 'article',
@@ -140,21 +140,8 @@ describe('buildResume', () => {
       },
     ]);
   });
-});
 
-describe('buildResume and JSON Resume', () => {
   it('JSON Resumeのスキーマで検証して通る', async () => {
-    const resume = buildResume({
-      profile: {
-        data: { name: 'shikakun', role: 'ソフトウェアデザイナー' },
-        body: '要約',
-      },
-      history,
-      talks: [talk('talk', '2026-10')],
-      publications: [publication('article', '2024-12-08')],
-      projects: [project('long-project', '2020/2025')],
-      site: new URL('https://example.com'),
-    });
     const result = await new Promise<{ errors: unknown; valid: boolean }>((resolve) =>
       validate(JSON.parse(JSON.stringify(resume)), (errors, valid) => resolve({ errors, valid })),
     );

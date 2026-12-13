@@ -36,7 +36,6 @@ const startOf = (date: string): string => date.split('/')[0];
 
 const endOf = (date: string): string | undefined => date.split('/')[1];
 
-// 年だけ・年月だけの日付は、その期間の初日として比べる
 const toComparable = (date: string): string => {
   const [year, month = '01', day = '01'] = startOf(date).split('-');
   return `${year}-${month}-${day}`;
