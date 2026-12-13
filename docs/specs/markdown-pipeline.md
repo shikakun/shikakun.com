@@ -16,7 +16,7 @@
 ### rehype（hastの変換）
 
 1. `rehype-budoux`：日本語テキストをBudouXで分節し`<wbr>`を挿入（自然な位置での折り返し）
-2. `rehypeExternalLinks`（自前。`src/lib/rehype-external-links/`）：`http(s)`で始まるリンクに`target="_blank"`と`rel="noopener noreferrer"`を付与し、末尾に外部リンクのアイコン（`aria-hidden`）を足して、Layoutの「新しいウィンドウで開く」を`aria-describedby`で参照する
+2. `rehypeExternalLinks`（自前。`src/lib/rehype-external-links/`）：`http(s)`で始まるリンクに`target="_blank"`と`rel="noopener noreferrer"`を付与
 3. `rehypeFootnoteReference`（自前。`src/lib/rehype-footnote-reference/`）：脚注参照のマークアップを差し替え（後述）
 
 ### その他の設定
@@ -90,6 +90,6 @@
 | --- | --- |
 | `apps/web/astro.config.ts` | プラグインの登録順・smartypants・脚注ラベルの設定 |
 | `apps/web/src/lib/remark-bracket-syntax/` | 角括弧構文（パーサー・メソッド・型） |
-| `apps/web/src/lib/rehype-external-links/` | 外部リンクの`target`/`rel`/`aria-describedby`とアイコンの付与 |
+| `apps/web/src/lib/rehype-external-links/` | 外部リンクの`target`/`rel`付与 |
 | `apps/web/src/lib/rehype-footnote-reference/` | 脚注参照の表記差し替え |
 | `apps/web/src/styles/bracket-syntax.css` | 角括弧構文が生成する要素のスタイル |
