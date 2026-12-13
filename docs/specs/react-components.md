@@ -45,7 +45,7 @@ Astroのアイランド（`client:*`）として使う部品は、部品ごと�
 | `Tabs` | Base UIの`Tabs`にスタイルを当てた複合コンポーネント。`Root`はBase UIのもの。`List`はタブを横に並べて下に区切り線を引き、入りきらないときは横にスクロールする。選択中のタブの下には、Base UIの`Indicator`（`renderBeforeHydration`でハイドレーション前から位置を合わせる）で線を引き、`translate`と`width`のtransitionで移動させる（`prefers-reduced-motion: reduce`では動かさない）。`Tab`は文字だけで、ホバーと選択中で文字色を濃くする。`Header`は`List`とリンクなどの操作を横に並べる`<div>`で、区切り線を`List`の代わりに行の全幅に引く。`role="tablist"`にはタブしか置けないため、操作は`List`の外に置く。`Tab`と`Panel`は`Button`と同じフォーカスリングを持ち、非選択のパネルはBase UIが付ける`hidden`属性で隠れる |
 | `Text` | タイポグラフィ。デザイントークンで定義した組み合わせから`fontSize`（2xs〜6xl/inherit、既定m）・`fontWeight`・`fontFamily`（sansSerif/monospace）・`lineHeight`（dense/normal/comfort。fontSizeとの組でクラスが決まる）・`kerning`・`lineClamp`を指定する。`as`で出力要素を選ぶ（既定span） |
 | `Heading` | 見出し。`level`（1〜3）ごとに要素とタイポグラフィが決まる（1: h1/2xl/normal、2: h2/l/bold、3: h3/m/bold。行間はいずれもdense）。`word-break: keep-all`で、改行位置は子要素の`<wbr>`で決まる。`<wbr>`の挿入は呼び出し側で行う |
-| `FormattedDate` | `YYYY`・`YYYY-MM`・`YYYY-MM-DD`・`YYYY-MM-DD HH:MM`形式の文字列を`<time>`で出力する。`format`で英語表記（既定。例：`Jun 25, 2026`）か数字の表記（例：`2026/06/25`）を選ぶ。`開始/終了`の期間は、開始と終了をそれぞれ`<time>`にしてダッシュでつなぐ。`precision`（year/month/day）を指定すると表示だけをその細かさに丸め、`datetime`属性には元の値を出す。不正な値のときは何も描画しない |
+| `FormattedDate` | `YYYY`・`YYYY-MM`・`YYYY-MM-DD`・`YYYY-MM-DD HH:MM`形式の文字列を`<time>`で出力する。`format`で英語表記（既定。例：`Jun 25, 2026`）か数字の表記（例：`2026/06/25`）を選ぶ。英語表記の`<time>`には`lang="en"`を付ける。`開始/終了`の期間は、開始と終了をそれぞれ`<time>`にしてダッシュでつなぐ。`precision`（year/month/day）を指定すると表示だけをその細かさに丸め、`datetime`属性には元の値を出す。不正な値のときは何も描画しない |
 | `PageList` | ページ一覧。タイトルと日付をリーダー（点線）でつなぐリスト。`titleLineClamp`で行数制限 |
 | `VisuallyHidden` | 視覚的に隠しつつ支援技術には読ませるラッパー。`as`で出力要素を選ぶ（既定span） |
 

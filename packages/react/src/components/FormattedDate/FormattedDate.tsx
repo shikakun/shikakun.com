@@ -45,7 +45,9 @@ const formatTime = (
     return null;
   }
   return (
-    <time dateTime={toDateTimeValue(date)}>{formatDate(roundDate(date, precision), format)}</time>
+    <time dateTime={toDateTimeValue(date)} lang={format === 'english' ? 'en' : undefined}>
+      {formatDate(roundDate(date, precision), format)}
+    </time>
   );
 };
 
