@@ -20,6 +20,7 @@ describe('formatDate', () => {
 
   it('想定していない文字列が含まれる場合、空文字を返す', () => {
     expect(formatDate('2026-04-xx')).toBe('');
+    expect(formatDate('2026-04-03-99')).toBe('');
   });
 
   it('時刻が想定していない形式の場合、空文字を返す', () => {

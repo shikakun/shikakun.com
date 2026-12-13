@@ -10,7 +10,7 @@ export const formatDate = (date: string, format: 'english' | 'numeric' = 'englis
   }
   const [datePart, timePart] = date.split(' ');
   const parts = datePart.split('-');
-  if (!parts.every((p) => /^\d+$/.test(p))) {
+  if (parts.length > 3 || !parts.every((p) => /^\d+$/.test(p))) {
     return '';
   }
   const year = Number(parts[0]);
