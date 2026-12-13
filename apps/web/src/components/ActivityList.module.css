@@ -15,9 +15,10 @@
   row-gap: var(--size-spacing-3xs);
 }
 
+/* タイトルと行の高さをそろえ、文字サイズが違ってもタイトルの1行目と中央をそろえる */
 .date {
-  color: var(--color-semantic-neutral-700);
   font-size: var(--typography-font-size-s);
+  line-height: var(--typography-line-height-m-normal);
   font-variant-numeric: tabular-nums;
 }
 
