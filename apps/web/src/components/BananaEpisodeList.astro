@@ -1,6 +1,7 @@
 ---
 import { FormattedDate } from '@shikakun/react';
 import { XMLParser } from 'fast-xml-parser';
+import ExternalLink from './ExternalLink.astro';
 
 const RSS_URL = 'https://anchor.fm/s/2eefd458/podcast/rss';
 const SHOW_EPISODES = 6;
@@ -51,9 +52,7 @@ try {
   <ul>
     {episodes.map((episode) => (
       <li>
-        <a href={episode.link} target="_blank" rel="noopener noreferrer">
-          {episode.title}
-        </a>
+        <ExternalLink href={episode.link}>{episode.title}</ExternalLink>
         {episode.pubDate && episode.duration > 0 && (
           <>（<FormattedDate date={episode.pubDate} />・{episode.duration}分）</>
         )}

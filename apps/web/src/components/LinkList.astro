@@ -12,8 +12,9 @@ import {
   FaXTwitter,
   FaYoutube,
 } from 'react-icons/fa6';
-import { LuChevronRight } from 'react-icons/lu';
+import { LuChevronRight, LuExternalLink } from 'react-icons/lu';
 import { SiApplemusic } from 'react-icons/si';
+import { NEW_WINDOW_DESCRIPTION_ID } from '~/consts';
 import styles from './LinkList.module.css';
 
 const links = [
@@ -39,20 +40,24 @@ const links = [
 ---
 
 <ul class={styles.list}>
-  {links.map(({ label, href, Icon }) => (
-    <li>
-      <LinkButton
-        href={href}
-        target={href.startsWith('https://shikakun.com') ? undefined : '_blank'}
-        appearance="tinted"
-        color="primary"
-        width="full"
-        layout="space-between"
-        leadingIcon={React.createElement(Icon)}
-        trailingIcon={React.createElement(LuChevronRight)}
-      >
-        {label}
-      </LinkButton>
-    </li>
-  ))}
+  {links.map(({ label, href, Icon }) => {
+    const isExternal = !href.startsWith('https://shikakun.com');
+    return (
+      <li>
+        <LinkButton
+          href={href}
+          target={isExternal ? '_blank' : undefined}
+          aria-describedby={isExternal ? NEW_WINDOW_DESCRIPTION_ID : undefined}
+          appearance="tinted"
+          color="primary"
+          width="full"
+          layout="space-between"
+          leadingIcon={React.createElement(Icon)}
+          trailingIcon={React.createElement(isExternal ? LuExternalLink : LuChevronRight)}
+        >
+          {label}
+        </LinkButton>
+      </li>
+    );
+  })}
 </ul>
