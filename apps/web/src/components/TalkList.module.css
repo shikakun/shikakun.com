@@ -39,10 +39,6 @@
   line-height: var(--typography-line-height-xs-normal);
 }
 
-.event a {
-  color: inherit;
-}
-
 .description {
   margin-block-start: var(--size-spacing-2xs);
   font-size: var(--typography-font-size-s);

@@ -116,6 +116,8 @@ const ogImageType = MIME_TYPE[ogImage.format] ?? `image/${ogImage.format}`;
       href="/feed.xml"
     />
 
+    <slot name="head" />
+
     {
       import.meta.env.PROD && GA_MEASUREMENT_ID && (
         <>

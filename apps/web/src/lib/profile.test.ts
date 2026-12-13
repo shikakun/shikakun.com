@@ -1,5 +1,6 @@
+import { validate } from '@jsonresume/schema';
 import { describe, expect, it } from 'vitest';
-import { buildChapters, buildResume } from './profile';
+import { buildChapters, buildPerson, buildResume } from './profile';
 
 const career = {
   id: 'company',
@@ -121,6 +122,40 @@ describe('buildResume', () => {
         endDate: '2025',
         url: 'https://example.com/long-project/',
       },
+    ]);
+  });
+});
+
+describe('buildResume and JSON Resume', () => {
+  it('JSON Resumeのスキーマで検証して通る', async () => {
+    const resume = buildResume({
+      profile: {
+        data: { name: 'shikakun', role: 'ソフトウェアデザイナー', skills: [] },
+        body: '要約',
+      },
+      history,
+      talks: [talk('talk', '2026-10')],
+      projects: [project('long-project', '2020/2025')],
+      site: new URL('https://example.com'),
+    });
+    const result = await new Promise<{ errors: unknown; valid: boolean }>((resolve) =>
+      validate(JSON.parse(JSON.stringify(resume)), (errors, valid) => resolve({ errors, valid })),
+    );
+    expect(result).toEqual({ errors: null, valid: true });
+  });
+});
+
+describe('buildPerson', () => {
+  it('終わっていない経歴をworksForに、それ以外の経歴と学歴をalumniOfに入れる', () => {
+    const person = buildPerson({
+      profile: { data: { name: 'shikakun', role: 'ソフトウェアデザイナー', skills: [] }, body: '' },
+      history,
+      site: new URL('https://example.com'),
+    });
+    expect(person.worksFor).toEqual([{ '@type': 'Organization', name: '現在の会社' }]);
+    expect(person.alumniOf).toEqual([
+      { '@type': 'Organization', name: '会社' },
+      { '@type': 'EducationalOrganization', name: '大学' },
     ]);
   });
 });

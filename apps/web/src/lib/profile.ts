@@ -148,3 +148,31 @@ export function buildResume({
     projects: [...projectItems, ...talkItems].sort((a, b) => byDateDesc(a.startDate, b.startDate)),
   };
 }
+
+export function buildPerson({
+  profile,
+  history,
+  site,
+}: Pick<Sources<HistoryEntry, TalkEntry, ProjectEntry>, 'history'> & {
+  profile: ProfileEntry;
+  site: URL;
+}) {
+  const sorted = sortHistory(history);
+  const toOrganization = (entry: HistoryEntry) => ({
+    '@type': entry.data.category === 'education' ? 'EducationalOrganization' : 'Organization',
+    name: entry.data.organization,
+  });
+  const isCurrent = (entry: HistoryEntry) =>
+    entry.data.category === 'career' && entry.data.end === undefined;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.data.name,
+    jobTitle: profile.data.role,
+    description: toPlainText(profile.body),
+    url: new URL('/shikakun/', site).href,
+    worksFor: sorted.filter(isCurrent).map(toOrganization),
+    alumniOf: sorted.filter((entry) => !isCurrent(entry)).map(toOrganization),
+  };
+}
