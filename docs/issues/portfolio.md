@@ -74,7 +74,7 @@
 
 出力
 
-- `/shikakun.json`をJSON Resumeの形式で出力する。プロフィールは`basics`、`career`は`work`、`education`は`education`、Projectsのページと登壇は`projects`に入れる（登壇は`type: "talk"`、イベント名は`entity`）。執筆は`publications`に入れる。独自の項目は足さない
+- `/shikakun.json`をJSON Resumeの形式で出力する。プロフィールは`basics`、`career`は`work`、`education`は`education`、Projectsのページは`projects`に入れる。登壇と執筆は`publications`に入れ、`type`（`talk`・`article`）で区別する（登壇のイベント名は`publisher`）。`meta`にこのJSONのURLと言語を入れる。独自の項目は足さない
 - ページの表示・`/shikakun.json`・JSON-LDは、同じ組み立ての関数から作る
 - `/llms.txt`に`/shikakun/`と`/shikakun.json`を載せる
 
@@ -159,7 +159,7 @@
 
 | 案 | 内容 | 利点 | 欠点 |
 | --- | --- | --- | --- |
-| 1（推奨） | JSON Resume | 共通の形式なので、AIエージェントや既存の道具がそのまま読める。日付の書式（`YYYY`・`YYYY-MM`・`YYYY-MM-DD`）がデータと一致する | 登壇の項目がないため、`projects`の`type: "talk"`で表す |
+| 1（推奨） | JSON Resume | 共通の形式なので、AIエージェントや既存の道具がそのまま読める。日付の書式（`YYYY`・`YYYY-MM`・`YYYY-MM-DD`）がデータと一致する | 登壇だけの項目はなく、`publications`の`type: "talk"`で表す |
 | 2 | 独自の形式 | データの形をそのまま出せる | 読む側が形式を知らない |
 
 ## 作業の分割

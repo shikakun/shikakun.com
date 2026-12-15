@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { SITE_LANG } from '../consts';
 import { extractExcerpt, toPlainParagraphs } from './excerpt';
 import { compareByDateDesc, getPageDate } from './page-date';
 
@@ -112,6 +113,8 @@ export function buildResume({
 }) {
   const sortedHistory = sortHistory(history);
   const pageUrl = (id: string) => new URL(`/${id}/`, site).href;
+  const activityUrl = ({ page, url }: (TalkEntry | PublicationEntry)['data']) =>
+    page ? pageUrl(page.id) : url;
 
   const projectItems = projects.flatMap((project) => {
     const date = getPageDate(project);
@@ -120,7 +123,7 @@ export function buildResume({
     }
     return {
       name: project.data.title,
-      description: project.data.description ?? (extractExcerpt(project.body) || undefined),
+      summary: project.data.description ?? (extractExcerpt(project.body) || undefined),
       startDate: startOf(date),
       endDate: endOf(date),
       url: pageUrl(project.id),
@@ -128,11 +131,19 @@ export function buildResume({
   });
   const talkItems = talks.map((talk) => ({
     name: talk.data.title,
-    description: toPlainText(talk.body),
     type: 'talk',
-    entity: talk.data.event,
-    startDate: talk.data.date,
-    url: talk.data.page ? pageUrl(talk.data.page.id) : talk.data.url,
+    publisher: talk.data.event,
+    releaseDate: talk.data.date,
+    url: activityUrl(talk.data),
+    summary: toPlainText(talk.body),
+  }));
+  const articleItems = publications.map((publication) => ({
+    name: publication.data.title,
+    type: 'article',
+    publisher: publication.data.publisher,
+    releaseDate: publication.data.date,
+    url: activityUrl(publication.data),
+    summary: toPlainText(publication.body),
   }));
 
   return {
@@ -163,14 +174,14 @@ export function buildResume({
           }
         : [],
     ),
-    projects: [...projectItems, ...talkItems].sort((a, b) => byDateDesc(latestOf(a), latestOf(b))),
-    publications: sortByDate(publications).map((publication) => ({
-      name: publication.data.title,
-      publisher: publication.data.publisher,
-      releaseDate: publication.data.date,
-      url: publication.data.page ? pageUrl(publication.data.page.id) : publication.data.url,
-      summary: toPlainText(publication.body),
-    })),
+    projects: projectItems.sort((a, b) => byDateDesc(latestOf(a), latestOf(b))),
+    publications: [...talkItems, ...articleItems].sort((a, b) =>
+      byDateDesc(a.releaseDate, b.releaseDate),
+    ),
+    meta: {
+      canonical: new URL('/shikakun.json', site).href,
+      language: SITE_LANG,
+    },
   };
 }
 
