@@ -1,15 +1,8 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import clsx from 'clsx';
-import type { ComponentProps } from 'react';
 import interactive from '../../styles/interactive.module.css';
 import { mergeClassName } from '../../utils/mergeClassName';
 import styles from './Tabs.module.css';
-
-export type TabsHeaderProps = ComponentProps<'div'>;
-
-const Header = ({ className, ...props }: TabsHeaderProps) => (
-  <div {...props} className={clsx(styles.header, className)} />
-);
 
 export type TabsListProps = BaseTabs.List.Props;
 
@@ -37,7 +30,6 @@ const Panel = ({ className, ...props }: TabsPanelProps) => (
 
 export const Tabs = {
   Root: BaseTabs.Root,
-  Header,
   List,
   Tab,
   Panel,
