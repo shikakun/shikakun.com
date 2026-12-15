@@ -174,6 +174,9 @@ export function buildResume({
   };
 }
 
+export const stringifyResume = (source: Parameters<typeof buildResume>[0]): string =>
+  JSON.stringify(buildResume(source), null, 2);
+
 export function buildPerson({
   profile,
   history,
