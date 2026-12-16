@@ -1,21 +1,9 @@
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--size-spacing-xs);
-  border-block-end: var(--size-border-m) solid var(--color-semantic-neutral-300);
-}
-
 .list {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
   border-block-end: var(--size-border-m) solid var(--color-semantic-neutral-300);
-}
-
-.header > .list {
-  flex: 1;
-  border-block-end: none;
 }
 
 .tab {

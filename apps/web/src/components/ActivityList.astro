@@ -13,11 +13,9 @@ const { entries } = Astro.props;
 const items = await Promise.all(
   entries.map(async (entry) => ({
     entry,
+    linked: entry.data.linked !== false,
     pageHref: entry.data.page && `/${entry.data.page.id}/`,
-    source:
-      entry.collection === 'talks'
-        ? { name: entry.data.event, url: entry.data.eventUrl }
-        : { name: entry.data.publisher, url: entry.data.publisherUrl },
+    source: entry.collection === 'talks' ? entry.data.event : entry.data.publisher,
     Content: entry.body?.trim() ? (await render(entry)).Content : undefined,
   })),
 );
@@ -25,22 +23,20 @@ const items = await Promise.all(
 
 <dl class={styles.list}>
   {
-    items.map(({ entry, pageHref, source, Content }) => (
+    items.map(({ entry, linked, pageHref, source, Content }) => (
       <div class={styles.item}>
         <dt class={styles.date}>
           <FormattedDate date={entry.data.date} format="numeric" precision="month" />
         </dt>
         <dd class={styles.body}>
-          {pageHref ? (
+          {linked && pageHref ? (
             <a href={pageHref}>{entry.data.title}</a>
-          ) : entry.data.url ? (
+          ) : linked && entry.data.url ? (
             <ExternalLink href={entry.data.url}>{entry.data.title}</ExternalLink>
           ) : (
             entry.data.title
           )}
-          <span class={styles.source}>
-            {source.url ? <ExternalLink href={source.url}>{source.name}</ExternalLink> : source.name}
-          </span>
+          <span class={styles.source}>{source}</span>
           {Content && (
             <div class={styles.description}>
               <Content />

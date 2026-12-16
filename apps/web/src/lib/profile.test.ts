@@ -109,19 +109,11 @@ describe('buildResume', () => {
     });
   });
 
-  it('期間を持つProjectsは開始日と終了日に分け、登壇はtype: talkとして記事のURLを持つ', () => {
+  it('期間を持つProjectsは開始日と終了日に分ける', () => {
     expect(resume.projects).toEqual([
       {
-        name: '登壇',
-        description: undefined,
-        type: 'talk',
-        entity: 'イベント',
-        startDate: '2026-10',
-        url: 'https://example.com/article/',
-      },
-      {
         name: 'long-project',
-        description: undefined,
+        summary: undefined,
         startDate: '2020',
         endDate: '2025',
         url: 'https://example.com/long-project/',
@@ -129,22 +121,31 @@ describe('buildResume', () => {
     ]);
   });
 
-  it('Projectsと登壇は、期間なら終了日で並べる', () => {
+  it('Projectsは、期間なら終了日で並べる', () => {
     const { projects } = buildResume({
       profile: { data: { name: 'shikakun', role: 'ソフトウェアデザイナー' }, body: undefined },
       history,
-      talks: [talk('talk', '2025')],
+      talks: [],
       publications: [],
-      projects: [project('long-project', '2020/2026')],
+      projects: [project('short-project', '2025'), project('long-project', '2020/2026')],
       site: new URL('https://example.com'),
     });
-    expect(projects.map(({ name }) => name)).toEqual(['long-project', 'talk']);
+    expect(projects.map(({ name }) => name)).toEqual(['long-project', 'short-project']);
   });
 
-  it('執筆はpublicationsに入り、記事のページがなければ外部のURLを持つ', () => {
+  it('登壇と執筆はtypeで区別して新しい順に並べ、記事のページがなければ外部のURLを持つ', () => {
     expect(resume.publications).toEqual([
       {
+        name: '登壇',
+        type: 'talk',
+        publisher: 'イベント',
+        releaseDate: '2026-10',
+        url: 'https://example.com/article/',
+        summary: undefined,
+      },
+      {
         name: 'article',
+        type: 'article',
         publisher: '媒体',
         releaseDate: '2024-12-08',
         url: 'https://example.com/article',

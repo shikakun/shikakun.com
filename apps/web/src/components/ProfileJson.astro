@@ -1,0 +1,15 @@
+---
+import { Code } from 'astro:components';
+import Prose from './Prose.astro';
+
+interface Props {
+  code: string;
+}
+
+const { code } = Astro.props;
+---
+
+<Prose>
+  <Code code={code} lang="json" theme="css-variables" wrap />
+  <p><a href="/shikakun.json">https://shikakun.com/shikakun.json</a></p>
+</Prose>
