@@ -74,6 +74,7 @@ const talks = defineCollection({
     eventUrl: z.url().optional(),
     url: z.url().optional(),
     page: reference('pages').optional(),
+    linked: z.boolean().optional(),
   }),
 });
 
@@ -86,6 +87,7 @@ const publications = defineCollection({
     publisherUrl: z.url().optional(),
     url: z.url().optional(),
     page: reference('pages').optional(),
+    linked: z.boolean().optional(),
   }),
 });
 

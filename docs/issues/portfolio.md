@@ -64,9 +64,10 @@
 | --- | --- | --- |
 | `profile/profile.yaml` | `profile` | `name`・`role`・`summary`・`skills: [{ title, description }]` |
 | `profile/history.yaml` | `history` | キーがid。`category`で形を分ける（`z.discriminatedUnion`）。`career`：`organization`・`formerName?`・`start`・`end?`（なければ現在）・`summary`。`education`：`organization`・`unit?`・`start`・`end` |
-| `profile/talks.yaml` | `talks` | キーがid。`date`・`title`・`event`・`eventUrl?`・`url?`・`page?: reference('pages')` |
-| `profile/publications.yaml` | `publications` | キーがid。寄稿した記事や本。`date`・`title`・`publisher`・`publisherUrl?`・`url?`・`page?: reference('pages')` |
+| `profile/talks.yaml` | `talks` | キーがid。`date`・`title`・`event`・`eventUrl?`・`url?`・`page?: reference('pages')`・`linked?` |
+| `profile/publications.yaml` | `publications` | キーがid。寄稿した記事や本。`date`・`title`・`publisher`・`publisherUrl?`・`url?`・`page?: reference('pages')`・`linked?` |
 
+- 登壇と執筆の題名は、`page`（なければ`url`）へのリンクにする。`linked: false`のときはリンクにしない。`/shikakun.json`の`url`は`linked`によらず出力する
 - 日付は年・年月・年月日の精度を保つ文字列として扱う。YAMLは引用符のない`2024`を数値、`2024-01-15`を`Date`として読むため、`z.preprocess`で文字列にそろえてから`^\d{4}(-(0[1-9]|1[0-2])(-\d{2})?)?$`で検証する
 - `pages`の`displayDate`を、年・年月・年月日の1点か、ISO 8601の期間の書き方（`開始/終了`。例：`2024/2025`・`2024-04/2025-03`）を受け付ける形にし、同じく検証する。いまのコンテンツの値はこの形に収まる
 - 期間の並び順は終了日（なければ開始日）で決め、タイムラインの章への振り分けは開始日で決める
