@@ -3,6 +3,27 @@
   background-color: var(--color-palette-white);
 }
 
+@media screen and (min-width: 64rem) and (forced-colors: none) {
+  .body {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 56rem;
+    z-index: -1;
+    background:
+      linear-gradient(
+        to right,
+        var(--color-palette-white) max(0%, (34rem - 100%) * 8 / 26),
+        transparent max(100%, 34rem)
+      ),
+      var(--color-semantic-primary-100) url("../assets/paper.webp") right top / 30rem 37.5rem;
+  }
+}
+
 .wrapper {
   min-height: 100vh;
 }

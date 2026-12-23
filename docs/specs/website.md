@@ -63,6 +63,7 @@ Astro統合として`@astrojs/mdx`・`@astrojs/react`・`@astrojs/sitemap`に加
 - **RSS**：`<link rel="alternate" type="application/rss+xml" href="/feed.xml">`。
 - **Google Analytics**：本番ビルド（`import.meta.env.PROD`）かつ`GA_MEASUREMENT_ID`があるときのみgtag.jsを読み込む。
 - **ナビゲーション**：`SiteNavigation`をページ上部と下部の2箇所に置く。
+- **壁紙**：画面幅が64remを超えると右端から徐々に現れ、90rem以上で本文の右の余白の全体に広がる。`primary-100`の下地に網点の画像（`src/assets/paper.webp`）を敷き、白から透明へのグラデーションを重ねる。網点の色は`primary-600`の不透明度22%を画像に焼き込んでいるため、`primary-600`を変えたら画像も作り直す。印刷時と強制カラーモードでは表示しない。
 - **スタイルの読み込み順**：`@shikakun/design-tokens/css`→`@shikakun/react/css`→`src/styles/global.css`→`src/styles/bracket-syntax.css`。各コンポーネントのCSS Modulesはその後に続き、`Prose`のスタイルは`Prose`を使うページでだけ別ファイルとして読み込まれる。
 
 サイト定数は`src/consts.ts`（`SITE_TITLE`・`SITE_DESCRIPTION`・`SITE_LANG: 'ja'`・`SITE_REGION: 'JP'`・`SITE_X_ID`・`GA_MEASUREMENT_ID`）。
