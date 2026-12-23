@@ -9,26 +9,18 @@
     isolation: isolate;
   }
 
-  .paper {
+  .body::before {
+    content: "";
     position: absolute;
     inset: 0 0 0 56rem;
     z-index: -1;
-    pointer-events: none;
-    background-color: var(--color-semantic-primary-100);
-    mask-image: linear-gradient(
-      to right,
-      transparent max(0%, (34rem - 100%) * 8 / 26),
-      black max(100%, 34rem)
-    );
-  }
-
-  .paper::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: var(--color-semantic-primary-600);
-    opacity: 0.22;
-    mask: url("../assets/paper-mask.png") right top / 30rem 37.5rem repeat;
+    background:
+      linear-gradient(
+        to right,
+        var(--color-palette-white) max(0%, (34rem - 100%) * 8 / 26),
+        transparent max(100%, 34rem)
+      ),
+      var(--color-semantic-primary-100) url("../assets/paper.webp") right top / 30rem 37.5rem;
   }
 }
 
